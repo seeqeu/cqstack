@@ -12,7 +12,11 @@ Turn a fresh copy of cqstack into someone's own setup in about ten minutes. Ever
 1. **Check where you are.** Read `CLAUDE.md` and count the square-bracket blanks. If there are none, say setup is already done and stop
 2. **Say what's about to happen** in two lines: about ten questions, nothing leaves the folder, every answer can be changed later in `CLAUDE.md`
 3. **Ask in small batches.** Use the question tool if there is one, two to four questions at a time. Offer the default as the first choice
-4. **Write the answers in.** Edit `CLAUDE.md`, the voice skill and `System/Settings.md` in place. Change only the blanks. Never retype a whole file
+4. **Write the answers in.**
+   - The name blanks (`[Owner]`, `[City]`, `[Employer]`) appear across many files. Replace every one with a short script over the folder's `.md` files, but skip `System/Lab/fixtures/`: the tests need those files exactly as they are. Then search again and prove none are left. No employer (self-employed, student, retired): use their business name, or "their work"
+   - Edit the sentence blanks in `CLAUDE.md`, the voice skill and `System/Settings.md` in place. Never retype a whole file
+   - Remove the "Fill this in" and "Fill these in" prompt lines once the lines under them are filled
+   - **Only write what they said.** A line with no answer stays exactly as it was. Never invent an aim, a project or a detail to make a line look finished
 5. **Show what changed.** A short list of each blank and what it became
 6. **Run the check.** `python3 check.py`. Report the result
 7. **First win.** Suggest one real job to try right now, matched to their answers. For example "cq-mode, plan something for this weekend" or "cq-mode, help me decide X"
@@ -23,6 +27,7 @@ Turn a fresh copy of cqstack into someone's own setup in about ten minutes. Ever
 |:-:|:-:|:-:|:-:|
 | **1** | What should I call you? | `[Owner]` everywhere | "you" |
 | **2** | What do you do, and where? One line | "Who this is for", `[Employer]`, `[City]` | leave the employer out |
+| **3a** | What are you aiming for in the next few years? One line, or skip | "Who this is for" | leave the line as it is |
 | **3** | What do you want the crew to help with most? Pick up to three: work, money, home and family, side projects, health and fitness, admin | "Who this is for" | work and admin |
 | **4** | How should replies sound? Short and casual, short and formal, or detailed | "Reply style" | short and casual |
 | **5** | Which spelling: Australian, British or US? | "How to talk" | guess from their own messages |
@@ -47,5 +52,7 @@ If they paste messages for question 6:
 - Guess an employer or city they didn't give
 - Fill a blank with something that sounds like the original owner of cqstack
 - Turn on scheduled tasks. That's a separate step, with their yes
+- Touch anything in `System/Lab/fixtures/`
+- Add a deny rule or change `.claude/settings.json` without saying so in the reply. Adding their off-limits folder to the deny list is good, just say you did it
 
 **Reply when done:** what was filled, what's still blank and why, the check result, and the first job to try. Then "not checked:"
