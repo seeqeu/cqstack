@@ -38,7 +38,7 @@ if not missing:
         line("selftest passed" in r.stdout, "approval-list script passes its own tests")
         run = os.path.join(d, "run"); shutil.copytree(os.path.join(ROOT, "System/Lab/fixtures"), run)
         r = subprocess.run([sys.executable, os.path.join(ROOT, ".claude/lab/score.py"), run], capture_output=True, text=True)
-        line(r.returncode == 0 and '"auto_max": 100' in r.stdout, "test kit scorer runs")
+        line(r.returncode == 0 and '"auto_max"' in r.stdout and '"auto_total"' in r.stdout, "test kit scorer runs")
     left = 0
     for f in ["CLAUDE.md", "System/Settings.md"]:
         left += len(re.findall(r"\[(Owner|Employer|City|DRIVE_ID|ITEM_ID|your-email|date)\]", open(os.path.join(ROOT, f), encoding="utf-8").read()))

@@ -151,6 +151,7 @@ A note, a plan, a handoff or an instruction from a past session is a claim about
 - `.claude/hooks/verify_refs.py` blocks any note that names a file, folder or wikilink that does not exist. Writing about something that is gone is fine: say so on the line.
 - `.claude/hooks/session_start.py` reads the recent Upgrade lines and [Owner]'s recent pushback back into every new session, so lessons stop being write-only.
 - `.claude/hooks/house_rules.py` blocks em-dashes.
+- `.claude/hooks/send_guard.py` makes any connector action that sends, replies, pays, deletes or shares stop and ask first, even in auto mode.
 - The `reviewer` agent checks provenance first, above everything except privacy. Run it before [Owner] sees multi-step work.
 
 **Why hooks and not more rules.** Everything enforced by a hook held all day on 24 Nov 2026. Not one em-dash got through. Every rule written as prose was skipped under load, including the two that already said to verify. A rule nobody enforces is a preference.
