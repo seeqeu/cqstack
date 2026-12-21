@@ -1,6 +1,6 @@
 # qstack
 
-hey, i'm q
+hey, i'm chris quevedo. q for short, hence the name
 
 i'm a product designer, not an engineer
 
@@ -287,6 +287,10 @@ paste 20 of your own texts into Claude and get it to write your voice rules. tha
 when the crew gets something wrong, turn it into a test. one test from a real mistake beats ten you made up
 
 then delete whatever you don't use. a small system you trust beats a big one you don't
+
+## who made this
+
+chris quevedo, product designer in australia. say hi on [linkedin](https://www.linkedin.com/in/siekeu/) or open an issue here
 
 ## borrowed
 
