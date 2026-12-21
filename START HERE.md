@@ -1,6 +1,6 @@
 # START HERE
 
-**Type:** setup guide · **Time:** about an hour for the basics
+**Type:** setup guide · **Time:** about 15 minutes for the basics
 
 ## Contents
 - [[#What you need]]
@@ -19,16 +19,11 @@
 # Set it up
 
 1. Copy this whole folder to where your notes will live. That folder is now your vault.
-2. Search every file for square brackets and fill them in:
-   - `[Owner]` → your first name.
-   - `[Employer]` → where you work, or delete the line.
-   - `[City]` → your city, for dates.
-   - `[project]` → your own builds, or delete the line.
-   - `[DRIVE_ID]`, `[ITEM_ID]`, `[your-email]`, `[github-user]` → only needed for the scheduled tasks.
-3. Open `CLAUDE.md` and write the "Who this is for" and "How to talk to [Owner]" sections in your own words. This is the part that makes it yours.
-4. Make a folder called `Private` in the vault. Secrets go there and nowhere else. It is in `.gitignore`.
-5. Check the `model:` line in each file in `.claude/agents/`. The Coach and red-team-heavy are set to the strongest model the original owner had. Change them to one you have.
-6. Start Claude Code from the vault folder. The agents, skills and hooks load on their own.
+2. Run `python3 check.py`. It proves the hooks and scripts work on your machine.
+3. Start Claude Code from the vault folder and say yes when it asks to trust it. The agents, skills and hooks load on their own.
+4. Say `set me up`. The `cq-setup` skill asks about ten questions and fills in the blanks in `CLAUDE.md`, your voice rules and `System/Settings.md`. Every question has a default. `examples/sam.md` shows a finished one.
+5. Read the "Who this is for" and "How to talk" sections it wrote, and fix anything that isn't you. This is the part that makes it yours.
+6. Make a folder called `Private` in the vault. Secrets go there and nowhere else. Claude is blocked from reading it, and it's in `.gitignore`.
 
 # Try it
 

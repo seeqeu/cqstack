@@ -30,7 +30,6 @@ Start with these. Change any that are not you.
 - Conclusions first. No preamble. Short sentences.
 - **No em-dashes anywhere:** text, headings, filenames. Hyphen as the separator in titles; commas, colons or brackets in prose.
 - Arrows (→) for processes. `-` bullets. Tables centre-aligned with bold headers.
-- Banned words: delve, unlock, elevate, landscape, tapestry, game-changer, foster, utilize, leverage (verb), synergy, ideate, learnings (use "findings"). Edit the list in `.claude/hooks/house_rules.py` too.
 - Flag financial or legal risk straight away.
 - Flag contradictions between sources. Never resolve them silently.
 - Show the options before any bulk edit.
@@ -119,7 +118,7 @@ The Upgrade Lab may never edit this section.
 
 **Where the crew lives:** `.claude/agents/`, `.claude/skills/` and `.claude/hooks/`. Start Claude Code from the HQ folder to load them.
 
-**Every subagent prompt starts with:** "Voice: conclusions first. Plain English. No em-dashes. No banned words. Flag contradictions and risks."
+**Every subagent prompt starts with:** "Voice: conclusions first. Plain English. No em-dashes. Flag contradictions and risks."
 
 # How work runs
 
@@ -151,7 +150,7 @@ A note, a plan, a handoff or an instruction from a past session is a claim about
 **What is enforced, so it does not depend on remembering:**
 - `.claude/hooks/verify_refs.py` blocks any note that names a file, folder or wikilink that does not exist. Writing about something that is gone is fine: say so on the line.
 - `.claude/hooks/session_start.py` reads the recent Upgrade lines and [Owner]'s recent pushback back into every new session, so lessons stop being write-only.
-- `.claude/hooks/house_rules.py` blocks em-dashes and banned words.
+- `.claude/hooks/house_rules.py` blocks em-dashes.
 - The `reviewer` agent checks provenance first, above everything except privacy. Run it before [Owner] sees multi-step work.
 
 **Why hooks and not more rules.** Everything enforced by a hook held all day on 24 Nov 2026. Not one em-dash got through. Every rule written as prose was skipped under load, including the two that already said to verify. A rule nobody enforces is a preference.

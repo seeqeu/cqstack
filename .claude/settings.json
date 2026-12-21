@@ -1,4 +1,10 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(./Private/**)",
+      "Edit(./Private/**)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
@@ -11,6 +17,15 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify_refs.py"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/send_guard.py"
           }
         ]
       }

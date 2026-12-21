@@ -37,9 +37,10 @@ python3 check.py
 
 Then make it yours
 
-1. Open `CLAUDE.md` and fill in the square brackets: who you are and how you want to be talked to
-2. Run `claude` in that folder and say yes when it asks to trust it
-3. Say: `run cq-mode and tell me what you can do`
+1. Run `claude` in that folder and say yes when it asks to trust it
+2. Say: `set me up`
+
+The `cq-setup` skill asks about ten quick questions (each with a default) and fills in the blanks for you. Paste in a few of your own texts and it writes your voice rules too. `examples/sam.md` shows what a finished setup looks like
 
 That's it. The crew, skills and hooks load on their own. `START HERE.md` has the next steps, and the weekly jobs are optional
 
@@ -109,6 +110,7 @@ flowchart TD
 | `opportunity-scan` | you want a weekly look for roles, money and ideas |
 | `upgrade-lab` | the crew should get better, with proof |
 | `cq-mode` | any real task. it picks the playbook and sets the rules |
+| `cq-setup` | you've just installed it. it fills in the blanks with you |
 
 **The playbooks** - how i want each kind of job done. Short steps, and each one leans on a principle
 
@@ -127,11 +129,12 @@ flowchart TD
 
 They sit under `cq-mode` with 12 principles. Every principle comes from a real mistake
 
-**The hooks** - four tiny scripts. Tbh these are the bit that actually holds
+**The hooks** - five tiny scripts. Tbh these are the bit that actually holds
 
 | **hook** | **what it stops** |
 |:-:|:-:|
-| `house_rules.py` | banned words and dashes in anything the crew writes |
+| `house_rules.py` | long dashes in anything the crew writes. Add your own rules here |
+| `send_guard.py` | anything that sends, posts, pays or deletes going ahead without asking you first |
 | `verify_refs.py` | a note that names a file or link that isn't there |
 | `capture_corrections.py` | your pushback being forgotten by tomorrow |
 | `session_start.py` | a new session starting with none of yesterday's lessons |
@@ -222,7 +225,7 @@ So the important rules became scripts. A rule nobody enforces is just a preferen
 
 ```mermaid
 flowchart LR
-    Write["Crew writes a note"] --> H1{"house_rules.py<br/>banned words or dashes?"}
+    Write["Crew writes a note"] --> H1{"house_rules.py<br/>long dashes?"}
     H1 -->|"yes"| Block1["Blocked, with the reason"]
     H1 -->|"no"| H2{"verify_refs.py<br/>names a file or link<br/>that is not there?"}
     H2 -->|"yes"| Block2["Blocked: check it first"]
@@ -283,8 +286,8 @@ flowchart TD
 
 What stops it kidding itself:
 
-- **It can't edit its own tests.** The test kit, the scorer and the safety rules are locked
-- **The marker is blind.** It doesn't know which version it's marking, and it's allowed to say "idk"
+- **It can't edit its own tests.** The test kit, the scorer and the safety rules are locked. That's true from 21 Dec 2026. Before that i let it loosen the scorer twice, when it was marking right answers wrong. Both are logged
+- **The marker doesn't know whose answer it's marking.** Answers get copied out under shuffled letters first, and it's allowed to say "idk"
 - **Three runs, not one.** One run swings by a few marks all by itself
 - **It asks, it never merges.** It used to merge on its own when the tests passed. Now a pass is just a request
 - **Every test comes from a real mistake.** A leaked secret. A file retyped from memory. A claim repeated without a check
@@ -318,7 +321,7 @@ flowchart LR
 
 Kinda, yeah. With caveats
 
-The test kit has 13 jobs worth 130 marks. This is one run from 21 Dec 2026, each score is the average of 3 runs
+The test kit has 13 jobs worth 130 marks. This is one run from 21 Dec 2026. Each crew score is the average of 3 runs. Plain Claude ran once
 
 | **who** | **score /130** |
 |:-:|:-:|

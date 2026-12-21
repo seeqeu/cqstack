@@ -12,7 +12,7 @@ HOW TO RUN IT
 3. Use the crew. For each job, launch a subagent and give it the full text of the matching agent file from HQ/.claude/agents as the start of its brief: librarian for the Inbox, reviewer for the final check.
 4. [Owner] may be working live while this runs. Just before you write the report, list again every folder whose contents you count, and report what is there now.
 5. Before [Owner] sees the report, the reviewer agent checks it against the live vault. It must not be the agent that wrote it. Fix what it finds.
-6. Hooks do not fire here. Check every note you write in code: no em-dashes or en-dashes, none of the banned words in the rulebook, and the Contents links match the # headings.
+6. Hooks do not fire here. Check every note you write in code: no em-dashes or en-dashes, and the Contents links match the # headings.
 
 WHERE THE REPORT GOES
 - System/Findings/YYYY-MM-DD-weekly-review.md, in the house note format. Write files locally and upload them by file reference, so nothing is retyped. If the file exists, add -2. Never overwrite a past review.

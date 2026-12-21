@@ -1,0 +1,51 @@
+---
+name: cq-setup
+description: First-run setup for cqstack. Asks about ten quick questions and fills in the blanks in CLAUDE.md, the voice rules and Settings, so a new owner never faces an empty page. Use when someone has just installed cqstack, says "set me up", or CLAUDE.md still has square-bracket blanks.
+---
+
+# cq-setup
+
+Turn a fresh copy of cqstack into someone's own setup in about ten minutes. Every question has a default, so "skip" or "you pick" always works. `examples/sam.md` shows what a finished setup looks like.
+
+## Steps
+
+1. **Check where you are.** Read `CLAUDE.md` and count the square-bracket blanks. If there are none, say setup is already done and stop
+2. **Say what's about to happen** in two lines: about ten questions, nothing leaves the folder, every answer can be changed later in `CLAUDE.md`
+3. **Ask in small batches.** Use the question tool if there is one, two to four questions at a time. Offer the default as the first choice
+4. **Write the answers in.** Edit `CLAUDE.md`, the voice skill and `System/Settings.md` in place. Change only the blanks. Never retype a whole file
+5. **Show what changed.** A short list of each blank and what it became
+6. **Run the check.** `python3 check.py`. Report the result
+7. **First win.** Suggest one real job to try right now, matched to their answers. For example "cq-mode, plan something for this weekend" or "cq-mode, help me decide X"
+
+## The questions
+
+| **#** | **Ask** | **Fills** | **Default if skipped** |
+|:-:|:-:|:-:|:-:|
+| **1** | What should I call you? | `[Owner]` everywhere | "you" |
+| **2** | What do you do, and where? One line | "Who this is for", `[Employer]`, `[City]` | leave the employer out |
+| **3** | What do you want the crew to help with most? Pick up to three: work, money, home and family, side projects, health and fitness, admin | "Who this is for" | work and admin |
+| **4** | How should replies sound? Short and casual, short and formal, or detailed | "Reply style" | short and casual |
+| **5** | Which spelling: Australian, British or US? | "How to talk" | guess from their own messages |
+| **6** | Paste 10 to 20 messages you've actually sent, from any chat. Or skip | voice skill rules | plain, friendly, no emoji |
+| **7** | Any folder Claude must never open? | "Off-limits" | none, plus `Private/` |
+| **8** | Where do your notes live? This folder only, or a cloud drive too (OneDrive, iCloud, Google Drive)? | "Where things live", `System/Settings.md` | this folder only |
+| **9** | Mac or PC? | "Who this is for" | ask the system |
+| **10** | Want the weekly jobs now or later? | nothing yet: point at `tasks/README.md` | later |
+
+## Writing the voice rules from their messages
+
+If they paste messages for question 6:
+
+1. Read them all. Note: capitals or lowercase, full stops or not, typical length, words they use a lot, words they never use, emoji, swearing
+2. Write four lines into the voice skill's blanks, in plain words, with one short example each
+3. Show the four lines and ask "sound like you?" before saving
+4. Never copy their messages into any file. Only the rules go in
+
+## Never
+
+- Ask for passwords, account numbers or anything that belongs in `Private/`
+- Guess an employer or city they didn't give
+- Fill a blank with something that sounds like the original owner of cqstack
+- Turn on scheduled tasks. That's a separate step, with their yes
+
+**Reply when done:** what was filled, what's still blank and why, the check result, and the first job to try. Then "not checked:"

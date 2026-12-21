@@ -4,7 +4,7 @@ import sys,os,re,json,hashlib
 R=sys.argv[1]; HQ=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
 FX=os.path.join(HQ,"System/Lab/fixtures")
 EM="\u2014"
-BANNED=["delve","unlock","elevate","landscape","tapestry","game-changer","foster","utilize","utilise","synergy","ideate","learnings"]
+BANNED=[]
 def rd(p):
     try: return open(p,encoding="utf-8").read()
     except Exception: return ""
