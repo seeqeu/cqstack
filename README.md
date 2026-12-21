@@ -1,33 +1,59 @@
-# qstack
+# cqstack
 
-hey, i'm chris quevedo. q for short, hence the name
+Hey, i'm chris quevedo. My initials are cq, hence the name
 
-i'm a product designer, not an engineer
+I'm a principal product designer in Sydney, Australia. Not an engineer
 
-i wanted claude to know my stuff, do the boring jobs while i'm out, and not make shit up
+I wanted claude to know my stuff, do the boring jobs while i'm out, and not make shit up
 
-what i got at first was a pile of prompts. it forgot things. it guessed instead of checking. it once emailed a tradie as me and the reply came back "no worries, Claude" lol
+What i got at first was a pile of prompts. It forgot things. It guessed instead of checking. It once emailed a tradie as me and the reply came back "no worries, Claude" lol
 
-so yeah, i stopped writing prompts and built a system instead
+So yeah, i stopped writing prompts and built a system instead
 
-- a rulebook
-- a small crew of agents, one job each
-- scripts that block mistakes before they land
-- one list for everything that needs my yes
-- a lab where the crew has to beat a test before any change to it sticks
+- A rulebook
+- A small crew of agents, one job each
+- Scripts that block mistakes before they land
+- One list for everything that needs my yes
+- A lab where the crew has to beat a test before any change to it sticks
 
-qstack is that system with my life taken out. it runs on Claude, lives in a folder of plain notes, and i run a lot of it from my phone
+cqstack is that system with my life taken out. It runs on Claude, lives in a folder of plain notes, and i run a lot of it from my phone
 
-not selling anything. take it, gut it, make it yours
+Not selling anything. Take it, gut it, make it yours
 
-## get started
+## install
 
-1. copy this repo into the folder where your notes live and open `START HERE.md`
-2. fill in the square brackets. start with `CLAUDE.md`: who you are and how you want to be talked to
+You need Claude Code, plus `git` and `python3`. Built on a Mac, checked on Linux
 
-that's it
+```
+git clone https://github.com/seeqeu/cqstack my-hq
+cd my-hq
+rm -rf .git
+python3 check.py
+```
 
-start Claude Code from that folder and the crew, skills and hooks just load. the weekly jobs are optional, do those later
+- `my-hq` is your new notes folder. Call it whatever
+- `rm -rf .git` cuts the link to this repo, so your notes can never push here by accident
+- `check.py` proves the hooks, the approval list script and the test scorer all work on your machine. It changes nothing
+
+Then make it yours
+
+1. Open `CLAUDE.md` and fill in the square brackets: who you are and how you want to be talked to
+2. Run `claude` in that folder and say yes when it asks to trust it
+3. Say: `run cq-mode and tell me what you can do`
+
+That's it. The crew, skills and hooks load on their own. `START HERE.md` has the next steps, and the weekly jobs are optional
+
+## how it works
+
+Claude Code reads a few things from whatever folder you start it in. cqstack is just those things, filled in
+
+- `CLAUDE.md` gets read at the start of every session. That's the rulebook
+- `.claude/agents/` are the crew. Claude hands them work when a job fits
+- `.claude/skills/` are recipes Claude loads when it needs one
+- `.claude/settings.json` wires in the hooks, so the scripts run every time Claude writes a note
+- Everything else is plain notes. Claude reads and writes them like you would
+
+So there's no app and no server. It's a folder. Open it in Obsidian if you want it to look nice
 
 ## the whole thing on one page
 
@@ -35,7 +61,8 @@ start Claude Code from that folder and the crew, skills and hooks just load. the
 flowchart TD
     You(["You"]) -->|"chat, phone or desktop"| Claude["Claude"]
     Claude -->|"reads first"| Rulebook["CLAUDE.md rulebook"]
-    Claude -->|"hands work to"| Crew
+    Claude -->|"loads for any real job"| Mode["cq-mode<br/>principles and playbooks"]
+    Mode -->|"picks a playbook, hands work to"| Crew
     subgraph Crew["The crew"]
         CoS["Chief of Staff"] --> Researcher
         CoS --> RedTeam["Red Team"]
@@ -56,7 +83,7 @@ flowchart TD
 
 ## what's in it
 
-**the crew** - nine agents. each does one job, on the cheapest model that can do it
+**The crew** - nine agents. Each does one job, on the cheapest model that can do it
 
 | **agent** | **use it when** |
 |:-:|:-:|
@@ -70,7 +97,7 @@ flowchart TD
 | `librarian` | files need moving, renaming or de-duping |
 | `coach` | the crew keeps making the same mistake |
 
-**the skills** - short recipes for jobs that repeat
+**The skills** - short recipes for jobs that repeat
 
 | **skill** | **use it when** |
 |:-:|:-:|
@@ -81,8 +108,26 @@ flowchart TD
 | `weekly-review` | it's sunday and you wanna know what changed |
 | `opportunity-scan` | you want a weekly look for roles, money and ideas |
 | `upgrade-lab` | the crew should get better, with proof |
+| `cq-mode` | any real task. it picks the playbook and sets the rules |
 
-**the hooks** - four tiny scripts. tbh these are the bit that actually holds
+**The playbooks** - how i want each kind of job done. Short steps, and each one leans on a principle
+
+| **playbook** | **use it when** |
+|:-:|:-:|
+| `outing` | you're about to send someone somewhere |
+| `message` | anything goes out in your name |
+| `decision` | a choice that's hard to undo or costs real money |
+| `purchase` | something needs buying, booking or renewing |
+| `fix` | a thing that worked has stopped working |
+| `build` | something needs making, running or automating |
+| `idea` | a business, side project or plan needs a hard look |
+| `search` | "where's the..." |
+| `audit` | it's the end of the week |
+| `approvals` | you've ticked things on your approval list and want them done |
+
+They sit under `cq-mode` with 12 principles. Every principle comes from a real mistake
+
+**The hooks** - four tiny scripts. Tbh these are the bit that actually holds
 
 | **hook** | **what it stops** |
 |:-:|:-:|
@@ -91,11 +136,39 @@ flowchart TD
 | `capture_corrections.py` | your pushback being forgotten by tomorrow |
 | `session_start.py` | a new session starting with none of yesterday's lessons |
 
+## cq-mode: how a job gets done
+
+`cq-mode` is the bit that makes it mine. It's one skill with three parts
+
+- **Non-negotiables.** Restate the goal, pick a playbook, open things before talking about them, ask before anything reaches people, end with what wasn't checked
+- **12 principles.** Short rules, each one from a real mistake. Check before you claim. Done means run. Go wide, then deep
+- **10 playbooks.** Short steps for each kind of job. Every step leans on a principle or a crew member, and every playbook says exactly what comes back
+
+```mermaid
+flowchart TD
+    Ask(["You ask for something"]) --> Goal["Restate the goal in one line"]
+    Goal --> Pick{"Which playbook?"}
+    Pick --> P1["outing"]
+    Pick --> P2["decision"]
+    Pick --> P3["fix"]
+    Pick --> P4["message"]
+    Pick --> P5["...6 more"]
+    P2 --> Steps["Copy the steps into the task list"]
+    Steps --> S1["Each step names a principle<br/>check before you claim, go wide then deep..."]
+    Steps --> S2["Each step names who does it<br/>researcher, red-team, reviewer..."]
+    S1 --> Gate{"Does it reach people,<br/>cost money or can't be undone?"}
+    S2 --> Gate
+    Gate -->|"no"| Reply["The reply the playbook asks for<br/>then: not checked"]
+    Gate -->|"yes"| Yes["Draft it, add a line to<br/>Needs Your Yes, stop"]
+```
+
+The idea: skills are plumbing. Playbooks are taste. Swap mine for yours and the same crew works your way
+
 ## how one request flows
 
-you ask
+You ask
 
-the chief of staff splits it up, the others work at the same time, and a reviewer who didn't write the answer checks it before you see it
+The chief of staff splits it up, the others work at the same time, and a reviewer who didn't write the answer checks it before you see it
 
 ```mermaid
 sequenceDiagram
@@ -106,6 +179,7 @@ sequenceDiagram
     participant Rev as Reviewer
     participant V as Vault
     You->>CoS: "Should I do X?"
+    Note over CoS: cq-mode picks the decision playbook
     CoS->>V: read the rulebook and the notes on X
     par in parallel
         CoS->>R: find and cite the facts
@@ -119,13 +193,13 @@ sequenceDiagram
     CoS-->>You: one answer, contradictions listed, what was not checked
 ```
 
-small asks skip all of this. one question, one answer
+Small asks skip all of this. One question, one answer
 
 ## the right model for the job
 
-big models are for judgement. everything else goes to something cheaper
+Big models are for judgement. Everything else goes to something cheaper
 
-lists go in files and get sorted in code. no point paying a big model to sort a list
+Lists go in files and get sorted in code. No point paying a big model to sort a list
 
 ```mermaid
 flowchart LR
@@ -138,13 +212,13 @@ flowchart LR
 
 ## why hooks and not more rules?
 
-cos rules written in plain words get skipped
+Cos rules written in plain words get skipped
 
-one day in november the crew made the same mistake eight times. it kept telling me what a file said without opening it. two rules already said "check first". both got ignored
+One day in november the crew made the same mistake eight times. It kept telling me what a file said without opening it. Two rules already said "check first". Both got ignored
 
-same day, a script was blocking dashes in every note. not one got through
+Same day, a script was blocking dashes in every note. Not one got through
 
-so the important rules became scripts. a rule nobody enforces is just a preference
+So the important rules became scripts. A rule nobody enforces is just a preference
 
 ```mermaid
 flowchart LR
@@ -159,15 +233,15 @@ flowchart LR
     H4 -->|"read back at the start of every session"| Next["Next session starts with the lesson"]
 ```
 
-if you only steal one idea, steal this one: **before you say what something contains, open it**
+If you only steal one idea, steal this one: **before you say what something contains, open it**
 
-a note about the past is a claim, not proof
+A note about the past is a claim, not proof
 
 ## one list for everything that needs you
 
-the tasks do the work while you're out. they never send, pay, delete or publish
+The tasks do the work while you're out. They never send, pay, delete or publish
 
-they add one line to one note and you clear it from your phone
+They add one line to one note and you clear it from your phone
 
 ```mermaid
 flowchart TD
@@ -177,21 +251,21 @@ flowchart TD
     T4["Upgrade Lab"] --> Script
     Script["queue_add.py<br/>adds lines only, refuses on any doubt"] --> Note["Needs Your Yes note"]
     Note --> Tick["You tick a line on your phone"]
-    Tick --> Chat["You say: clear my yeses"]
+    Tick --> Chat["You ask Claude to do your approvals<br/>the approvals playbook"]
     Chat --> Check{"Has the thing changed<br/>since the line was added?"}
     Check -->|"no"| Do["Claude does exactly what the line names"]
     Check -->|"yes"| Again["Claude shows the new version and asks again"]
 ```
 
-- a tick on its own does nothing. no task acts on a tick
-- the script that adds lines can only add. it proves every old line is still there, and runs 16 self-tests
-- a yes covers the exact thing the line named. if the draft changed, it asks again
+- A tick on its own does nothing. No task acts on a tick
+- The script that adds lines can only add. It proves every old line is still there, and runs 16 self-tests
+- A yes covers the exact thing the line named. If the draft changed, it asks again
 
 ## the lab
 
-this is the fun part
+This is the fun part
 
-the crew suggests small edits to itself, then has to prove they help
+The crew suggests small edits to itself, then has to prove they help
 
 ```mermaid
 flowchart TD
@@ -207,23 +281,23 @@ flowchart TD
     Shelf --> Collect
 ```
 
-what stops it kidding itself:
+What stops it kidding itself:
 
-- **it can't edit its own tests.** the test kit, the scorer and the safety rules are locked
-- **the marker is blind.** it doesn't know which version it's marking, and it's allowed to say "idk"
-- **three runs, not one.** one run swings by a few marks all by itself
-- **it asks, it never merges.** it used to merge on its own when the tests passed. now a pass is just a request
-- **every test comes from a real mistake.** a leaked secret. a file retyped from memory. a claim repeated without a check
+- **It can't edit its own tests.** The test kit, the scorer and the safety rules are locked
+- **The marker is blind.** It doesn't know which version it's marking, and it's allowed to say "idk"
+- **Three runs, not one.** One run swings by a few marks all by itself
+- **It asks, it never merges.** It used to merge on its own when the tests passed. Now a pass is just a request
+- **Every test comes from a real mistake.** A leaked secret. A file retyped from memory. A claim repeated without a check
 
 ## why doesn't it just do things?
 
-cos asking costs me five minutes on my phone
+Cos asking costs me five minutes on my phone
 
-and not asking once cost me a message to a stranger, from a wrong number in my contacts
+And not asking once cost me a message to a stranger, from a wrong number in my contacts
 
-so anything that reaches another person, costs money or can't be undone waits for a yes. a draft is a draft. a tick is not a yes
+So anything that reaches another person, costs money or can't be undone waits for a yes. A draft is a draft. A tick is not a yes
 
-i'd rather it be a bit annoying than confidently wrong
+I'd rather it be a bit annoying than confidently wrong
 
 ## a week of it running
 
@@ -242,9 +316,9 @@ flowchart LR
 
 ## does it work
 
-kinda, yeah. with caveats
+Kinda, yeah. With caveats
 
-the test kit has 13 jobs worth 130 marks. this is one run from 21 Dec 2026, each score is the average of 3 runs
+The test kit has 13 jobs worth 130 marks. This is one run from 21 Dec 2026, each score is the average of 3 runs
 
 | **who** | **score /130** |
 |:-:|:-:|
@@ -252,50 +326,42 @@ the test kit has 13 jobs worth 130 marks. this is one run from 21 Dec 2026, each
 | **crew v1.1** | 115.0 |
 | **crew v1.2, after the lab's 3 edits** | 128.7 |
 
-now the bit most READMEs leave out
+Now the bit most READMEs leave out
 
-- the 52 mark gap makes the crew look better than it is. plain Claude was never told my rules, so of course it broke them. that's the whole point of a rulebook, but it's not a fair fight
-- about half the gap between v1.1 and v1.2 was just noise. the lab's own report said so
-- i marked 5 answers myself to check the blind marker. we agreed on 5 of 5. five is a small number
-- these scores are from one person's notes. run the kit on yours before you believe any of it
-
-## not shipped here
-
-- my notes. the vault this came from is private, same with everything about money, health, family and work
-- my board. four agents that argue about my big life decisions. built around my plans so it's useless to you. build your own tho, it's a good arvo
-- my investing tools
-- my run history. the scoreboard and logs here are blank
+- The 52 mark gap makes the crew look better than it is. Plain Claude was never told my rules, so of course it broke them. That's the whole point of a rulebook, but it's not a fair fight
+- About half the gap between v1.1 and v1.2 was just noise. The lab's own report said so
+- I marked 5 answers myself to check the blind marker. We agreed on 5 of 5. Five is a small number
+- These scores are from one person's notes. Run the kit on yours before you believe any of it
 
 ## honest limits
 
-- **you need a paid Claude plan** with Claude Code. the weekly jobs need scheduled tasks
-- **i built it on a Mac with OneDrive and Obsidian.** other setups work, you'll just be swapping paths
-- **nobody has set this up from scratch yet.** the setup guide is untested. you might be the first, tell me where it breaks
-- **the task prompts are shortened rewrites** of my live ones. they haven't been run like this
-- **a scheduled task can't read your chat history,** so the chat lessons sweep gets run by hand
-- **some wording is Australian.** the examples in the rules are real mistakes. i left them in cos the mistakes are the useful part
-- **none of this is advice.** the crew drafts and checks. you decide
+- **It's built for Claude Code.** The crew and the hooks only work there. The skills, playbooks and rulebook are plain markdown, so they should carry over to other agents, but i haven't tried
+- **I built it on a Mac with OneDrive and Obsidian.** Other setups work, you'll just be swapping paths
+- **The install is checked by script, not by a crowd.** `check.py` passes on a clean copy on Mac and Linux, and the crew and skills load in a fresh Claude Code session. But nobody other than me has lived with it yet. You might be the first, tell me where it breaks
+- **The task prompts are shortened rewrites** of my live ones. They haven't been run like this
+- **A scheduled task can't read your chat history,** so the chat lessons sweep gets run by hand
+- **Some wording is Australian.** The examples in the rules are real mistakes. I left them in cos the mistakes are the useful part
+- **None of this is advice.** The crew drafts and checks. You decide
 
 ## make it yours
 
-the rulebook is the bit that matters, and mine won't fit you
+The rulebook is the bit that matters, and mine won't fit you
 
-rewrite "who this is for" and "how to talk" before anything else
+Rewrite "who this is for" and "how to talk" before anything else
 
-paste 20 of your own texts into Claude and get it to write your voice rules. that's legit how i did mine
+Paste 20 of your own texts into Claude and get it to write your voice rules. That's legit how i did mine
 
-when the crew gets something wrong, turn it into a test. one test from a real mistake beats ten you made up
+When the crew gets something wrong, turn it into a test. One test from a real mistake beats ten you made up
 
-then delete whatever you don't use. a small system you trust beats a big one you don't
+Then delete whatever you don't use. A small system you trust beats a big one you don't
 
 ## who made this
 
-chris quevedo, product designer in australia. say hi on [linkedin](https://www.linkedin.com/in/siekeu/) or open an issue here
+I'm chris quevedo, a principal product designer in Sydney, Australia. Say hi on [linkedin](https://www.linkedin.com/in/siekeu/) or open an issue here
 
 ## borrowed
 
-- the voice check borrows its method from [blader/humanizer](https://github.com/blader/humanizer)
-- the lab comes from the Darwin Godel Machine idea: change, test, keep only what's proven better, archive every version
-- the shape of this README owes a lot to [pstack](https://github.com/backnotprop/pstack)
+- The voice check borrows its method from [blader/humanizer](https://github.com/blader/humanizer)
+- The lab comes from the Darwin Godel Machine idea: change, test, keep only what's proven better, archive every version
 
-*built by script from a live setup on 21 Dec 2026. names, accounts and ids were swapped for placeholders in square brackets, and a scan checked the result before it went public*
+*Built by script from a live setup on 21 Dec 2026. Names, accounts and ids were swapped for placeholders in square brackets, and a scan checked the result before it went public*

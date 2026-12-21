@@ -7,7 +7,7 @@ description: How to talk to [Owner] and how to write as [Owner]. Use for every r
 
 Recipes for the two voices HQ uses. The rules come from `CLAUDE.md` ("How to talk", "Chat is not a note", "Explain it, then name it") and from your own texting audit. Those stay the home of the rules. This skill says how to use them. The check method in recipe 3 is borrowed from the humanizer skill (blader/humanizer, read on 21 Dec 2026 for the stack research note) and written here in our own words. Nothing was installed.
 
-**Status:** from qstack. The scheduled task prompts in `tasks/` point at it.
+**Status:** from cqstack. The scheduled task prompts in `tasks/` point at it.
 
 ## Recipe 1 - A reply to [Owner]
 
@@ -61,4 +61,4 @@ Every report ends with one line on what was not checked: the end of a piece of w
 3. One line. If everything was checked, say what the checks were not able to cover.
 4. Never "Not checked: nothing". There is always something.
 
-*From qstack, 21 Dec 2026. The check method in recipe 3 is borrowed from the humanizer skill (blader/humanizer) and written here in our own words.*
+*From cqstack, 21 Dec 2026. The check method in recipe 3 is borrowed from the humanizer skill (blader/humanizer) and written here in our own words.*

@@ -17,4 +17,4 @@
 # Open
 
 
-*Started by Claude from the qstack template. New asks go directly above this line.*
+*Started by Claude from the cqstack template. New asks go directly above this line.*

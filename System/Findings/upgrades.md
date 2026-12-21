@@ -4,4 +4,4 @@
 
 - [date]: **[The rule in one bold sentence.]** What happened, and what would have made the run faster, cheaper or better.
 
-*Blank template from qstack, 21 Dec 2026.*
+*Blank template from cqstack, 21 Dec 2026.*
