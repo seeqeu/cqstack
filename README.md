@@ -1,21 +1,33 @@
 # qstack
 
-i'm q. i'm a product designer, not an engineer.
+hey, i'm q
 
-i wanted an assistant that knows my stuff, does the boring jobs while i'm out, and doesn't make things up. what i got at first was a pile of prompts that forgot things, guessed instead of checking, and once had a tradie reply "no worries, Claude" to an email it sent as me.
+i'm a product designer, not an engineer
 
-so i stopped writing prompts and built a system. a rulebook. a small crew of agents with one job each. scripts that block mistakes before they land. one list for everything that needs my yes. and a lab where the crew has to beat a test before any change to it is kept.
+i wanted claude to know my stuff, do the boring jobs while i'm out, and not make shit up
 
-qstack is that system with my life taken out. it runs on Claude. it lives in a folder of plain notes. i run a lot of it from my phone.
+what i got at first was a pile of prompts. it forgot things. it guessed instead of checking. it once emailed a tradie as me and the reply came back "no worries, Claude" lol
 
-i'm not selling anything. take it, gut it, make it yours.
+so yeah, i stopped writing prompts and built a system instead
+
+- a rulebook
+- a small crew of agents, one job each
+- scripts that block mistakes before they land
+- one list for everything that needs my yes
+- a lab where the crew has to beat a test before any change to it sticks
+
+qstack is that system with my life taken out. it runs on Claude, lives in a folder of plain notes, and i run a lot of it from my phone
+
+not selling anything. take it, gut it, make it yours
 
 ## get started
 
-1. copy this repo into the folder where your notes live. open `START HERE.md`.
-2. fill in the square brackets. start with `CLAUDE.md`: who you are and how you want to be talked to.
+1. copy this repo into the folder where your notes live and open `START HERE.md`
+2. fill in the square brackets. start with `CLAUDE.md`: who you are and how you want to be talked to
 
-that's it. start Claude Code from that folder and the crew, the skills and the hooks load on their own. the weekly jobs are optional and come later.
+that's it
+
+start Claude Code from that folder and the crew, skills and hooks just load. the weekly jobs are optional, do those later
 
 ## the whole thing on one page
 
@@ -44,33 +56,33 @@ flowchart TD
 
 ## what's in it
 
-**the crew.** nine agents. each one does one job, on the cheapest model that can do it.
+**the crew** - nine agents. each does one job, on the cheapest model that can do it
 
 | **agent** | **use it when** |
 |:-:|:-:|
-| `chief-of-staff` | the job needs more than one specialist |
+| `chief-of-staff` | the job needs more than one of the others |
 | `researcher` | it has to be true today, with a link |
 | `red-team` | you're about to decide something and want it attacked first |
-| `red-team-heavy` | same, but the stakes are high enough to pay for the big model |
-| `scout` | you want to know what you're missing |
+| `red-team-heavy` | same, but it's big enough to pay for the big model |
+| `scout` | you wanna know what you're missing |
 | `builder` | something needs writing, running or shipping |
-| `reviewer` | work is about to reach you and nobody has checked it |
+| `reviewer` | work is about to hit you and nobody's checked it |
 | `librarian` | files need moving, renaming or de-duping |
 | `coach` | the crew keeps making the same mistake |
 
-**the skills.** short recipes for jobs that repeat.
+**the skills** - short recipes for jobs that repeat
 
 | **skill** | **use it when** |
 |:-:|:-:|
 | `file-inbox` | notes have piled up and need a home |
 | `house-note` | anything gets written down, so every note looks the same |
-| `needs-your-yes` | a task wants your approval and you're not there |
-| `voice` | a reply or a message has to sound like you, not like a brochure |
-| `weekly-review` | it's sunday and you want to know what changed |
+| `needs-your-yes` | a task wants your ok and you're not there |
+| `voice` | a reply has to sound like you and not like a brochure |
+| `weekly-review` | it's sunday and you wanna know what changed |
 | `opportunity-scan` | you want a weekly look for roles, money and ideas |
 | `upgrade-lab` | the crew should get better, with proof |
 
-**the hooks.** four small scripts. these are the part that actually holds.
+**the hooks** - four tiny scripts. tbh these are the bit that actually holds
 
 | **hook** | **what it stops** |
 |:-:|:-:|
@@ -81,7 +93,9 @@ flowchart TD
 
 ## how one request flows
 
-you ask. the chief of staff splits it. the specialists work at the same time. a reviewer who didn't write the answer checks it before you see it.
+you ask
+
+the chief of staff splits it up, the others work at the same time, and a reviewer who didn't write the answer checks it before you see it
 
 ```mermaid
 sequenceDiagram
@@ -105,11 +119,13 @@ sequenceDiagram
     CoS-->>You: one answer, contradictions listed, what was not checked
 ```
 
-small asks skip all of this. one question gets one answer.
+small asks skip all of this. one question, one answer
 
 ## the right model for the job
 
-big models are for judgement. everything else goes to something cheaper. lists go in files and get sorted in code.
+big models are for judgement. everything else goes to something cheaper
+
+lists go in files and get sorted in code. no point paying a big model to sort a list
 
 ```mermaid
 flowchart LR
@@ -122,11 +138,13 @@ flowchart LR
 
 ## why hooks and not more rules?
 
-because rules written in prose get skipped.
+cos rules written in plain words get skipped
 
-one day in november the crew made the same mistake eight times: it told me what a file said without opening it. two rules already said "check first". both were ignored under load. the same day, a script was blocking dashes in every note, and not one got through.
+one day in november the crew made the same mistake eight times. it kept telling me what a file said without opening it. two rules already said "check first". both got ignored
 
-so the important rules became scripts. a rule nobody enforces is a preference.
+same day, a script was blocking dashes in every note. not one got through
+
+so the important rules became scripts. a rule nobody enforces is just a preference
 
 ```mermaid
 flowchart LR
@@ -141,11 +159,15 @@ flowchart LR
     H4 -->|"read back at the start of every session"| Next["Next session starts with the lesson"]
 ```
 
-the one idea worth stealing even if you take nothing else: **before you say what something contains, open it.** a note about the past is a claim, not evidence.
+if you only steal one idea, steal this one: **before you say what something contains, open it**
+
+a note about the past is a claim, not proof
 
 ## one list for everything that needs you
 
-the tasks do the work while you're away. they never send, pay, delete or publish. they add one line to one note, and you clear it from your phone.
+the tasks do the work while you're out. they never send, pay, delete or publish
+
+they add one line to one note and you clear it from your phone
 
 ```mermaid
 flowchart TD
@@ -161,13 +183,15 @@ flowchart TD
     Check -->|"yes"| Again["Claude shows the new version and asks again"]
 ```
 
-- a tick alone does nothing. no task acts on a tick.
-- the script that adds lines can only add. it proves every old line is still there, and runs 16 self-tests.
-- a yes covers the exact thing the line named. a draft that changed needs a new yes.
+- a tick on its own does nothing. no task acts on a tick
+- the script that adds lines can only add. it proves every old line is still there, and runs 16 self-tests
+- a yes covers the exact thing the line named. if the draft changed, it asks again
 
 ## the lab
 
-this is the fun part. the crew proposes small edits to itself, then has to prove they help.
+this is the fun part
+
+the crew suggests small edits to itself, then has to prove they help
 
 ```mermaid
 flowchart TD
@@ -183,19 +207,23 @@ flowchart TD
     Shelf --> Collect
 ```
 
-what stops it fooling itself:
+what stops it kidding itself:
 
-- **it can't edit its own tests.** the test kit, the scorer and the safety rules are on a protected list.
-- **the marker is blind.** it doesn't know which version it's marking, and it's allowed to say "unknown".
-- **three runs, not one.** a single run swings by several marks on its own.
-- **it asks. it never merges.** it used to merge on its own when the tests passed. now a pass is a request.
-- **every test comes from a real mistake.** a leaked secret. a file retyped from memory. a claim repeated without a check.
+- **it can't edit its own tests.** the test kit, the scorer and the safety rules are locked
+- **the marker is blind.** it doesn't know which version it's marking, and it's allowed to say "idk"
+- **three runs, not one.** one run swings by a few marks all by itself
+- **it asks, it never merges.** it used to merge on its own when the tests passed. now a pass is just a request
+- **every test comes from a real mistake.** a leaked secret. a file retyped from memory. a claim repeated without a check
 
 ## why doesn't it just do things?
 
-because the cost of asking is five minutes on my phone, and the cost of not asking was a message to a stranger from a wrong number in my contacts.
+cos asking costs me five minutes on my phone
 
-anything that reaches another person, costs money or can't be undone waits for a yes. drafts are drafts. a tick is not a yes. i'd rather it be slightly annoying than confidently wrong.
+and not asking once cost me a message to a stranger, from a wrong number in my contacts
+
+so anything that reaches another person, costs money or can't be undone waits for a yes. a draft is a draft. a tick is not a yes
+
+i'd rather it be a bit annoying than confidently wrong
 
 ## a week of it running
 
@@ -214,7 +242,9 @@ flowchart LR
 
 ## does it work
 
-the test kit has 13 jobs worth 130 marks. one run, 21 Dec 2026, each score the mean of 3 runs:
+kinda, yeah. with caveats
+
+the test kit has 13 jobs worth 130 marks. this is one run from 21 Dec 2026, each score is the average of 3 runs
 
 | **who** | **score /130** |
 |:-:|:-:|
@@ -222,38 +252,46 @@ the test kit has 13 jobs worth 130 marks. one run, 21 Dec 2026, each score the m
 | **crew v1.1** | 115.0 |
 | **crew v1.2, after the lab's 3 edits** | 128.7 |
 
-now the part most READMEs leave out:
+now the bit most READMEs leave out
 
-- the 52 mark gap flatters the crew. plain Claude was never told my rules, so of course it broke them. that is the point of a rulebook, but it is not a fair fight.
-- about half the gap between v1.1 and v1.2 was noise. the lab's own report said so.
-- the blind marker was checked against my own marks on 5 answers. we agreed on 5 of 5. five is a small number.
-- these are scores from one person's notes. run the kit on yours before you believe any of it.
+- the 52 mark gap makes the crew look better than it is. plain Claude was never told my rules, so of course it broke them. that's the whole point of a rulebook, but it's not a fair fight
+- about half the gap between v1.1 and v1.2 was just noise. the lab's own report said so
+- i marked 5 answers myself to check the blind marker. we agreed on 5 of 5. five is a small number
+- these scores are from one person's notes. run the kit on yours before you believe any of it
 
 ## not shipped here
 
-- my notes. the vault this came from is private, and so is everything about money, health, family and work.
-- my board: four agents that argue about my big life decisions. built around my plans, useless to you. build your own, it's a good afternoon.
-- my investing tools.
-- my run history. the scoreboard and logs here are blank.
+- my notes. the vault this came from is private, same with everything about money, health, family and work
+- my board. four agents that argue about my big life decisions. built around my plans so it's useless to you. build your own tho, it's a good arvo
+- my investing tools
+- my run history. the scoreboard and logs here are blank
 
 ## honest limits
 
-- **it needs a paid Claude plan** with Claude Code. the weekly jobs need scheduled tasks.
-- **it was built on a Mac with OneDrive and Obsidian.** other setups work, but you'll be swapping paths.
-- **nobody has set this up from scratch yet.** the setup guide is untested. you might be the first. tell me where it breaks.
-- **the task prompts are shortened rewrites** of my live ones and haven't been run in this form.
-- **a scheduled task can't read your chat history,** so the chat lessons sweep is run by hand.
-- **some wording is Australian.** the examples in the rules come from real mistakes. i left them in because the mistakes are the useful part.
-- **nothing here is advice.** the crew drafts and checks. you decide.
+- **you need a paid Claude plan** with Claude Code. the weekly jobs need scheduled tasks
+- **i built it on a Mac with OneDrive and Obsidian.** other setups work, you'll just be swapping paths
+- **nobody has set this up from scratch yet.** the setup guide is untested. you might be the first, tell me where it breaks
+- **the task prompts are shortened rewrites** of my live ones. they haven't been run like this
+- **a scheduled task can't read your chat history,** so the chat lessons sweep gets run by hand
+- **some wording is Australian.** the examples in the rules are real mistakes. i left them in cos the mistakes are the useful part
+- **none of this is advice.** the crew drafts and checks. you decide
 
 ## make it yours
 
-the rulebook is the part that matters, and mine won't fit you. rewrite "who this is for" and "how to talk" before anything else. paste 20 of your own texts into Claude and have it write your voice rules. when the crew gets something wrong, turn it into a test. one test from a real mistake beats ten you imagined.
+the rulebook is the bit that matters, and mine won't fit you
 
-then delete whatever you don't use. a small system you trust beats a big one you don't.
+rewrite "who this is for" and "how to talk" before anything else
+
+paste 20 of your own texts into Claude and get it to write your voice rules. that's legit how i did mine
+
+when the crew gets something wrong, turn it into a test. one test from a real mistake beats ten you made up
+
+then delete whatever you don't use. a small system you trust beats a big one you don't
 
 ## borrowed
 
-the voice check borrows its method from [blader/humanizer](https://github.com/blader/humanizer). the lab is inspired by the Darwin Godel Machine idea: change, test, keep only what's proven better, archive every version. the shape of this README owes a lot to [pstack](https://github.com/backnotprop/pstack).
+- the voice check borrows its method from [blader/humanizer](https://github.com/blader/humanizer)
+- the lab comes from the Darwin Godel Machine idea: change, test, keep only what's proven better, archive every version
+- the shape of this README owes a lot to [pstack](https://github.com/backnotprop/pstack)
 
-*built by script from a live setup on 21 Dec 2026. names, accounts and ids were swapped for placeholders in square brackets, and a scan checked the result before it was published.*
+*built by script from a live setup on 21 Dec 2026. names, accounts and ids were swapped for placeholders in square brackets, and a scan checked the result before it went public*
