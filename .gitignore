@@ -1,0 +1,9 @@
+.DS_Store
+.obsidian/workspace*.json
+.trash/
+**/_attachments/
+.git
+Private/
+.claude/settings.local.json
+.claude/worktrees/
+System/Lab/runs/
