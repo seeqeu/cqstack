@@ -28,4 +28,4 @@
 | **HQ on the computer** | local path | `[full path to the vault]` | Upgrade Lab |
 | **HQ git history** | local path | `~/Developer/hq.git` | Upgrade Lab |
 
-*Template from the HQ Kit, 21 Dec 2026. The live version this came from held about 30 rows, copied by script out of the task prompts.*
+*Template from qstack, 21 Dec 2026. The live version this came from held about 30 rows, copied by script out of the task prompts.*

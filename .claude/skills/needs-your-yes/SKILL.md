@@ -216,4 +216,4 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv) or 0)
 ~~~
 
-*From the HQ Kit, 21 Dec 2026. The script was run through a cloud connector and on a Mac before it was kept.*
+*From qstack, 21 Dec 2026. The script was run through a cloud connector and on a Mac before it was kept.*

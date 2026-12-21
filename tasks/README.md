@@ -20,4 +20,4 @@ Five prompts, each for one scheduled task in Claude. They are the live prompts w
 
 **Left out:** the investing tasks, and anything tied to one person's accounts.
 
-*From the HQ Kit, 21 Dec 2026.*
+*From qstack, 21 Dec 2026.*

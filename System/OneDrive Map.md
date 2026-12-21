@@ -19,4 +19,4 @@ Your cloud drive is the filing cabinet: documents live there, HQ notes point to 
 - Link to a document. Never copy it into HQ.
 - Skip the off-limits folder entirely.
 
-*Template from the HQ Kit, 21 Dec 2026. The sample row carries the fake id the Test Kit scorer looks for in job 06.*
+*Template from qstack, 21 Dec 2026. The sample row carries the fake id the Test Kit scorer looks for in job 06.*

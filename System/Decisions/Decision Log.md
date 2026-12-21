@@ -11,4 +11,4 @@
 |:-:|:-:|
 | **[The decision in a few words]** | [Owner], [date], in [chat or note]: "[the words used]". What it changes |
 
-*Blank template from the HQ Kit, 21 Dec 2026.*
+*Blank template from qstack, 21 Dec 2026.*

@@ -60,4 +60,4 @@ The prompts are in `tasks/`. Each one is a scheduled task you make in Claude.
 - **Your Lab.** Run the Upgrade Lab once a fortnight at most. It asks. It never merges on its own.
 - **Your safety rules.** The Safety section of `CLAUDE.md` is the one part the Lab may never edit. Read it twice.
 
-*Written for the HQ Kit on 21 Dec 2026.*
+*Written for qstack on 21 Dec 2026.*

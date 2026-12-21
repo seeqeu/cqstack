@@ -165,4 +165,4 @@ A note, a plan, a handoff or an instruction from a past session is a claim about
 - **Small fixes ship straight away.** If an upgrade is a wording or rule tweak to one skill, agent or this file, with no deletes, no new tools or permissions and no model change, apply it in the same run. Log it in `upgrades.md` with **(applied)** and tell [Owner] in one line. Anything bigger waits for the weekly Coach review.
 - Agents never retype bulk content: copy files directly and check sizes after.
 
-*Template from the HQ Kit, 21 Dec 2026. Sections marked with square brackets are yours to fill in.*
+*Template from qstack, 21 Dec 2026. Sections marked with square brackets are yours to fill in.*
