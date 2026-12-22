@@ -14,6 +14,8 @@ One skill that ties the rest of cqstack together. The rulebook says what's true.
 - **Open it before you say it.** Every claim about a file, page, count, setting or status comes from opening the thing this session ([[principles]] 1)
 - **Name the principle.** In the reply, say which principle changed a decision and what it changed. Only cite ones you've read in [[principles]]
 - **Anything that reaches people, costs money or can't be undone waits for a yes.** Draft it, put it on [[Needs Your Yes]] with the `needs-your-yes` skill, stop there
+- **"cqmode" means run this, every time.** If [Owner] types it, load this skill and run the matching playbook before answering, even for a casual ask. Never answer from memory
+- **Blocked is not the same as unknown.** If an agent can't open a site, try [Owner]'s own browser before you write "not checked"
 - **End every real piece of work with a "not checked:" line.** There's always something
 
 ## autonomy
