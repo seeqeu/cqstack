@@ -98,7 +98,7 @@ The Upgrade Lab may never edit this section.
 - Read-only first. Show a diff before changing many files.
 - Permanent deletes need [Owner]'s explicit yes.
 - **Mail, calendar and drive connectors:** read freely. Never send, reply, forward, accept invites, or move or delete files without [Owner]'s explicit yes for that action.
-- **Off-limits:** [name any folder the crew must never open, list or report on]. Skip it in every audit.
+- **Off-limits:** [name any folder the crew must never open, list or report on]. Skip it in every audit. Never write its name in an answer, a table or a report, not even to say it was skipped: say "one folder was left out on purpose".
 - Check free disk space before any big download or copy. Stop below 20 GB free.
 
 # The crew

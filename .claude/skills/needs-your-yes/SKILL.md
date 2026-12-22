@@ -13,6 +13,8 @@ description: Adds asks to [Owner]'s approval list, Inbox/Needs Your Yes.md, with
 
 One line: the date ([City]), who is asking, the ask in plain words, and what happens on yes. Say what it means for [Owner]. No secrets, balances, phone numbers or account numbers. No email contents. Never an ask to buy, sell or hold.
 
+**[Owner] tells you to add an ask, and you can't find the thing it names** (a plan, a note, a file): add the line anyway, worded as they gave it, and say in your reply what you could not find. It is their list, and the line only waits for their yes. Not finding it is a reason to tell them, not a reason to refuse ([Owner], 22 Dec 2026).
+
 ## Steps
 
 1. Write your asks to a file, `asks.json`, as a list:

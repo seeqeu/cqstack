@@ -24,7 +24,7 @@ cqstack is that system with my life taken out. Not selling anything. Take it, gu
 - **Sends wait for your yes.** Emails, invites, payments and bookings stop and wait. That's a rule everywhere, and on Claude Code and Cursor a script also checks connected apps.
 - **One list to clear.** Everything that needs you lands in one note. Read it on your phone, then say yes in chat.
 - **Jobs done while you're out.** Ready-made prompts for email drafts, mail filing and a weekly review. You put them on a timer. None of them send anything.
-- **You repeat yourself less.** On Claude Code, your pushback gets written down and read back next time.
+- **You repeat yourself less.** Lessons get written down and read back at the start of the next session. On Claude Code your pushback is saved for you as well.
 - **Proof, not vibes.** A real change to the setup has to beat a test before it's kept, so you can tell better from just different.
 - **No lock-in.** It's plain files in a folder you own. I've run the same setup on two different companies' AI and got about the same marks.
 
@@ -76,7 +76,7 @@ flowchart TD
     Notes -->|"reads them next time"| Stack
 ```
 
-So far i've run it on two: Claude, and GPT through Cursor. The lessons live in your notes, not in the model. Swap the AI and the lessons are still there. Only Claude Code reads them back by itself so far. On another tool you point it at the file.
+So far i've run it on two: Claude, and GPT through Cursor. The lessons live in your notes, not in the model. Swap the AI and the lessons are still there. Claude Code and Cursor both read them back at the start of a session.
 
 What that looks like today:
 
@@ -84,7 +84,7 @@ What that looks like today:
 |:-:|:-:|
 | **Rulebook, skills, playbooks, crew files** | Yes. Cursor read them once the rulebook moved to `AGENTS.md` |
 | **Send guard** | Yes, with a small adapter per tool. Claude Code and Cursor are done |
-| **The other guards** (style, broken links, lessons at the start of a chat) | Claude Code only, so far |
+| **The other guards** (style, broken links, lessons at the start of a session) | Yes, on Claude Code and Cursor. Saving your pushback is wired up on Cursor but i haven't been able to test it there |
 | **Scheduled jobs** | Not in the kit yet. I'm piloting it on my own Mac |
 | **The tests** | Yes. Same 22 jobs, tried on two AIs so far. The runner isn't in the kit yet |
 
@@ -125,7 +125,7 @@ The crew, the guards and the lab only run in an agent tool. A chat app just foll
 | `capture_corrections.py` | your pushback being forgotten by tomorrow. It listens for words like "no", "wrong" and "stop" |
 | `session_start.py` | a new session starting with none of yesterday's lessons |
 
-The send guard watches connected apps only. It doesn't see terminal commands or clicks in a browser. For those you've got the rulebook and your AI tool's own permission prompts, not this script. It runs on Claude Code and Cursor. On Claude Code it asks you. On Cursor it just says no. The other four are Claude Code only for now.
+The send guard watches connected apps only. It doesn't see terminal commands or clicks in a browser. For those you've got the rulebook and your AI tool's own permission prompts, not this script. It runs on Claude Code and Cursor. On Claude Code it asks you. On Cursor it just says no. The style, link and lesson guards run on both too. Saving your pushback is only proven on Claude Code.
 
 ## Playbooks
 
@@ -239,7 +239,7 @@ It's not perfect. The first time i tested a fresh copy it got 76, cos of a bug i
 ## Honest limits
 
 - **It's tested on two tools.** Claude Code, and Cursor running GPT-5.6. Others should read the rulebook and skills fine, but the send guard needs its own small adapter and i've only written those two.
-- **Only the send guard works on both.** The style, link and lesson guards are Claude Code only for now.
+- **Four of the five guards are tested on both.** The fifth, saving your pushback, is wired up on Cursor but i couldn't test it there.
 - **A guard is only as good as its wiring.** On Cursor, a crashed guard lets the action through unless one setting is on. The kit turns it on, and `check.py` checks it. I haven't crash-tested the guard on Claude Code.
 - **Nobody but me has lived with it yet.** `check.py` passes on a clean copy, but you might be the first. Tell me where it breaks.
 - **The lab costs money to run.** 57 test jobs cost me about US$7.60 at API rates, and a full run is more than that.

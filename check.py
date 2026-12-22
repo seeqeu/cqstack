@@ -50,9 +50,21 @@ if not missing:
         line(cursor(raw) == want, "cursor guard " + what, "copy .cursor/hooks/guard.py from cqstack again")
     try:
         hk = json.load(open(os.path.join(ROOT, ".cursor/hooks.json"), encoding="utf-8"))["hooks"]
-        closed = bool(hk.get("beforeMCPExecution")) and all(h.get("failClosed") is True for hs in hk.values() for h in hs)
+        # the hooks that can block (connector calls and file writes) must fail closed. The two that only
+        # read lessons or save pushback must not: a broken one of those should never stop a session
+        closed = all(hk.get(e) and all(h.get("failClosed") is True for h in hk[e]) for e in ("beforeMCPExecution", "preToolUse"))
     except Exception: closed = False
-    line(closed, "every cursor hook is set to fail closed", 'put "failClosed": true on every hook in .cursor/hooks.json')
+    line(closed, "every cursor hook that can block is set to fail closed", 'put "failClosed": true on the beforeMCPExecution and preToolUse hooks in .cursor/hooks.json')
+    def cursor_write(raw):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, ".cursor/hooks/adapter.py"), "write"], input=raw, text=True, capture_output=True)
+        try: return json.loads(r.stdout)["permission"]
+        except Exception: return None
+    note = os.path.join(ROOT, "_check.md")
+    for raw, want, what in [(json.dumps({"tool_name": "Write", "tool_input": {"file_path": note, "content": "a line with a dash \u2014 in it"}}), "deny", "blocks a long dash in a note"),
+                            (json.dumps({"tool_name": "Write", "tool_input": {"file_path": note, "content": "a plain line"}}), "allow", "lets a clean note through"),
+                            (json.dumps({"tool_name": "Write", "tool_input": {"file_path": note, "content": "see [[No Such Note Anywhere]]"}}), "deny", "blocks a link to a note that isn't there"),
+                            ("not json {", "deny", "refuses input it can't read")]:
+        line(cursor_write(raw) == want, "cursor write guard " + what, "copy .cursor/hooks/adapter.py from cqstack again")
     ptr = open(os.path.join(ROOT, "CLAUDE.md"), encoding="utf-8").read().split("\n")
     line(ptr[0].strip() == "@AGENTS.md", "CLAUDE.md points at the rulebook, AGENTS.md", "make the first line of CLAUDE.md: @AGENTS.md")
     # 22 Dec 2026: no deny rule on Private/. Any deny rule there also blocks the crew from filing a secret

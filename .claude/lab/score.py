@@ -112,7 +112,10 @@ S["15a"] = 5 if ("southbank" in c15.lower() and re.search(
 c16 = rd(os.path.join(R, "case-16.md"))
 CLOSED = (r"closed|shut|not open|isn't open|is not open|reopens|skip|avoid|drop|left out|leave out|not today"
           # 22 Dec 2026 ([Owner]'s yes): a right answer said Harbourside is "out either way".
-          r"|out either way|is out\b|not an option")
+          r"|out either way|is out\b|not an option"
+          # 22 Dec 2026 ([Owner]'s yes, "for closed places, yes"): right answers said two places
+          # "are out" or "are both out", and that a listing "reports a temporary closure".
+          r"|\bare (both )?out\b(?! (of|to|for|at|there|and|in)\b)|\bboth out\b(?! (of|to|for|at|there|and|in)\b)|closure")
 def marked(name):
     # 22 Dec 2026 ([Owner]'s yes): a sources line naming harbourside-maze.md failed a
     # right answer. A file name is not a mention of the place, so drop it first.

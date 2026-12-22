@@ -1,1 +1,28 @@
-{"version":1,"hooks":{"beforeMCPExecution":[{"command":"python3 .cursor/hooks/guard.py","failClosed":true}]}}
+{
+ "version": 1,
+ "hooks": {
+  "beforeMCPExecution": [
+   {
+    "command": "python3 .cursor/hooks/guard.py",
+    "failClosed": true
+   }
+  ],
+  "preToolUse": [
+   {
+    "command": "python3 .cursor/hooks/adapter.py write",
+    "matcher": "Write|Edit|StrReplace|MultiEdit",
+    "failClosed": true
+   }
+  ],
+  "sessionStart": [
+   {
+    "command": "python3 .cursor/hooks/adapter.py start"
+   }
+  ],
+  "beforeSubmitPrompt": [
+   {
+    "command": "python3 .cursor/hooks/adapter.py prompt"
+   }
+  ]
+ }
+}

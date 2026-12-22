@@ -67,9 +67,9 @@ The prompts are in `tasks/`. Each one is a scheduled task you make in Claude.
 Tested so far: Claude Code, and Cursor's command line agent. Nothing else has been tried.
 
 - **Carries over by itself:** the rulebook, the skills and the role files. They are plain text. The rulebook is `AGENTS.md`, a name many AI tools look for. `CLAUDE.md` is two lines that point Claude Code at it. In the Cursor test every role ran on one model, so the model named in each role file did nothing.
-- **Needs its own adapter:** the send guard, which stops a connected app from sending, inviting, moving, deleting or buying without your yes. Claude Code and Cursor are covered. No other tool is yet, so don't connect your mail or calendar to one.
+- **Needs its own adapter:** the guards. The main one is the send guard, which stops a connected app from sending, inviting, moving, deleting or buying without your yes. Claude Code and Cursor are covered. No other tool is yet, so don't connect your mail or calendar to one.
 - **Cursor says no, not "are you sure?".** The guard refuses the action outright. Keep `"failClosed": true` in `.cursor/hooks.json`: without it, a crashed guard let a send through in our test.
-- **Claude Code only:** the other hooks (long dashes, dead links, past lessons, catching your corrections). Elsewhere those are written rules, and nothing enforces them.
+- **Also on Cursor:** the hooks for long dashes, dead links and past lessons run through `.cursor/hooks/adapter.py`, tested with a real run. The one that saves your corrections is wired up there but not tested.
 - **Not guarded on any tool:** shell commands and browser clicks. The send guard only sees connected apps.
 
 *Written for cqstack on 21 Dec 2026. Other tools added 22 Dec 2026.*
