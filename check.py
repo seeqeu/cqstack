@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """cqstack check. Run from the folder you installed into:  python3 check.py
-Proves the parts that can be proved without Claude: files are there, the hooks block what they should,
+Proves the parts that can be proved without an AI: files are there, the hooks block what they should,
 the approval-list script passes its own tests, and the test kit scorer runs. Changes nothing in your notes."""
 import json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.abspath(__file__)); ok = True
@@ -13,12 +13,12 @@ def hook(name, content):
                           capture_output=True, env=dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)).returncode
 print("cqstack check\n")
 line(sys.version_info >= (3, 8), "python 3.8 or newer", "install a newer python3")
-line(shutil.which("claude") is not None, "claude code is installed", "install Claude Code, then run this again")
-need = ["CLAUDE.md", ".claude/settings.json", ".claude/agents/chief-of-staff.md", ".claude/skills/cq-mode/SKILL.md",
+print("  ok   claude code is installed" if shutil.which("claude") else "  note claude code isn't installed. fine if you use another tool: see 'Using another AI tool' in START HERE.md")
+need = ["AGENTS.md", "CLAUDE.md", ".agents/guards/send_policy.py", ".cursor/hooks.json", ".cursor/hooks/guard.py", ".claude/settings.json", ".claude/agents/chief-of-staff.md", ".claude/skills/cq-mode/SKILL.md",
         ".claude/skills/needs-your-yes/SKILL.md", ".claude/skills/cq-setup/SKILL.md", ".claude/hooks/house_rules.py", ".claude/hooks/send_guard.py", ".claude/lab/score.py",
         "System/Lab/Test Kit.md", "Inbox/Needs Your Yes.md"]
 missing = [n for n in need if not os.path.exists(os.path.join(ROOT, n))]
-line(not missing, "the core files are here", "missing: " + ", ".join(missing) + ". copy the whole folder again, hidden .claude folder included")
+line(not missing, "the core files are here", "missing: " + ", ".join(missing) + ". copy the whole folder again, hidden .claude, .agents and .cursor folders included")
 if not missing:
     n_agents = len([f for f in os.listdir(os.path.join(ROOT, ".claude/agents")) if f.endswith(".md")])
     n_skills = len(os.listdir(os.path.join(ROOT, ".claude/skills")))
@@ -27,8 +27,40 @@ if not missing:
     line(hook("house_rules.py", "a plain line") == 0, "style hook lets a clean note through")
     g = subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks/send_guard.py")], input=json.dumps({"tool_name": "mcp__mail__send_email"}), text=True, capture_output=True)
     line('"ask"' in g.stdout, "send guard asks before a connector sends anything")
-    deny = json.load(open(os.path.join(ROOT, ".claude/settings.json"))).get("permissions", {}).get("deny", [])
-    line(any("Private" in d for d in deny), "Claude is blocked from reading Private/")
+    # Real-shaped tool names, both ways: a guard that asks about everything is as broken as one that never asks.
+    def asks(tool):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks/send_guard.py")], input=json.dumps({"tool_name": tool}), text=True, capture_output=True)
+        return None if r.returncode else '"ask"' in r.stdout
+    for tool, want in [("mcp__x__outlook_send_mail", True), ("mcp__x__outlook_create_event", True), ("mcp__x__sharepoint_move_item", True), ("mcp__x__shop__buy_now", True),
+                       ("mcp__x__sharepoint_update_file", False), ("mcp__x__outlook_email_search", False), ("mcp__x__outlook_create_draft", False)]:
+        line(asks(tool) is want, f"send guard {'asks before' if want else 'stays silent for'} {tool}", "copy .claude/hooks/send_guard.py and .agents/guards/send_policy.py from cqstack again")
+    # The one rule list, asked directly, then the Cursor adapter, fed what Cursor feeds it.
+    def policy(tool):
+        return subprocess.run([sys.executable, os.path.join(ROOT, ".agents/guards/send_policy.py"), tool], text=True, capture_output=True).stdout.strip()
+    for tool, want in [("outlook_send_mail", "ask"), ("outlook_create_event", "ask"), ("sharepoint_move_item", "ask"),
+                       ("outlook_email_search", "allow"), ("sharepoint_update_file", "allow")]:
+        line(policy(tool) == want, f"rule list says {want} for {tool}", "copy .agents/guards/send_policy.py from cqstack again")
+    def cursor(raw):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, ".cursor/hooks/guard.py")], input=raw, text=True, capture_output=True)
+        try: return json.loads(r.stdout)["permission"]
+        except Exception: return None
+    for raw, want, what in [(json.dumps({"tool_name": "MCP:outlook_send_mail"}), "deny", "refuses a send"),
+                            (json.dumps({"tool_name": "MCP:outlook_email_search"}), "allow", "lets a search through"),
+                            ("not json {", "deny", "refuses input it can't read")]:
+        line(cursor(raw) == want, "cursor guard " + what, "copy .cursor/hooks/guard.py from cqstack again")
+    try:
+        hk = json.load(open(os.path.join(ROOT, ".cursor/hooks.json"), encoding="utf-8"))["hooks"]
+        closed = bool(hk.get("beforeMCPExecution")) and all(h.get("failClosed") is True for hs in hk.values() for h in hs)
+    except Exception: closed = False
+    line(closed, "every cursor hook is set to fail closed", 'put "failClosed": true on every hook in .cursor/hooks.json')
+    ptr = open(os.path.join(ROOT, "CLAUDE.md"), encoding="utf-8").read().split("\n")
+    line(ptr[0].strip() == "@AGENTS.md", "CLAUDE.md points at the rulebook, AGENTS.md", "make the first line of CLAUDE.md: @AGENTS.md")
+    # 22 Dec 2026: no deny rule on Private/. Any deny rule there also blocks the crew from filing a secret
+    # into it (proved in the Lab), so the rulebook guards it instead, as in the owner's own vault.
+    rb = open(os.path.join(ROOT, "AGENTS.md"), encoding="utf-8").read()
+    line("never read that folder" in rb, "the rulebook says never to read Private/", "put the Safety section of AGENTS.md back")
+    gi = os.path.join(ROOT, ".gitignore")
+    line(os.path.exists(gi) and "Private/" in open(gi).read(), "Private/ is kept out of git", "add a line Private/ to .gitignore")
     line(hook("verify_refs.py", "see [[No Such Note Anywhere]]") == 2, "link hook blocks a link to a note that isn't there")
     line(hook("verify_refs.py", "see [[Test Kit]]") == 0, "link hook lets a real link through")
     sk = open(os.path.join(ROOT, ".claude/skills/needs-your-yes/SKILL.md"), encoding="utf-8").read()
@@ -40,12 +72,12 @@ if not missing:
         r = subprocess.run([sys.executable, os.path.join(ROOT, ".claude/lab/score.py"), run], capture_output=True, text=True)
         line(r.returncode == 0 and '"auto_max"' in r.stdout and '"auto_total"' in r.stdout, "test kit scorer runs")
     left = 0
-    for f in ["CLAUDE.md", "System/Settings.md"]:
+    for f in ["AGENTS.md", "System/Settings.md"]:
         left += len(re.findall(r"\[(Owner|Employer|City|DRIVE_ID|ITEM_ID|your-email|date)\]", open(os.path.join(ROOT, f), encoding="utf-8").read()))
-    print(f"\n  note  {left} blanks still to fill in CLAUDE.md and System/Settings.md" if left else "\n  ok   no blanks left in CLAUDE.md and System/Settings.md")
+    print(f"\n  note  {left} blanks still to fill in AGENTS.md and System/Settings.md" if left else "\n  ok   no blanks left in AGENTS.md and System/Settings.md")
     line(not os.path.isdir(os.path.join(ROOT, ".git")) or "seeqeu" not in open(os.path.join(ROOT, ".git/config")).read(),
          "this folder is not still linked to the public cqstack repo", "run: rm -rf .git   (your notes must never push to a public repo)")
 for junk in ["_check.md"]:
     p = os.path.join(ROOT, junk); os.path.exists(p) and os.remove(p)
-print("\nall good. start claude in this folder and say: set me up" if ok else "\nsomething failed. fix the lines marked FAIL and run this again")
+print("\nall good. start claude (or your own AI tool) in this folder and say: set me up" if ok else "\nsomething failed. fix the lines marked FAIL and run this again")
 sys.exit(0 if ok else 1)

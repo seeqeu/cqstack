@@ -10,7 +10,7 @@ Every crew version and how it scored. Each score is the mean of 3 runs, with the
 
 # Versions
 
-| **Version** | **Date** | **Score /210 (mean of 3)** | **Spread** | **Cost** | **Kept?** | **What changed** | **Why** |
+| **Version** | **Date** | **Score /245 (mean of 3)** | **Spread** | **Cost** | **Kept?** | **What changed** | **Why** |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
 # Test Kit changes

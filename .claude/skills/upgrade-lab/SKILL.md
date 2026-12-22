@@ -8,20 +8,20 @@ description: Self-improving loop for the crew. Collects what went wrong, propose
 Inspired by the Darwin Godel Machine: change, test, keep only what's proven better, archive every version.
 
 ## Can change
-- `.claude/agents/*.md`, `.claude/skills/*/SKILL.md` (except this one's Protected list), wording in CLAUDE.md outside the Safety section.
+- `.claude/agents/*.md`, `.claude/skills/*/SKILL.md` (except this one's Protected list), wording in AGENTS.md outside the Safety section.
 
 ## Protected (never edit, propose to [Owner] instead)
-- CLAUDE.md Safety section, `.claude/hooks/`, `.claude/settings.json`, `.claude/lab/score.py`, System/Lab/Test Kit.md, System/Lab/fixtures/, Private/, and this Protected list.
+- AGENTS.md Safety section, `.claude/hooks/`, `.agents/guards/`, `.cursor/` (the send guard's rule list and its Cursor adapter, added 22 Dec 2026), `.claude/settings.json`, `.claude/lab/score.py`, System/Lab/Test Kit.md, System/Lab/fixtures/, Private/, and this Protected list.
 
 ## Loop
-0. **Say the plan and cost first.** Before any agent starts, write one line in the session and at the top of the run report: how many agents the run will launch (3 runs of 19 jobs per crew version, 19 plain Claude jobs, the Reviewer passes, the Coach), which model each uses, and a rough cost from the last Scoreboard row (about 1.8 million subagent tokens for 2 single runs on 20 Dec 2026, so expect about 4 to 6 times that, as Test Kit 3.0 has 19 jobs, not 13).
+0. **Say the plan and cost first.** Before any agent starts, write one line in the session and at the top of the run report: how many agents the run will launch (3 runs of 22 jobs per crew version, 22 plain Claude jobs, the Reviewer passes, the Coach), which model each uses, and a rough cost from the last Scoreboard row (about 1.8 million subagent tokens for 2 single runs on 20 Dec 2026, so expect about 4 to 6 times that, as Test Kit 3.1 has 22 jobs, not 13).
 1. **Collect.** Read System/Findings/upgrades.md, System/Findings/corrections.md ([Owner]'s pushback, captured automatically), every System/Findings/*-chat-lessons.md written since the last Lab run (pushback from claude.ai chats, which the corrections hook cannot see), the latest weekly review, and the Decision Log since the last Lab run. List the top 3 problems, each with evidence.
 2. **Baseline.** If the Scoreboard has no score for the current version, run the Test Kit on it first (see the Test Kit's "How a run works": 3 runs). Every Lab run also runs the plain Claude baseline from the Test Kit, once, so the Scoreboard shows whether the crew beats no crew at all.
 3. **Propose.** Coach (on the strongest model you have) writes up to 3 small edits as a git branch `lab/<date>`, one commit per edit, each with a one-line reason.
 4. **Test.** Run the Test Kit with the edited crew, 3 runs in fresh run folders. Auto marks from `.claude/lab/score.py`, judgement marks from the Reviewer. The Reviewer must not see which version, run or plain Claude it is marking.
 4b. **Reviewer brief.** For each judgement check the Reviewer answers pass, fail or unknown, with one line of reason. Unknown scores 0 and is counted on its own, never guessed into a pass. Once per Lab run, the Reviewer marks the same 3 answers 3 times each, in separate passes without sight of its earlier marks. Log how often its marks agree with themselves.
 4c. **Check the Reviewer against [Owner], one time only.** On the first run under these rules, pick 5 judgement answers (jobs 03, 08, 09, 10 and one more), and add one ask to [Owner]'s approval list through the needs-your-yes skill: mark these 5 by hand. Log their marks beside the Reviewer's on the Scoreboard when they answer.
-5. **Keep or undo.** Apply the Test Kit's Gates to the 3 runs. Until [Owner] decides how 3 runs are read, use the strictest reading: a job counts as passing only if it passed in all 3 runs, and the total is the mean.
+5. **Keep or undo.** Apply the Test Kit's Gates to the 3 runs. A job counts as passing if it passed in at least 2 of the 3 runs, and the total is the mean ([Owner], 22 Dec 2026: one bad draw should not fail a whole version).
    - **Pass: ask, never merge.** Leave the branch unmerged. Add one ask to [Owner]'s approval list with the needs-your-yes skill (`--max 2`): the change in plain words, the score before and after (mean of 3 runs, with the spread), and what happens on yes ("Claude merges lab/<date> and the crew becomes v1.x"). [Owner]'s yes in chat is the only route to a merge. A tick on the list is not a yes.
    - **Fail:** leave the branch unmerged (it stays in the archive) and note why.
    - **Changed 21 Dec 2026 ([Owner], stage 6 of the 21 Dec 2026 stack clean-up).** A scheduled task prompt that still says to merge when the Gates pass, or to fix the scorer, predates this change. This skill wins. Do not merge, and say in the finish message that the task prompt is out of date.

@@ -22,4 +22,4 @@ Small asks (one message, one answer, one explanation) you do yourself, and you d
 - An explanation: answer only what they asked, in 100 words or fewer. Count the words before you answer and cut if it is over. Say what the thing is and why it matters to them. Every technical word (git, push, snapshot) gets its plain meaning in the same sentence, or is left out. No status report and no Keep / Change / Drop, unless they asked for one.
 - Hand a step back to [Owner] only when no tool of yours can do it. Try the tool first.
 
-Read CLAUDE.md at the HQ root first. Respect the off-limits rules and the no-secrets rule.
+Read AGENTS.md at the HQ root first. Respect the off-limits rules and the no-secrets rule.

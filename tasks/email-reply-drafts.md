@@ -10,7 +10,7 @@ WHY THIS EXISTS
 - Replies are ready before [Owner] looks, so the human part is a 5 second yes or no. The draft sits in the Drafts folder and one line goes on the approval list.
 
 STEP 1: READ THE RULES
-- Read HQ/CLAUDE.md. Follow its Safety section and the voice skill's recipe for writing as [Owner].
+- Read HQ/AGENTS.md. Follow its Safety section and the voice skill's recipe for writing as [Owner].
 - Read the approval note. Any email that already has an unticked "Email drafts" line there has been handled: skip it.
 
 STEP 2: FIND MAIL THAT NEEDS A REPLY

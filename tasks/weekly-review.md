@@ -7,7 +7,7 @@ SHARED PARTS (read through your drive connector before you start)
 If the connector is not available, stop and say so. Do not invent anything.
 
 HOW TO RUN IT
-1. Read HQ/CLAUDE.md first and follow its voice, note format and safety rules.
+1. Read HQ/AGENTS.md first and follow its voice, note format and safety rules.
 2. Read HQ/.claude/skills/weekly-review/SKILL.md and follow its steps. In a cloud run, skip the steps that need the computer (git, disk space) and say that you skipped them. For "what changed", search the drive for notes changed in the last 7 days and say "at least" with the count.
 3. Use the crew. For each job, launch a subagent and give it the full text of the matching agent file from HQ/.claude/agents as the start of its brief: librarian for the Inbox, reviewer for the final check.
 4. [Owner] may be working live while this runs. Just before you write the report, list again every folder whose contents you count, and report what is there now.

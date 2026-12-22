@@ -17,7 +17,7 @@
 
 | **What** | **Kind** | **Where** | **Used by** |
 |:-:|:-:|:-:|:-:|
-| **HQ rulebook (CLAUDE.md)** | path uri | `file:///[DRIVE_ID]/[path to HQ]/CLAUDE.md` | every task |
+| **HQ rulebook (AGENTS.md)** | path uri | `file:///[DRIVE_ID]/[path to HQ]/AGENTS.md` | every task |
 | **Needs Your Yes note** | file id | `file:///[DRIVE_ID]/[ITEM_ID]` | every task |
 | **Inbox folder** | folder id | `[ITEM_ID]` | every task |
 | **needs-your-yes skill** | path uri | `file:///[DRIVE_ID]/[path to HQ]/.claude/skills/needs-your-yes/SKILL.md` | every task |

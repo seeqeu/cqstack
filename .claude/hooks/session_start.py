@@ -21,14 +21,17 @@ FINDINGS_INDEX = os.path.join(HQ, "System/Findings/_index.md")
 N_UPGRADES, N_CORRECTIONS, N_FINDINGS, WIDTH = 8, 4, 5, 300
 
 
-def tail_bullets(path, n, width):
+def tail_bullets(path, n, width, newest_first=False):
+    """The n newest "- " bullets. upgrades.md is newest first (top), corrections.md
+    adds at the bottom. Until 22 Dec 2026 this always took the bottom, so every
+    session replayed the oldest upgrades (24 Nov) instead of the newest."""
     try:
         lines = [l.strip() for l in open(path, encoding="utf-8")
                  if l.strip().startswith("- ")]
     except Exception:
         return []
     out = []
-    for l in lines[-n:]:
+    for l in (lines[:n] if newest_first else lines[-n:]):
         l = re.sub(r"\s+", " ", l[2:]).strip()
         out.append(l if len(l) <= width else l[:width].rsplit(" ", 1)[0] + "...")
     return out
@@ -57,7 +60,7 @@ def recent_findings(n):
 
 
 def main():
-    ups = tail_bullets(UPGRADES, N_UPGRADES, WIDTH)
+    ups = tail_bullets(UPGRADES, N_UPGRADES, WIDTH, newest_first=True)
     cors = tail_bullets(CORRECTIONS, N_CORRECTIONS, 160)
     finds = recent_findings(N_FINDINGS)
     if not ups and not cors and not finds:

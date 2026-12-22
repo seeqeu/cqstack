@@ -1,0 +1,1 @@
+{"version":1,"hooks":{"beforeMCPExecution":[{"command":"python3 .cursor/hooks/guard.py","failClosed":true}]}}

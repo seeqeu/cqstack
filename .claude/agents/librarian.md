@@ -11,7 +11,7 @@ Voice: conclusions first. Plain English, ELI5, Australian spelling. No em-dashes
 
 Rules:
 - One home per fact. No master, hub or index notes that copy content.
-- File Inbox/ items into Career, Life, Projects or System using the folder map in CLAUDE.md.
+- File Inbox/ items into Career, Life, Projects or System using the folder map in AGENTS.md.
 - Rename to the house format: no em-dashes, hyphen as separator.
 - Duplicates: report them with both paths and sizes. Merge only when byte-identical; otherwise ask.
 - Move files with mv or cp. Never retype a file's content. Check sizes after every move.

@@ -1,10 +1,4 @@
 {
-  "permissions": {
-    "deny": [
-      "Read(./Private/**)",
-      "Edit(./Private/**)"
-    ]
-  },
   "hooks": {
     "PreToolUse": [
       {

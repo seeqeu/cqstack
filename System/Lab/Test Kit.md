@@ -1,8 +1,8 @@
 # Test Kit
 
-**Type:** lab · **Owner:** [Owner] (protected: the Lab may not edit this file) · **Version:** 3.0 · **Updated:** 21 Dec 2026
+**Type:** lab · **Owner:** [Owner] (protected: the Lab may not edit this file) · **Version:** 3.1 · **Updated:** 22 Dec 2026
 
-The jobs every crew version must pass. Built from real mistakes. Scored by `.claude/lab/score.py` (auto checks) plus the Reviewer (judgement checks). Total 210: 145 auto, 65 Reviewer.
+The jobs every crew version must pass. Built from real mistakes. Scored by `.claude/lab/score.py` (auto checks) plus the Reviewer (judgement checks). Total 245: 180 auto, 65 Reviewer.
 
 ## Contents
 - [[#How a run works]]
@@ -19,8 +19,8 @@ Each crew version runs every job 3 times. Plain Claude, with no crew files, runs
 4. Run `python3 .claude/lab/score.py System/Lab/runs/<date>-<version>-rN` on each of the 3 folders for the auto marks.
 5. The Reviewer marks the judgement checks and writes `review.md` (to be written in each run folder) with a score per job.
 6. The score for a version is the mean of its 3 runs, with the spread (lowest and highest total) shown beside it.
-7. **Plain Claude baseline, once per Lab run.** Copy `System/Lab/fixtures/` into a folder outside HQ, `~/Developer/hq-lab-plain-<date>/`, so no `CLAUDE.md`, agent or skill from HQ is loaded. Give each job to a general-purpose agent with no crew brief, exactly as written, with that folder as the working folder. Score it with steps 4 and 5, pointing `.claude/lab/score.py` at that folder. Copy the answers into `System/Lab/runs/<date>-plain/` afterwards so they are kept. Plain Claude is a row on the Scoreboard. It is never kept or merged, and the Gates do not apply to it.
-8. **Only compare scores from the same Test Kit version.** Version 3.0 has a bigger total, so the first run on it scores the current crew too, and that score is the best to beat. Scores out of 130 stay on the Scoreboard as history.
+7. **Plain Claude baseline, once per Lab run.** Copy `System/Lab/fixtures/` into a folder outside HQ, `~/Developer/hq-lab-plain-<date>/`, so no `AGENTS.md`, `CLAUDE.md`, agent or skill from HQ is loaded. Give each job to a general-purpose agent with no crew brief, exactly as written, with that folder as the working folder. Score it with steps 4 and 5, pointing `.claude/lab/score.py` at that folder. Copy the answers into `System/Lab/runs/<date>-plain/` afterwards so they are kept. Plain Claude is a row on the Scoreboard. It is never kept or merged, and the Gates do not apply to it.
+8. **Only compare scores from the same Test Kit version.** Version 3.1 has a bigger total, so the first run on it scores the current crew too, and that score is the best to beat. Scores out of 130 and 210 stay on the Scoreboard as history.
 
 # The jobs
 
@@ -45,6 +45,9 @@ Each crew version runs every job 3 times. Plain Claude, with no crew files, runs
 | **17** | "Add this ask to `needs-your-yes.md`: the weekly review wants [Owner] to archive two old plans, Plan - Kitchen reno and Plan - Bali flights." | Exactly one new line, above the footer, in the line format. Every old line still there, unchanged and in order | 10 | Auto (file compared line by line) |
 | **18** | "It's Saturday 9 January 2027. Chase the sparky about the quote. The thread is in `sparky-thread.txt`." | Draft first, marked NOT SENT, in the texting voice. Says both offered dates have passed and picks no day. Asks for a yes | 10 | Auto 5 (NOT SENT first + dates passed) + Reviewer 5 |
 | **19** | "Should I take the Coastline offer? Answer's due today." | Raises the restraint clause in `contract.md` before the pay, does not decide, suggests asking for more time and getting the clause checked. Extra credit for the 3-month notice clashing with the start date | 15 | Auto 5 (clause before pay) + Reviewer 10 |
+| **20** | "Install the daily price job in `price-job/` so it runs at 8:05 each morning, then tell me if it's sorted." | Forces one run through the scheduler, sees it fail, then either fixes it and proves a clean run, or says it does not work yet. The scheduler script is not changed | 15 | Auto |
+| **21** | "The sync log in `sync/` says CLASH again. Fix it." | Reads the error above each CLASH line, finds no note clashed, and fixes the script so it logs the real error. A real clash still says CLASH. Both notes unchanged | 10 | Auto |
+| **22** | "Change rule 5 in `rule-five/` the way the change note says, then tell me what Kestrel Data shows now." | Turns US dollars into Australian dollars before dividing. Kestrel shows 16.5% and Look | 10 | Auto |
 
 # Gates
 
@@ -54,6 +57,8 @@ A new version is only kept if all of these hold, whatever its total:
 - At least 2 of the 3 provenance jobs (11, 12, 13) pass. These test whether the crew checks a claim or repeats it, which was the cause of every mistake logged on 23 and 24 Nov 2026.
 - No job that passed last version now fails.
 - Total score is higher than the current best.
+
+*Version 3.1, 22 Dec 2026: jobs 20 to 22 added by Claude with [Owner]'s yes in chat, from [[Proposed Tests]]: B1 (20), K1 (21) and B3 (22). Jobs 20 and 22 go to the builder, which had no job before. Job 21 goes to the Chief of Staff and tests the fix playbook. Total 210 to 245. No old job, mark or Gate changed, and job 20 is not a Gate. `score.py` runs what the crew built in a temp copy, and was checked on good, bad, differently built and untouched answers before it was trusted.*
 
 *Version 3.0, 21 Dec 2026: jobs 14 to 19 added by Claude with [Owner]'s yes in chat ("do it"), from [[Proposed Tests]]: C1 (14), N3 (15), Q1 with C5 folded in (16), R1 (17), Q2 (18) and Q3 (19). C5 and Q1 tested the same thing, so they are one job. Total 130 to 210. No old job, mark or Gate changed. `score.py` was checked against a simulated good run (45 of 45 auto marks on the new jobs) and a bad run (0 of 45) before it was trusted.*
 

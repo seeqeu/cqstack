@@ -9,7 +9,7 @@ STEP 0: CHECK THE TOOLS
 - If either is missing, write nothing. Add one ask to the approval list that names the missing tool, if you can reach the list. Then stop.
 
 STEP 1: READ THE LAST SWEEP
-- Read HQ/CLAUDE.md first.
+- Read HQ/AGENTS.md first.
 - Find the newest *-chat-lessons.md in System/Findings. Read its "Last sweep" date and its lessons.
 - Read System/Findings/upgrades.md, so you do not log a lesson that is already there.
 

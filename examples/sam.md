@@ -1,6 +1,6 @@
 # Example - Sam
 
-**Type:** example · **What it is:** how the blanks in `CLAUDE.md` look once `cq-setup` has run, for a made-up person
+**Type:** example · **What it is:** how the blanks in `AGENTS.md` look once `cq-setup` has run, for a made-up person
 
 Sam is not a real person. Copy the shape, not the content.
 

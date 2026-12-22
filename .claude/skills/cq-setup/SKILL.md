@@ -1,6 +1,6 @@
 ---
 name: cq-setup
-description: First-run setup for cqstack. Asks about ten quick questions and fills in the blanks in CLAUDE.md, the voice rules and Settings, so a new owner never faces an empty page. Use when someone has just installed cqstack, says "set me up", or CLAUDE.md still has square-bracket blanks.
+description: First-run setup for cqstack. Asks about ten quick questions and fills in the blanks in AGENTS.md, the voice rules and Settings, so a new owner never faces an empty page. Use when someone has just installed cqstack, says "set me up", or AGENTS.md still has square-bracket blanks.
 ---
 
 # cq-setup
@@ -9,12 +9,12 @@ Turn a fresh copy of cqstack into someone's own setup in about ten minutes. Ever
 
 ## Steps
 
-1. **Check where you are.** Read `CLAUDE.md` and count the square-bracket blanks. If there are none, say setup is already done and stop
-2. **Say what's about to happen** in two lines: about ten questions, nothing leaves the folder, every answer can be changed later in `CLAUDE.md`
+1. **Check where you are.** Read `AGENTS.md` and count the square-bracket blanks. If there are none, say setup is already done and stop
+2. **Say what's about to happen** in two lines: about ten questions, nothing leaves the folder, every answer can be changed later in `AGENTS.md`
 3. **Ask in small batches.** Use the question tool if there is one, two to four questions at a time. Offer the default as the first choice
 4. **Write the answers in.**
    - The name blanks (`[Owner]`, `[City]`, `[Employer]`) appear across many files. Replace every one with a short script over the folder's `.md` files, but skip `System/Lab/fixtures/`: the tests need those files exactly as they are. Then search again and prove none are left. No employer (self-employed, student, retired): use their business name, or "their work"
-   - Edit the sentence blanks in `CLAUDE.md`, the voice skill and `System/Settings.md` in place. Never retype a whole file
+   - Edit the sentence blanks in `AGENTS.md`, the voice skill and `System/Settings.md` in place. Never retype a whole file
    - Remove the "Fill this in" and "Fill these in" prompt lines once the lines under them are filled
    - **Only write what they said.** A line with no answer stays exactly as it was. Never invent an aim, a project or a detail to make a line look finished
 5. **Show what changed.** A short list of each blank and what it became
@@ -32,7 +32,7 @@ Turn a fresh copy of cqstack into someone's own setup in about ten minutes. Ever
 | **4** | How should replies sound? Short and casual, short and formal, or detailed | "Reply style" | short and casual |
 | **5** | Which spelling: Australian, British or US? | "How to talk" | guess from their own messages |
 | **6** | Paste 10 to 20 messages you've actually sent, from any chat. Or skip | voice skill rules | plain, friendly, no emoji |
-| **7** | Any folder Claude must never open? | "Off-limits" | none, plus `Private/` |
+| **7** | Any folder Claude must never open? | "Off-limits" | none |
 | **8** | Where do your notes live? This folder only, or a cloud drive too (OneDrive, iCloud, Google Drive)? | "Where things live", `System/Settings.md` | this folder only |
 | **9** | Mac or PC? | "Who this is for" | ask the system |
 | **10** | Want the weekly jobs now or later? | nothing yet: point at `tasks/README.md` | later |
@@ -53,6 +53,6 @@ If they paste messages for question 6:
 - Fill a blank with something that sounds like the original owner of cqstack
 - Turn on scheduled tasks. That's a separate step, with their yes
 - Touch anything in `System/Lab/fixtures/`
-- Add a deny rule or change `.claude/settings.json` without saying so in the reply. Adding their off-limits folder to the deny list is good, just say you did it
+- Add a deny rule or change `.claude/settings.json` without saying so in the reply. Adding their off-limits folder to the deny list is good, just say you did it. Never add `Private/`: any deny rule on it also stops the crew filing a secret into it. The rulebook and `.gitignore` protect it instead
 
 **Reply when done:** what was filled, what's still blank and why, the check result, and the first job to try. Then "not checked:"

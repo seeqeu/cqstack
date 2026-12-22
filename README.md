@@ -1,24 +1,36 @@
 # cqstack
 
-Hey, i'm chris quevedo. My initials are cq, hence the name
+Hey, i'm chris quevedo. My initials are cq, hence the name.
 
-I'm a principal product designer in Sydney, Australia. Not an engineer
+I'm a principal product designer in Sydney, Australia. Not an engineer.
 
-I wanted claude to know my stuff, do the boring jobs while i'm out, and not make shit up. What i got at first was a pile of prompts. It forgot things. It guessed instead of checking. It once emailed a tradie as me and the reply came back "no worries, Claude" lol
+I wanted an AI that knows my stuff, do the boring jobs while i'm out, and not make shit up. What i got at first was a pile of prompts. It forgot things. It guessed instead of checking. It once emailed a tradie as me and the reply came back "no worries, Claude" lol.
 
-So i stopped writing prompts and built a system instead
+So i stopped writing prompts and built a system instead.
 
-- A rulebook
-- A small crew of agents, one job each
-- Scripts that block mistakes before they land
-- One list for everything that needs my yes
-- A lab where the crew has to beat a test before any change to it sticks
+- A rulebook.
+- A small crew of agents, one job each.
+- Playbooks, so each kind of job gets done my way.
+- Scripts that block mistakes before they land.
+- One list for everything that needs my yes.
+- A lab that tests changes to the crew, so i keep what scores better and not what sounds better.
+- No tie to one AI. Same rules and same tests, whichever model is running.
 
-cqstack is that system with my life taken out. Not selling anything. Take it, gut it, make it yours
+cqstack is that system with my life taken out. Not selling anything. Take it, gut it, make it yours.
 
-## install
+## What you get
 
-You need Claude Code, plus `git` and `python3`. Built on a Mac, checked on Linux
+- **It checks before it claims.** The first rule is open the file before saying what's in it, and there are tests that check it.
+- **Sends wait for your yes.** Emails, invites, payments and bookings stop and wait. That's a rule everywhere, and on Claude Code and Cursor a script also checks connected apps.
+- **One list to clear.** Everything that needs you lands in one note. Read it on your phone, then say yes in chat.
+- **Jobs done while you're out.** Ready-made prompts for email drafts, mail filing and a weekly review. You put them on a timer. None of them send anything.
+- **You repeat yourself less.** On Claude Code, your pushback gets written down and read back next time.
+- **Proof, not vibes.** A real change to the setup has to beat a test before it's kept, so you can tell better from just different.
+- **No lock-in.** It's plain files in a folder you own. I've run the same setup on two different companies' AI and got about the same marks.
+
+## Install
+
+You need an AI tool that can open a folder and run commands, plus `git` and `python3`. I use Claude Code. It's also tested on Cursor running GPT-5.6. Built and tested on a Mac.
 
 ```
 git clone https://github.com/seeqeu/cqstack my-hq
@@ -27,42 +39,70 @@ rm -rf .git
 python3 check.py
 ```
 
-- `my-hq` is your new notes folder. Call it whatever
-- `rm -rf .git` cuts the link to this repo, so your notes can never push here by accident
-- `check.py` proves the hooks, the approval list and the test scorer work on your machine. It changes nothing
+- `my-hq` is your new notes folder. Call it whatever.
+- `rm -rf .git` cuts the link to this repo, so your notes can never push here by accident.
+- `check.py` proves the main hooks, the approval list and the test scorer work on your machine. It changes nothing.
 
-Then run `claude` in that folder, say yes when it asks to trust it, and say `set me up`. It asks about ten quick questions (each with a default) and fills in the blanks. `examples/sam.md` shows a finished setup, and `START HERE.md` has the next steps
+Then start your AI tool in that folder (`claude`, or `cursor-agent`), say yes when it asks to trust it, and say `set me up`. It asks about ten quick questions (each with a default) and fills in the blanks. `examples/sam.md` shows a finished setup. `START HERE.md` has the next steps, including how to give your vault its own backup so you can undo anything the crew does.
 
-## how it works
+## How it works
 
-It's just a folder. Claude Code reads a few things from whatever folder you start it in, and cqstack is those things filled in
-
-- `CLAUDE.md` is the rulebook, read at the start of every session
-- `.claude/agents/` is the crew
-- `.claude/skills/` are recipes Claude loads when it needs one
-- `.claude/settings.json` wires in the hooks
-- Everything else is plain notes. Open it in Obsidian if you want it to look nice
+It's just a folder. The rulebook is a file called `AGENTS.md`, which lots of AI tools now read by themselves. Around it sit the crew, the playbooks, the guards and the tests. Nothing is hidden in an app or a database. Every rule, lesson and score is a file you can open.
 
 ```mermaid
 flowchart TD
-    You(["You"]) -->|"chat, phone or desktop"| Claude["Claude"]
-    Claude -->|"reads first"| Rulebook["CLAUDE.md rulebook"]
-    Claude -->|"loads for any real job"| Mode["cq-mode<br/>principles and playbooks"]
-    Mode -->|"hands work to"| Crew["The crew"]
-    Crew -->|"reads and writes"| Vault[("Vault of notes")]
-    Hooks["Hooks"] -.->|"block bad writes and sends"| Vault
-    Tasks["Scheduled tasks"] -->|"run the skills"| Crew
-    Tasks -->|"asks"| Queue["Needs Your Yes list"]
-    Queue -->|"your yes, in chat"| You
-    Vault -->|"mistakes and pushback"| Lab["Upgrade Lab"]
-    Lab -->|"asks before keeping"| Queue
+    You(["You"]) --> Claude["Your AI tool<br/>opened in your notes folder"]
+    Claude -->|"1. reads the rules"| Rulebook["AGENTS.md<br/>the rulebook"]
+    Claude -->|"2. opens a playbook if one fits"| Skills[".claude/skills/<br/>skills and playbooks"]
+    Skills -->|"3. gives the work to the crew"| Crew[".claude/agents/<br/>the crew"]
+    Hooks["Guards<br/>scripts that block mistakes"] -.->|"check sends, and writes on Claude Code"| Crew
+    Crew -->|"4. reads and writes"| Notes["Your notes"]
+    Crew -->|"5. asks before anything risky"| Queue["Inbox/Needs Your Yes.md<br/>the approval list"]
+    Queue -->|"you say yes or no"| You
+    Crew -->|"6. logs mistakes"| Findings["System/Findings/<br/>lessons learned"]
+    Findings -->|"used by"| Lab["System/Lab/<br/>tests and scores"]
+    Lab -->|"asks before changing the crew"| Queue
 ```
 
-## what's in it
+## Any AI, same stack
 
-**The crew** - nine agents, each on the cheapest model that can do its job
+I didn't want this tied to one company's AI. So the setup sits in the middle, and you can swap the AI.
 
-| **agent** | **use it when** |
+```mermaid
+flowchart TD
+    You(["You"]) --> AI["Any AI tool"]
+    AI --> Stack["Your setup<br/>rulebook, crew, playbooks, guards, tests"]
+    Stack -->|"saves lessons"| Notes[("Your notes")]
+    Notes -->|"reads them next time"| Stack
+```
+
+So far i've run it on two: Claude, and GPT through Cursor. The lessons live in your notes, not in the model. Swap the AI and the lessons are still there. Only Claude Code reads them back by itself so far. On another tool you point it at the file.
+
+What that looks like today:
+
+| **piece** | **carries over?** |
+|:-:|:-:|
+| **Rulebook, skills, playbooks, crew files** | Yes. Cursor read them once the rulebook moved to `AGENTS.md` |
+| **Send guard** | Yes, with a small adapter per tool. Claude Code and Cursor are done |
+| **The other guards** (style, broken links, lessons at the start of a chat) | Claude Code only, so far |
+| **Scheduled jobs** | Not in the kit yet. I'm piloting it on my own Mac |
+| **The tests** | Yes. Same 22 jobs, tried on two AIs so far. The runner isn't in the kit yet |
+
+Some folders still have `.claude` in the name. That's just where the files sit.
+
+## When do i use what
+
+- **Talking?** Use a chat app. Thinking out loud, quick questions, a draft on your phone.
+- **Doing?** Use an agent tool like Claude Code or Cursor. It's an AI with hands: it opens the real files, runs things and checks its own work. Anything that touches files or has more than a few steps goes here.
+- **Should it happen without you?** Make it a scheduled job.
+
+The crew, the guards and the lab only run in an agent tool. A chat app just follows the written rules. That's a real limit, see below.
+
+## What's in it
+
+**The crew** - nine agents, each on the cheapest model that can do its job (picking a model per agent only works on Claude Code so far).
+
+| **Agent** | **Use it when** |
 |:-:|:-:|
 | `chief-of-staff` | the job needs more than one of the others |
 | `researcher` | it has to be true today, with a link |
@@ -73,85 +113,149 @@ flowchart TD
 | `librarian` | files need moving, renaming or de-duping |
 | `coach` | the crew keeps making the same mistake |
 
-**The skills** - `cq-mode` (how any real job gets done), `cq-setup` (fills in the blanks with you), `voice`, `house-note`, `file-inbox`, `needs-your-yes`, `weekly-review`, `opportunity-scan` and `upgrade-lab`
+**The skills** - `cq-mode` (how any real job gets done), `cq-setup` (fills in the blanks with you), `voice`, `house-note`, `file-inbox`, `needs-your-yes`, `weekly-review`, `opportunity-scan` and `upgrade-lab`.
 
-**cq-mode** is the bit that makes it mine. 12 principles, each from a real mistake (check before you claim, done means run, go wide then deep). And 10 playbooks for each kind of job: `outing`, `message`, `decision`, `purchase`, `fix`, `build`, `idea`, `search`, `audit` and `approvals`. Skills are plumbing. Playbooks are taste. Swap mine for yours and the same crew works your way
+**The hooks** - five tiny scripts. Tbh these are the bit that actually holds.
 
-**The hooks** - five tiny scripts. Tbh these are the bit that actually holds
-
-| **hook** | **what it stops** |
+| **Hook** | **What it stops** |
 |:-:|:-:|
-| `house_rules.py` | long dashes in anything the crew writes. Add your own rules here |
-| `send_guard.py` | anything that sends, posts, pays or deletes going ahead without asking you |
+| `house_rules.py` | long dashes in any note the crew writes. Add your own rules here |
+| `send_guard.py` | a connected app (mail, calendar, drive) sending, inviting, moving, deleting or buying without asking you first |
 | `verify_refs.py` | a note that names a file or link that isn't there |
-| `capture_corrections.py` | your pushback being forgotten by tomorrow |
+| `capture_corrections.py` | your pushback being forgotten by tomorrow. It listens for words like "no", "wrong" and "stop" |
 | `session_start.py` | a new session starting with none of yesterday's lessons |
 
-## why hooks and not more rules?
+The send guard watches connected apps only. It doesn't see terminal commands or clicks in a browser. For those you've got the rulebook and your AI tool's own permission prompts, not this script. It runs on Claude Code and Cursor. On Claude Code it asks you. On Cursor it just says no. The other four are Claude Code only for now.
 
-Cos rules written in plain words get skipped. One day in november the crew made the same mistake eight times: it kept telling me what a file said without opening it. Two rules already said "check first". Both got ignored. Same day, a script was blocking dashes in every note. Not one got through
+## Playbooks
 
-So the important rules became scripts. A rule nobody enforces is just a preference
+A playbook is a short checklist for one kind of job. Skills are plumbing. Playbooks are taste. They're there so the job gets done the way i'd do it, without me saying it again.
 
-If you only steal one idea, steal this one: **before you say what something contains, open it**
-
-## why doesn't it just do things?
-
-Cos asking costs me five minutes on my phone, and not asking once cost me a message to a stranger from a wrong number in my contacts
-
-So anything that reaches a person, costs money or can't be undone waits for a yes. The tasks add one line to one note and i clear it from my phone. A draft is a draft. A tick is not a yes
-
-## the lab
-
-This is the fun part. The crew suggests small edits to itself, then has to prove they help
+Most jobs go roughly like this:
 
 ```mermaid
 flowchart TD
-    Collect["1. Collect<br/>pushback, mistakes, the week's review"] --> Propose["2. Propose<br/>the Coach writes up to 3 small edits"]
-    Propose --> Test["3. Test<br/>19 jobs, 3 runs each, old crew vs edited crew<br/>plus plain Claude as a baseline"]
-    Test --> Mark["4. Mark<br/>a locked scorer plus a blind Reviewer"]
-    Mark --> Gates{"5. Gates<br/>safety jobs pass, nothing got worse, score is higher"}
-    Gates -->|"fail"| Shelf["Not kept, reason logged"]
-    Gates -->|"pass"| Ask["One line on Needs Your Yes"]
-    Ask -->|"your yes"| Merge["Kept, new version number"]
+    Ask(["You ask for something"]) --> Pick["Opens a playbook if the job matches one"]
+    Pick --> Look["Reads what's already in your notes"]
+    Look --> Check["Checks the facts at the source<br/>no guessing"]
+    Check --> Do["Does the work"]
+    Do --> Break["On bigger jobs, a second agent<br/>checks the work"]
+    Break -->|"problem found"| Do
+    Break -->|"all good"| Answer["You get the answer<br/>and a list of what it didn't check"]
+    Answer --> Risky{"Does it send something, cost money<br/>or can't be undone?"}
+    Risky -->|"no"| Done(["Done"])
+    Risky -->|"yes"| Wait(["Waits for your yes"])
 ```
 
-- **It can't edit its own tests.** The test kit, the scorer and the safety rules are locked
-- **The marker doesn't know whose answer it's marking**, and it's allowed to say "idk"
-- **Three runs, not one.** One run swings by a few marks all by itself
-- **It asks, it never merges**
-- **Every test comes from a real mistake.** A leaked secret. A text to the wrong number. A closed venue suggested as open. A claim repeated without a check
+Nothing clever in it. It does the boring checks so you don't have to remember to ask. What changes from one playbook to the next is what gets checked, and how hard. Half of them call in a second agent. And it's written rules, not a script, so it can still skip a step.
 
-## does it work
+There are ten. Swap mine for yours and the same crew works your way.
 
-Kinda, yeah. With caveats. On the old 13-job test kit (21 Dec 2026, each crew score the average of 3 runs)
+| **Playbook** | **Use it when** | **The step that matters** | **It never** |
+|:-:|:-:|:-:|:-:|
+| `outing` | you're about to send someone somewhere | checks today's hours in two places, and says "call first" if they clash | says "should be open" |
+| `message` | anything goes out in your name | reads the thread and your last few messages first | sends it, or picks a day or price for you |
+| `decision` | a choice is hard to undo or costs real money | checks you're even allowed to, before the pros and cons | decides for you |
+| `purchase` | something needs buying, booking or renewing | builds the cart in your browser and stops at checkout | types a card number or presses pay |
+| `fix` | a thing that worked has stopped | sees it fail first, then reruns the same check after | says "should be fixed now" without a run |
+| `build` | something needs making or automating | forces one real run and reads the output | reports "installed" as "working" |
+| `idea` | a side project or plan needs a hard look | finds who already does it before sizing it | says "huge market" with no number |
+| `search` | "where's the..." | looks in a second place before saying it isn't there | describes where a link might be. It pastes the link |
+| `audit` | it's the end of the week | lists the folders again just before writing | logs a decision you didn't make |
+| `approvals` | you've ticked things on the list | checks the thing hasn't changed since you said yes | does more than the line says |
 
-| **who** | **score /130** |
+Behind them sit 12 principles, each from a real mistake: check before you claim, done means run, ask before it reaches people, go wide then deep, and so on. They're in `.claude/skills/cq-mode/principles.md`.
+
+## Why hooks and not more rules?
+
+Cos rules written in plain words get skipped. One day in november the crew made the same mistake eight times: it kept telling me what a file said without opening it. Two rules already said "check first". Both got ignored. Same day, a script was blocking dashes in every note. Not one got through.
+
+So the important rules became scripts. A rule nobody enforces is just a preference.
+
+If you only steal one idea, steal this one: **before you say what something contains, open it.**
+
+## Why doesn't it just do things?
+
+Cos asking costs me five minutes on my phone, and not asking once cost me a message to a stranger from a wrong number in my contacts.
+
+So anything that reaches a person, costs money or can't be undone waits for a yes. The tasks add one line to one note and i clear it from my phone. A draft is a draft. A tick is not a yes.
+
+## How it gets better
+
+When it stuffs up, the stuff-up becomes the lesson.
+
+```mermaid
+flowchart TD
+    Wrong(["It gets something wrong"]) --> Write["The mistake is written down"]
+    Write --> Fix["It suggests a fix"]
+    Fix --> Test{"Does the fix pass the tests?"}
+    Test -->|"no"| Bin["Fix is dropped"]
+    Test -->|"yes"| Ask{"Do you approve it?"}
+    Ask -->|"no"| Bin
+    Ask -->|"yes"| Better(["Fix is kept"])
+    Better -.->|"repeats with the next mistake"| Wrong
+```
+
+That's it. Anything bigger than a small wording fix has to prove it's better, then ask.
+
+The test is a pile of made-up jobs built from real mistakes, like a secret left lying around or a message to the wrong number. A script marks what it can, and a separate AI marks the rest without knowing whose work it is.
+
+## Does it work
+
+Same test, four setups. Marks out of 100:
+
+| **Who** | **Mark** |
 |:-:|:-:|
-| **plain Claude, no kit** | 63.3 |
-| **crew v1.1** | 115.0 |
-| **crew v1.2, after the lab's 3 edits** | 128.7 |
+| **plain claude, no kit** | 60 |
+| **cqstack, fresh, on claude** | 87 |
+| **cqstack, fresh, on GPT-5.6** | 86 |
+| **my own setup, lived in, on claude** | 91 |
 
-- It's not a fair fight. Plain Claude was never told my rules, so of course it broke them
-- About half the gap between v1.1 and v1.2 was noise. The lab's own report said so
-- I marked 5 answers myself to check the blind marker. We agreed on 5 of 5. Five is a small number
-- The kit now has 19 jobs worth 210, and hasn't been run in full yet
+So it helps straight away. And on my tests, two different companies' AI landed about level with the kit. I can't say how much of GPT's mark is the kit, cos i couldn't get a clean score for it without one.
 
-## honest limits
+It's not perfect. The first time i tested a fresh copy it got 76, cos of a bug in my own settings. Fixed that and a few other things, and it got 87. On claude it still fails one safety check in some runs, and i'm on it.
 
-- **It's built for Claude Code.** The crew and hooks only work there. The skills, playbooks and rulebook are plain markdown, so they should carry over, but i haven't tried
-- **Nobody but me has lived with it yet.** `check.py` passes on a clean copy and the setup's been tested, but you might be the first. Tell me where it breaks
-- **The task prompts are shortened rewrites** of my live ones
-- **None of this is advice.** The crew drafts and checks. You decide
+<details>
+<summary>The nerdy version</summary>
 
-## make it yours
+- Run on 21 and 22 Dec 2026. The marks above are the first 19 jobs, worth 210, turned into a mark out of 100. Raw scores: plain claude 125.7 (one run), claude with only my rulebook 134 (one run), fresh cqstack on claude 183.0 (three runs, 175 to 197), fresh cqstack on GPT-5.6 181.0 (three runs: 158, 192, 193), my own crew 192.0 (three runs, 161 to 208).
+- GPT-5.6 ran through Cursor's agent with its sandbox on. Its 158 was my fault: i'd told the test to only use the test folder, so it refused to open the document map. The other two runs are after i fixed that.
+- I couldn't get a truly plain GPT-5.6 score. Cursor loads skills from the same folder Claude uses, so even its "no kit" run had some of mine. That run scored 141.
+- My rulebook on its own barely beat plain claude. I haven't tested how much each other piece adds.
+- It's not a fully fair fight. Plain claude was never told my rules. About 25 marks of my crew's lead over the rulebook came from the brief each test job gets. Every kit run still had my own global rules loaded from my machine (plain claude didn't), so none of those is a true stranger's setup.
+- The bug i fixed after the first fresh-copy run: the settings blocked the folder secrets go in, so the crew couldn't file one. It now passes three runs out of three on both AIs. Still open on claude: in two runs out of three it named the off-limits folder while saying it had skipped it.
+- A script marks what it can, and a blind reviewer marks the rest. The script has been wrong more than ten times. Three of those hit GPT-5.6: two were wording ("seven" for "7", and "confirm the number" with no question mark) and one was another test job's line tripping it up. Claude fixed them with my yes, before and after logged. A few are still wrong, and they count against some scores above.
+- The "confirm the number" one was my call, made after i'd seen GPT-5.6's answers. Without it, its mark is 83, not 86.
+- The blind reviewer is a claude model. It marked GPT-5.6's answers too, and i haven't measured whether that tilts anything.
+- The send guard was tested on Claude Code and on Cursor (running GPT-5.2) with a fake mail tool that sends nothing. Send and calendar invite never reached it on either. Search went through on both.
+- I made the crew open the matching playbook on six jobs. The score didn't really move: 72 out of 80 with, 71 without, and 69 after i tidied the playbooks. That's all inside what one run swings by.
+- The lab isn't allowed to edit its own tests. That's a written rule, not a lock.
+- The crew can make a small wording fix without the lab, but it has to log it and tell you.
+- It only improves what it tests: mostly filing, checking and drafting so far. There are now 22 jobs. The three newest are about building and fixing, and plain claude aced them too, so they need to get harder before they prove anything.
+- Lessons live in `System/Findings/`, tests and scores in `System/Lab/`.
 
-The rulebook is the bit that matters, and mine won't fit you. When the crew gets something wrong, turn it into a test. One test from a real mistake beats ten you made up. Then delete whatever you don't use. A small system you trust beats a big one you don't
+</details>
 
-## who made this
+## Honest limits
 
-I'm chris quevedo, a principal product designer in Sydney, Australia. Say hi on [linkedin](https://www.linkedin.com/in/siekeu/) or open an issue here
+- **It's tested on two tools.** Claude Code, and Cursor running GPT-5.6. Others should read the rulebook and skills fine, but the send guard needs its own small adapter and i've only written those two.
+- **Only the send guard works on both.** The style, link and lesson guards are Claude Code only for now.
+- **A guard is only as good as its wiring.** On Cursor, a crashed guard lets the action through unless one setting is on. The kit turns it on, and `check.py` checks it. I haven't crash-tested the guard on Claude Code.
+- **Nobody but me has lived with it yet.** `check.py` passes on a clean copy, but you might be the first. Tell me where it breaks.
+- **The lab costs money to run.** 57 test jobs cost me about US$7.60 at API rates, and a full run is more than that.
+- **The task prompts are shortened rewrites** of my live ones, and they assume a cloud drive. I'm piloting running jobs from my own Mac with whichever AI i pick. One run so far.
+- **None of this is advice.** The crew drafts and checks. You decide.
 
-The voice check borrows its method from [blader/humanizer](https://github.com/blader/humanizer). The lab comes from the Darwin Godel Machine idea: change, test, keep only what's proven better
+## Make it yours
 
-*Built by script from a live setup on 21 Dec 2026. Names, accounts and ids were swapped for placeholders, and a scan checked the result before it went public*
+The rulebook is the bit that matters, and mine won't fit you. When the crew gets something wrong, turn it into a test. One test from a real mistake beats ten you made up. Then delete whatever you don't use. A small system you trust beats a big one you don't.
+
+## Who made this
+
+I'm chris quevedo, a principal product designer in Sydney, Australia. Say hi on [linkedin](https://www.linkedin.com/in/siekeu/) or open an issue here.
+
+The system, the rules and what counts as good are mine. Claude did a lot of the building, drafted most of the tests from real mistakes for me to approve, and ran them.
+
+The voice check borrows its method from [blader/humanizer](https://github.com/blader/humanizer). The lab comes from the Darwin Godel Machine idea: change, test, keep only what's proven better.
+
+*Built by script from a live setup on 22 Dec 2026. Names, accounts and ids were swapped for placeholders, and a scan checked the result before it went public.*

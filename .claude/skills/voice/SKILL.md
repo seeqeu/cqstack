@@ -5,7 +5,7 @@ description: How to talk to [Owner] and how to write as [Owner]. Use for every r
 
 # Voice
 
-Recipes for the two voices HQ uses. The rules come from `CLAUDE.md` ("How to talk", "Chat is not a note", "Explain it, then name it") and from your own texting audit. Those stay the home of the rules. This skill says how to use them. The check method in recipe 3 is borrowed from the humanizer skill (blader/humanizer, read on 21 Dec 2026 for the stack research note) and written here in our own words. Nothing was installed.
+Recipes for the two voices HQ uses. The rules come from `AGENTS.md` ("How to talk", "Chat is not a note", "Explain it, then name it") and from your own texting audit. Those stay the home of the rules. This skill says how to use them. The check method in recipe 3 is borrowed from the humanizer skill (blader/humanizer, read on 21 Dec 2026 for the stack research note) and written here in our own words. Nothing was installed.
 
 **Status:** from cqstack. The scheduled task prompts in `tasks/` point at it.
 

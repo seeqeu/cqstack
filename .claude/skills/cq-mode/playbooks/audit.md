@@ -9,4 +9,6 @@
 5. Up to 3 things to decide go on the approval list
 6. The `reviewer` checks the report against the live vault. Not the agent that wrote it
 
+**never:** Report a count from memory. Log a decision [Owner] didn't make. File the approval list
+
 **reply:** What changed, what was filed, the top risk or chance, what needs a yes. Then "not checked:"

@@ -10,7 +10,7 @@ One skill that ties the rest of cqstack together. The rulebook says what's true.
 ## non-negotiables
 
 - **Restate the goal in one line first,** then get on with it. If it's unclear and expensive to get wrong, ask one question. Otherwise start
-- **Pick a playbook** from the list at the bottom and copy its steps into the task list before step 1
+- **If the job matches a playbook, open it** and work through its steps. A small ask, or a job that matches none, doesn't need one. Don't force a fit
 - **Open it before you say it.** Every claim about a file, page, count, setting or status comes from opening the thing this session ([[principles]] 1)
 - **Name the principle.** In the reply, say which principle changed a decision and what it changed. Only cite ones you've read in [[principles]]
 - **Anything that reaches people, costs money or can't be undone waits for a yes.** Draft it, put it on [[Needs Your Yes]] with the `needs-your-yes` skill, stop there
@@ -73,7 +73,9 @@ Twelve of them, in [[principles]]. Read the full entry for any you lean on. One 
 
 ## playbooks
 
-Match the job to one, open `playbooks/<name>.md`, copy the steps into the task list. If nothing fits, use the closest and say which
+Match the job to one and open `playbooks/<name>.md`. If nothing fits, skip it and say so. [Owner] can also call one by name
+
+What they're for: doing a job [Owner]'s way and making a bad run less bad. Tested 22 Dec 2026: opening the playbook didn't raise the average test score (69 to 72 of 80 with, 71 without). The worst run was a bit better (63 and 69 against 54). Three runs each, so treat that as a hint
 
 | **playbook** | **use it when** |
 |:-:|:-:|
