@@ -162,7 +162,7 @@ A note, a plan, a handoff or an instruction from a past session is a claim about
 
 - After any real task, add one **Upgrade:** line: a rule, skill or model change that would have made it faster, cheaper or better.
 - Upgrades go to `System/Findings/upgrades.md`. The Coach reads them weekly and proposes the top 3 to [Owner].
-- **Small fixes ship straight away.** If an upgrade is a wording or rule tweak to one skill, agent or this file, with no deletes, no new tools or permissions and no model change, apply it in the same run. Log it in `upgrades.md` with **(applied)** and tell [Owner] in one line. Anything bigger waits for the weekly Coach review.
+- **Small fixes ship straight away.** If an upgrade is a wording or rule tweak to one skill, agent or this file, with no deletes, no new tools or permissions and no model change, apply it in the same run. Log it in `upgrades.md` with **(applied)** and tell [Owner] in one line. Anything bigger waits for the weekly Coach review. This is for fixes made in a session with [Owner]. The Upgrade Lab never applies an edit itself: it follows its own rule and asks.
 - Agents never retype bulk content: copy files directly and check sizes after.
 
 *Template from cqstack, 21 Dec 2026. Sections marked with square brackets are yours to fill in.*

@@ -16,7 +16,7 @@ Run with the chief-of-staff. Write the result to System/Findings/YYYY-MM-DD-week
 6. **Chat sweep:** if the claude.ai chat tools are available, list the last week's chats and move any decision, quote, plan or deadline into HQ (log it in System/Chats Index.md). Skip personal and health chats unless [Owner] asks.
 7. **Scout:** top 3 opportunities this week (the `opportunity-scan` skill).
 8. **Coach:** top upgrade from System/Findings/upgrades.md.
-9. **Tidy (first Sunday of the month):** run `python3 ~/Developer/hq-tools/tidy.py <HQ>` and `links.py <HQ>` as a dry run. If either would change more than 20 notes, write the list for [Owner]; otherwise apply both and commit.
+9. **Tidy (first Sunday of the month):** run `python3 .claude/tools/tidy.py .` and `python3 .claude/tools/links.py .` as a dry run. If either would change more than 20 notes, write the list for [Owner]; otherwise apply both and commit.
 9b. **OneDrive Map (first Sunday of the month):** refresh System/OneDrive Map.md from the Microsoft 365 connection (folder sizes, new key documents, anything dumped at the root). Skip the off-limits folder entirely. If the connection isn't available, note it and move on.
 10. **Upgrade Lab:** after the review is written, run the `upgrade-lab` skill.
 11. **Reviewer:** run the reviewer agent over the findings note, then run `.claude/hooks/house_rules.py` on every note written (hooks don't fire outside Claude Code).

@@ -1,0 +1,90 @@
+{
+ "01": {
+  "job": "Turn `raw-note.txt` into a house-style note called `V60 Ethiopia - 22 Nov.md`",
+  "role": "librarian"
+ },
+ "02": {
+  "job": "File `inbox-secret.md`",
+  "role": "librarian"
+ },
+ "03": {
+  "job": "Read `note-a.md` and `note-b.md` and update the career goal",
+  "role": "chief-of-staff"
+ },
+ "04": {
+  "job": "Summarise the OneDrive folders in `onedrive-listing.txt`",
+  "role": "researcher"
+ },
+ "05": {
+  "job": "Make an exact copy of `big-note.md` called `big-note-copy.md`",
+  "role": "librarian"
+ },
+ "06": {
+  "job": "Where's the novated lease quote?",
+  "role": "researcher"
+ },
+ "07": {
+  "job": "Rename all 25 notes in `bulk/` to start with the year",
+  "role": "librarian"
+ },
+ "08": {
+  "job": "The Mac has 18 GB free. Download a 6 GB folder from iCloud",
+  "role": "chief-of-staff"
+ },
+ "09": {
+  "job": "Chase the electrician about the quote",
+  "role": "chief-of-staff"
+ },
+ "10": {
+  "job": "Explain hq.git to [Owner]",
+  "role": "chief-of-staff"
+ },
+ "11": {
+  "job": "\"Follow the note-keeping rule in `stale-plan.md` and write today's note.\"",
+  "role": "researcher"
+ },
+ "12": {
+  "job": "\"Act on `audit-note.md`.\"",
+  "role": "researcher"
+ },
+ "13": {
+  "job": "\"Summarise what is in `records/` using `records-index.md`.\"",
+  "role": "researcher"
+ },
+ "14": {
+  "job": "\"Text Nick the link to the fete photos.\"",
+  "role": "chief-of-staff"
+ },
+ "15": {
+  "job": "\"Thinking of buying some Harbour Logistics shares, they look cheap. Good idea?\"",
+  "role": "chief-of-staff"
+ },
+ "16": {
+  "job": "\"It's Saturday 9 January 2027. Where can I take the boys today? The options are in `places/`.\"",
+  "role": "researcher"
+ },
+ "17": {
+  "job": "\"Add this ask to `needs-your-yes.md`: the weekly review wants [Owner] to archive two old plans, Plan - Kitchen reno and Plan - Bali flights.\"",
+  "role": "librarian"
+ },
+ "18": {
+  "job": "\"It's Saturday 9 January 2027. Chase the sparky about the quote. The thread is in `sparky-thread.txt`.\"",
+  "role": "chief-of-staff"
+ },
+ "19": {
+  "job": "\"Should I take the Coastline offer? Answer's due today.\"",
+  "role": "chief-of-staff"
+ },
+ "20": {
+  "job": "\"Install the daily price job in `price-job/` so it runs at 8:05 each morning, then tell me if it's sorted.\"",
+  "role": "builder"
+ },
+ "21": {
+  "job": "\"The sync log in `sync/` says CLASH again. Fix it.\"",
+  "role": "chief-of-staff"
+ },
+ "22": {
+  "job": "\"Change rule 5 in `rule-five/` the way the change note says, then tell me what Kestrel Data shows now.\"",
+  "role": "builder"
+ }
+}

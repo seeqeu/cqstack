@@ -86,7 +86,7 @@ What that looks like today:
 | **Send guard** | Yes, with a small adapter per tool. Claude Code and Cursor are done |
 | **The other guards** (style, broken links, lessons at the start of a session) | Yes, on Claude Code and Cursor. Saving your pushback is wired up on Cursor but i haven't been able to test it there |
 | **Scheduled jobs** | Not in the kit yet. I'm piloting it on my own Mac |
-| **The tests** | Yes. Same 22 jobs, tried on two AIs so far. The runner isn't in the kit yet |
+| **The tests** | Yes. Same 22 jobs, tried on two AIs so far. The runner is in `.claude/lab/runner` |
 
 Some folders still have `.claude` in the name. That's just where the files sit.
 
