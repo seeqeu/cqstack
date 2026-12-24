@@ -52,21 +52,21 @@ It's just a folder. The rulebook is a file called `AGENTS.md`, which lots of AI 
 
 ```mermaid
 flowchart TD
-    You(["You"]) --> AI["Your AI tool<br/>opened in your notes folder"]
+    You(["You"]) --> AI["Your AI tool<br/>opened in your<br/>notes folder"]
     AI -->|"1. Loads the rules"| Rulebook["Rulebook"]
-    AI -->|"2. Selects a playbook, if one applies"| Skills["Skills and playbooks"]
-    AI -.->|"Runs where supported"| Hooks["Guards<br/>Automated safeguards"]
-    Skills -->|"3. Delegates the work"| Crew["The crew<br/>Specialist agents"]
-    Hooks -.->|"Check sends and note edits"| Crew
+    AI -->|"2. Selects a playbook,<br/>if one applies"| Skills["Skills and<br/>playbooks"]
+    AI -.->|"Runs where supported"| Hooks["Guards<br/>Automated<br/>safeguards"]
+    Skills -->|"3. Delegates the work"| Crew["The crew<br/>Specialist<br/>agents"]
+    Hooks -.->|"Check sends<br/>and note edits"| Crew
     Crew -->|"4. Reads and updates"| Notes["Your notes"]
-    Crew -->|"5. Submits for review"| Check["Independent review,<br/>plus a second AI<br/>where supported"]
+    Crew -->|"5. Submits for review"| Check["Independent<br/>review, plus<br/>a second AI<br/>if supported"]
     Check -->|"Revisions needed"| Crew
     Crew -->|"7. Logs mistakes"| Findings["Lessons learned"]
-    Check -->|"6. Requests approval for risky actions"| Queue["Approval queue"]
+    Check -->|"6. Requests approval<br/>for risky actions"| Queue["Approval queue"]
     Findings -->|"Informs"| Lab["Tests and scores"]
-    Lab -->|"Requests approval for crew changes"| Queue
-    Queue --> Yes(["You approve or decline"])
-    Yes -.->|"Lessons and approved changes carry into your next session"| You
+    Lab -->|"Requests approval<br/>for crew changes"| Queue
+    Queue --> Yes(["You approve<br/>or decline"])
+    Yes -.->|"Lessons and approved<br/>changes carry into<br/>your next session"| You
 ```
 
 ## Any AI, same stack
@@ -76,7 +76,7 @@ I didn't want this tied to one company's AI. So the setup sits in the middle, an
 ```mermaid
 flowchart TD
     You(["You"]) --> AI["Any AI tool"]
-    AI --> Stack["Your setup<br/>Rulebook, crew, playbooks, guards, tests"]
+    AI --> Stack["Your setup<br/>Rulebook, crew,<br/>playbooks,<br/>guards, tests"]
     Stack -->|"Records lessons"| Notes[("Your notes")]
     Notes -->|"Informs the next session"| Stack
 ```
@@ -144,15 +144,15 @@ Most jobs go roughly like this:
 
 ```mermaid
 flowchart TD
-    Ask(["You make a request"]) --> Pick["Select a playbook,<br/>if one applies"]
-    Pick --> Look["Review your existing notes"]
-    Look --> Facts["Verify facts at the source"]
-    Facts --> Do["Complete the work"]
-    Do --> Check["Independent review of<br/>substantial work,<br/>plus a second AI<br/>where supported"]
+    Ask(["You make<br/>a request"]) --> Pick["Select a<br/>playbook, if<br/>one applies"]
+    Pick --> Look["Review your<br/>existing notes"]
+    Look --> Facts["Verify facts<br/>at the source"]
+    Facts --> Do["Complete<br/>the work"]
+    Do --> Check["Independent<br/>review of<br/>substantial<br/>work, plus<br/>a second AI<br/>if supported"]
     Check -->|"Revisions needed"| Do
-    Check -->|"Passed"| Risky{"Sends, spends or<br/>can't be undone?"}
-    Risky -->|"No"| Done(["Result delivered,<br/>noting anything unverified"])
-    Risky -->|"Yes"| Wait(["Held for your approval"])
+    Check -->|"Passed"| Risky{"Sends, spends<br/>or can't be<br/>undone?"}
+    Risky -->|"No"| Done(["Result<br/>delivered,<br/>noting anything<br/>unverified"])
+    Risky -->|"Yes"| Wait(["Held for your<br/>approval"])
 ```
 
 Nothing clever in it. It does the boring checks so you don't have to remember to ask. What changes from one playbook to the next is what gets checked, and how hard. And it's written rules, not a script, so it can still skip a step.
@@ -181,18 +181,18 @@ Behind them sit 12 principles, each from a real mistake: check before you claim,
 
 ```mermaid
 flowchart TD
-    Ask(["You request a full loop"]) --> Do["Complete the work"]
-    Do --> Check["Independent review<br/>by a fresh agent, against<br/>your house rules"]
+    Ask(["You request<br/>a full loop"]) --> Do["Complete<br/>the work"]
+    Do --> Check["Independent<br/>review by a<br/>fresh agent,<br/>against your<br/>house rules"]
     Check --> Any{"Issues worth<br/>fixing now?"}
-    Any -->|"Yes"| Same{"Same area, three<br/>rounds in a row?"}
-    Same -->|"No"| Fix["Fix the root cause"]
-    Same -->|"Yes"| Out["Remove or simplify<br/>that part"]
+    Any -->|"Yes"| Same{"Same area,<br/>three rounds<br/>in a row?"}
+    Same -->|"No"| Fix["Fix the<br/>root cause"]
+    Same -->|"Yes"| Out["Remove or<br/>simplify<br/>that part"]
     Fix --> Check
     Out --> Check
-    Any -->|"No"| Big{"Financial, sent, public,<br/>irreversible or requested?"}
-    Big -->|"Yes"| Codex["Second review<br/>by another AI,<br/>where supported"]
+    Any -->|"No"| Big{"Financial,<br/>sent, public,<br/>irreversible or<br/>requested?"}
+    Big -->|"Yes"| Codex["Second review<br/>by another AI,<br/>if supported"]
     Codex -->|"Issues found"| Same
-    Codex -->|"Passed"| Done(["Result delivered,<br/>noting anything unverified"])
+    Codex -->|"Passed"| Done(["Result<br/>delivered,<br/>noting anything<br/>unverified"])
     Big -->|"No"| Done
 ```
 
@@ -227,9 +227,9 @@ Take it with some salt. It's one person's code, and a lot of the known faults we
 
 ```mermaid
 flowchart TD
-    Timer(["Scheduled start"]) --> Count["Script collects the facts"]
-    Count --> Write["Agent drafts the report<br/>with read-only access"]
-    Write --> Check["Independent review<br/>by a fresh agent"]
+    Timer(["Scheduled start"]) --> Count["Script collects<br/>the facts"]
+    Count --> Write["Agent drafts<br/>the report with<br/>read-only<br/>access"]
+    Write --> Check["Independent<br/>review by a<br/>fresh agent"]
     Check --> Pass{"Passed?"}
     Pass -->|"Yes"| Save(["Report saved<br/>to your notes"])
     Pass -->|"No, up to twice"| Fix["Revise the draft"]
@@ -261,14 +261,14 @@ When it stuffs up, the stuff-up becomes the lesson.
 
 ```mermaid
 flowchart TD
-    Wrong(["Mistake identified"]) --> Write["Mistake logged"]
+    Wrong(["Mistake<br/>identified"]) --> Write["Mistake logged"]
     Write --> Fix["Fix proposed"]
-    Fix --> Test{"Passes the tests?"}
+    Fix --> Test{"Passes<br/>the tests?"}
     Test -->|"No"| Bin["Fix rejected"]
-    Test -->|"Yes"| Ask{"Approved by you?"}
+    Test -->|"Yes"| Ask{"Approved<br/>by you?"}
     Ask -->|"No"| Bin
     Ask -->|"Yes"| Better(["Fix adopted"])
-    Better -.->|"Repeats with the next mistake"| Wrong
+    Better -.->|"Repeats with the<br/>next mistake"| Wrong
 ```
 
 That's it. Anything bigger than a small wording fix has to prove it's better, then ask.
