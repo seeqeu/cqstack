@@ -53,18 +53,19 @@ It's just a folder. The rulebook is a file called `AGENTS.md`, which lots of AI 
 ```mermaid
 flowchart TD
     You(["You"]) --> AI["Your AI tool<br/>opened in your notes folder"]
-    AI -->|"1. reads the rules"| Rulebook["AGENTS.md<br/>the rulebook"]
-    AI -->|"2. opens a playbook if one fits"| Skills[".claude/skills/<br/>skills and playbooks"]
-    Skills -->|"3. gives the work to the crew"| Crew[".claude/agents/<br/>the crew"]
-    Hooks["Guards<br/>scripts that block mistakes"] -.->|"check sends, and writes on Claude Code"| Crew
-    Crew -->|"4. reads and writes"| Notes["Your notes"]
-    Crew -->|"5. real work gets checked"| Check["A fresh checker<br/>and Codex on the big stuff"]
-    Check -->|"problem found"| Crew
-    Check -->|"6. asks before anything risky"| Queue["Inbox/Needs Your Yes.md<br/>the approval list"]
-    Queue -->|"you say yes or no"| You
-    Crew -->|"7. logs mistakes"| Findings["System/Findings/<br/>lessons learned"]
-    Findings -->|"used by"| Lab["System/Lab/<br/>tests and scores"]
-    Lab -->|"asks before changing the crew"| Queue
+    AI -->|"1. Loads the rules"| Rulebook["AGENTS.md<br/>Rulebook"]
+    AI -->|"2. Selects a playbook, if one applies"| Skills[".claude/skills/<br/>Skills and playbooks"]
+    AI -.->|"Runs where supported"| Hooks["Guards<br/>Automated safeguards"]
+    Skills -->|"3. Delegates the work"| Crew[".claude/agents/<br/>The crew: specialist agents"]
+    Hooks -.->|"Check sends and note edits"| Crew
+    Crew -->|"4. Reads and updates"| Notes["Your notes"]
+    Crew -->|"5. Submits for review"| Check["Independent review,<br/>plus Codex where required"]
+    Check -->|"Revisions needed"| Crew
+    Crew -->|"7. Logs mistakes"| Findings["System/Findings/<br/>Lessons learned"]
+    Check -->|"6. Requests approval for risky actions"| Queue["Inbox/Needs Your Yes.md<br/>Approval queue"]
+    Findings -->|"Informs"| Lab["System/Lab/<br/>Tests and scores"]
+    Lab -->|"Requests approval for crew changes"| Queue
+    Queue --> Yes(["You approve or decline"])
 ```
 
 ## Any AI, same stack
@@ -74,9 +75,9 @@ I didn't want this tied to one company's AI. So the setup sits in the middle, an
 ```mermaid
 flowchart TD
     You(["You"]) --> AI["Any AI tool"]
-    AI --> Stack["Your setup<br/>rulebook, crew, playbooks, guards, tests"]
-    Stack -->|"saves lessons"| Notes[("Your notes")]
-    Notes -->|"reads them next time"| Stack
+    AI --> Stack["Your setup<br/>Rulebook, crew, playbooks, guards, tests"]
+    Stack -->|"Records lessons"| Notes[("Your notes")]
+    Notes -->|"Informs the next session"| Stack
 ```
 
 So far i've run it on two: Claude, and GPT through Cursor. The lessons live in your notes, not in the model. Swap the AI and the lessons are still there. Claude Code and Cursor both read them back at the start of a session.
@@ -142,16 +143,15 @@ Most jobs go roughly like this:
 
 ```mermaid
 flowchart TD
-    Ask(["You ask for something"]) --> Pick["Opens a playbook if the job matches one"]
-    Pick --> Look["Reads what's already in your notes"]
-    Look --> Facts["Checks the facts at the source<br/>no guessing"]
-    Facts --> Do["Does the work"]
-    Do --> Check["On real work, a fresh agent checks it.<br/>Codex too, on the big stuff"]
-    Check -->|"problem found"| Do
-    Check -->|"all good"| Answer["You get the answer<br/>and a list of what it didn't check"]
-    Answer --> Risky{"Does it send something, cost money<br/>or can't be undone?"}
-    Risky -->|"no"| Done(["Done"])
-    Risky -->|"yes"| Wait(["Waits for your yes"])
+    Ask(["You make a request"]) --> Pick["Select a playbook,<br/>if one applies"]
+    Pick --> Look["Review your existing notes"]
+    Look --> Facts["Verify facts at the source"]
+    Facts --> Do["Complete the work"]
+    Do --> Check["Independent review of<br/>substantial work,<br/>plus Codex where required"]
+    Check -->|"Revisions needed"| Do
+    Check -->|"Passed"| Risky{"Sends, spends or<br/>can't be undone?"}
+    Risky -->|"No"| Done(["Result delivered,<br/>noting anything unverified"])
+    Risky -->|"Yes"| Wait(["Held for your approval"])
 ```
 
 Nothing clever in it. It does the boring checks so you don't have to remember to ask. What changes from one playbook to the next is what gets checked, and how hard. And it's written rules, not a script, so it can still skip a step.
@@ -180,19 +180,19 @@ Behind them sit 12 principles, each from a real mistake: check before you claim,
 
 ```mermaid
 flowchart TD
-    Ask(["You say: full loop"]) --> Do["Does the job"]
-    Do --> Check["A fresh Claude checks it<br/>with your house rules"]
-    Check --> Any{"Anything worth<br/>fixing now?"}
-    Any -->|"yes"| Same{"Same part, three<br/>rounds running?"}
-    Same -->|"no"| Fix["Fixes the cause"]
-    Same -->|"yes"| Out["Takes that part out,<br/>or makes it simpler"]
+    Ask(["You request a full loop"]) --> Do["Complete the work"]
+    Do --> Check["Independent review<br/>by a fresh agent, against<br/>your house rules"]
+    Check --> Any{"Issues worth<br/>fixing now?"}
+    Any -->|"Yes"| Same{"Same area, three<br/>rounds in a row?"}
+    Same -->|"No"| Fix["Fix the root cause"]
+    Same -->|"Yes"| Out["Remove or simplify<br/>that part"]
     Fix --> Check
     Out --> Check
-    Any -->|"no"| Big{"Money, public, or<br/>can't be undone?"}
-    Big -->|"yes"| Codex["Codex checks it too"]
-    Codex -->|"problem found"| Same
-    Codex -->|"all good"| Done(["You get the result,<br/>and what wasn't checked"])
-    Big -->|"no"| Done
+    Any -->|"No"| Big{"Financial, sent, public,<br/>irreversible or requested?"}
+    Big -->|"Yes"| Codex["Second review by Codex,<br/>if installed"]
+    Codex -->|"Issues found"| Same
+    Codex -->|"Passed"| Done(["Result delivered,<br/>noting anything unverified"])
+    Big -->|"No"| Done
 ```
 
 That "three rounds running" bit matters. I looked back at 75 rounds of two AIs checking each other, and what ended the long ones was never another patch. It was taking the clever part out.
@@ -205,7 +205,7 @@ It also gets a short list of your own house rules, in `.claude/skills/cq-mode/ch
 
 ### A second AI on the big stuff
 
-If you've got Codex, Claude hands it a one page note, waits, and brings the answer back. Codex can hand to Claude the same way, once you say yes to it running outside its sandbox. It kicks in by itself when the work is about money, goes public or can't be undone. Texts are left out. Or just say "get Codex on this", about anything.
+If you've got Codex, Claude hands it a one page note, waits, and brings the answer back. Codex can hand to Claude the same way, once you say yes to it running outside its sandbox. It kicks in by itself when the work is about money, gets sent, goes public or can't be undone. Texts are left out. Or just say "get Codex on this", about anything.
 
 A script keeps the limits, so nobody has to remember them: one at a time, nine minutes, your Codex settings and connected tools left out, `Private/` stays shut, notes deleted during a round are put back, and attachments can't be touched.
 
@@ -226,14 +226,14 @@ Take it with some salt. It's one person's code, and a lot of the known faults we
 
 ```mermaid
 flowchart TD
-    Timer(["The timer goes off"]) --> Count["A script counts the facts"]
-    Count --> Write["Claude writes the report.<br/>It can only read"]
-    Write --> Check["A fresh Claude checks it"]
-    Check --> Pass{"Does it pass?"}
-    Pass -->|"yes"| Save(["The report is saved<br/>in your notes"])
-    Pass -->|"no, up to twice"| Fix["Fixes it"]
+    Timer(["Scheduled start"]) --> Count["Script collects the facts"]
+    Count --> Write["Claude drafts the report<br/>with read-only access"]
+    Write --> Check["Independent review<br/>by a fresh agent"]
+    Check --> Pass{"Passed?"}
+    Pass -->|"Yes"| Save(["Report saved<br/>to your notes"])
+    Pass -->|"No, up to twice"| Fix["Revise the draft"]
     Fix --> Check
-    Pass -->|"still no"| Note(["You get a short notice.<br/>The draft stays out of your notes"])
+    Pass -->|"Still failing"| Note(["You are notified<br/>Draft kept out<br/>of your notes"])
 ```
 
 The job can't change anything, cos it only ever reads. A plain script saves the report. It runs once per slot, catches up if your computer was asleep, tries twice at most, and tells you if it gives up.
@@ -260,14 +260,14 @@ When it stuffs up, the stuff-up becomes the lesson.
 
 ```mermaid
 flowchart TD
-    Wrong(["It gets something wrong"]) --> Write["The mistake is written down"]
-    Write --> Fix["It suggests a fix"]
-    Fix --> Test{"Does the fix pass the tests?"}
-    Test -->|"no"| Bin["Fix is dropped"]
-    Test -->|"yes"| Ask{"Do you approve it?"}
-    Ask -->|"no"| Bin
-    Ask -->|"yes"| Better(["Fix is kept"])
-    Better -.->|"repeats with the next mistake"| Wrong
+    Wrong(["Mistake identified"]) --> Write["Mistake logged"]
+    Write --> Fix["Fix proposed"]
+    Fix --> Test{"Passes the tests?"}
+    Test -->|"No"| Bin["Fix rejected"]
+    Test -->|"Yes"| Ask{"Approved by you?"}
+    Ask -->|"No"| Bin
+    Ask -->|"Yes"| Better(["Fix adopted"])
+    Better -.->|"Repeats with the next mistake"| Wrong
 ```
 
 That's it. Anything bigger than a small wording fix has to prove it's better, then ask.
