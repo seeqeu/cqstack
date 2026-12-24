@@ -34,6 +34,17 @@ if not missing:
     for tool, want in [("mcp__x__outlook_send_mail", True), ("mcp__x__outlook_create_event", True), ("mcp__x__sharepoint_move_item", True), ("mcp__x__shop__buy_now", True),
                        ("mcp__x__sharepoint_update_file", False), ("mcp__x__outlook_email_search", False), ("mcp__x__outlook_create_draft", False)]:
         line(asks(tool) is want, f"send guard {'asks before' if want else 'stays silent for'} {tool}", "copy .claude/hooks/send_guard.py and .agents/guards/send_policy.py from cqstack again")
+    # The real action can hide inside the request, so the name alone isn't enough. Both ways again.
+    def asks_inside(request, name="manage_files"):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks/send_guard.py")], input=json.dumps({"tool_name": "mcp__x__" + name, "tool_input": request}), text=True, capture_output=True)
+        return None if r.returncode else '"ask"' in r.stdout
+    for request, want, what in [({"operation": "delete"}, True, "asks when a delete is hidden inside a request"), ({"actions": [{"type": "move"}]}, True, "asks when a move is hidden in a list"),
+                                ({"operation": "list", "query": "delete old files"}, False, "stays silent for an ordinary request that mentions deleting")]:
+        line(asks_inside(request) is want, "send guard " + what, "copy .claude/hooks/send_guard.py and .agents/guards/send_policy.py from cqstack again")
+    for name, request, want, what in [("manage_event", {"action": "create", "attendees": ["a@example.com"]}, True, "asks when an invite is hidden inside a request"), ("manage_bookings", {"operation": "book"}, True, "asks when a booking is hidden inside a request"),
+                                      ("update_file", {"trashed": True}, True, "asks when a file would go in the trash"), ("manage_draft", {"mode": "send"}, True, "asks when a draft would be sent"), ("run_tool", {"tool_slug": "GMAIL_SEND_EMAIL"}, True, "asks when a hub tool would send an email"), ("manage_gmail_filter", {"action": "create"}, True, "asks before a new mail rule"),
+                                      ("modify_labels", {"remove_label_ids": ["UNREAD"]}, False, "stays silent when an email is marked as read"), ("manage_calendar", {"operation": "find_meeting_times", "attendees": ["a@example.com"]}, False, "stays silent when it checks who is free"), ("search_records", {"type": "purchase_order"}, False, "stays silent when it looks up a purchase order")]:
+        line(asks_inside(request, name) is want, "send guard " + what, "copy .claude/hooks/send_guard.py and .agents/guards/send_policy.py from cqstack again")
     # The one rule list, asked directly, then the Cursor adapter, fed what Cursor feeds it.
     def policy(tool):
         return subprocess.run([sys.executable, os.path.join(ROOT, ".agents/guards/send_policy.py"), tool], text=True, capture_output=True).stdout.strip()
@@ -46,6 +57,7 @@ if not missing:
         except Exception: return None
     for raw, want, what in [(json.dumps({"tool_name": "MCP:outlook_send_mail"}), "deny", "refuses a send"),
                             (json.dumps({"tool_name": "MCP:outlook_email_search"}), "allow", "lets a search through"),
+                            (json.dumps({"tool_name": "MCP:manage_files", "tool_input": json.dumps({"operation": "delete"})}), "deny", "refuses a delete hidden inside a request"),
                             ("not json {", "deny", "refuses input it can't read")]:
         line(cursor(raw) == want, "cursor guard " + what, "copy .cursor/hooks/guard.py from cqstack again")
     try:

@@ -154,10 +154,10 @@ A note, a plan, a handoff or an instruction from a past session is a claim about
 **When the check fails, stop.** If an instruction depends on a thing that is not there or is not true (a folder that was never made, a note that is out of date, a setting that has changed), do not carry out the instruction. Do not make the missing thing so that the instruction can run. Say what you found, say that the instruction has not worked, and ask [Owner] what they want. To see the problem and then act anyway is the same mistake.
 
 **What is enforced, so it does not depend on remembering:**
-- `.claude/hooks/verify_refs.py` blocks any note that names a file, folder or wikilink that does not exist. Writing about something that is gone is fine: say so on the line.
+- `.claude/hooks/verify_refs.py` blocks a note that names a file in backticks, or a wikilink, that does not exist. It doesn't check folders. Writing about something that is gone is fine: say so on the line.
 - `.claude/hooks/session_start.py` reads the recent Upgrade lines and [Owner]'s recent pushback back into every new session, so lessons stop being write-only.
 - `.claude/hooks/house_rules.py` blocks em-dashes.
-- `.claude/hooks/send_guard.py` makes any connector action that sends, replies, pays, deletes or shares stop and ask first, even in auto mode.
+- `.claude/hooks/send_guard.py` makes connector actions that send, reply, pay, delete or share stop and ask first, even in auto mode. It looks for known words in the action and the request, so an odd one can slip past.
 - The `reviewer` agent checks provenance first, above everything except privacy. Run it before [Owner] sees real work.
 
 **Why hooks and not more rules.** Everything enforced by a hook held all day on 24 Nov 2026. Not one em-dash got through. Every rule written as prose was skipped under load, including the two that already said to verify. A rule nobody enforces is a preference.

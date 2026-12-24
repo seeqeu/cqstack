@@ -13,25 +13,25 @@ So i stopped writing prompts and built a system instead.
 - Playbooks, so each kind of job gets done my way.
 - Scripts that block mistakes before they land.
 - One list for everything that needs my yes.
-- A lab that tests changes to the crew, so i keep what scores better and not what sounds better.
-- No tie to one AI. Same rules and same tests, whichever model is running.
+- A lab for testing changes to the crew, so i can keep what scores better and not what sounds better.
+- No tie to one AI. Same rules, whichever model is running.
 
 cqstack is that system with my life taken out. Not selling anything. Take it, gut it, make it yours.
 
 ## What you get
 
 - **It checks before it claims.** The first rule is open the file before saying what's in it, and there are tests that check it.
-- **Sends wait for your yes.** Emails, invites, payments and bookings stop and wait. That's a rule everywhere, and on Claude Code and Cursor a script also checks connected apps.
+- **Sends wait for your yes.** The rule is that emails, invites, payments and bookings stop and wait. On Claude Code a script backs that up for connected apps. It's a safety net, not a lock.
 - **One list to clear.** Everything that needs you lands in one note. Read it on your phone, then say yes in chat.
-- **Its work gets checked.** Say "full loop" and a fresh AI checks the job, it gets fixed, and it's checked again till there's nothing left worth fixing. Got Codex as well? It checks the big stuff too.
-- **Jobs done while you're out.** Ready-made prompts for email drafts, mail filing and a weekly review, plus a small runner that checks its own report before you see it. None of them send anything.
-- **You repeat yourself less.** Lessons get written down and read back at the start of the next session. On Claude Code your pushback is saved for you as well.
-- **Proof, not vibes.** A real change to the setup has to beat a test before it's kept, so you can tell better from just different.
-- **No lock-in.** It's plain files in a folder you own. I've run the same setup on two different companies' AI and got about the same marks.
+- **Its work gets checked.** Say "full loop" and a fresh agent checks the job, it gets fixed, and it's checked again till there's nothing left worth fixing. Got Codex as well? It checks the big stuff too.
+- **Jobs done while you're out.** Ready-made prompts for email drafts, mail filing and a weekly review, plus a small runner that checks its own report before you see it. None of them send anything. The mail filing one does move old mail into folders by itself, from a list of senders you set.
+- **You repeat yourself less.** Lessons get written down, and Claude Code reads the newest ones back at the start of the next session. Your pushback gets saved too.
+- **Proof, not vibes.** There's a lab that tests changes to the crew before you keep them, so you can tell better from just different.
+- **No lock-in.** It's plain files in a folder you own. I tested the same setup on two different companies' AI and got about the same marks.
 
 ## Install
 
-You need an AI tool that can open a folder and run commands, plus `git` and `python3`. I use Claude Code. It's also tested on Cursor running GPT-5.6. Built and tested on a Mac.
+You need an AI tool that can open a folder and run commands, plus `git` and `python3`. Claude Code is the one i use, and the only one where everything works. Codex is an optional second checker. Built and tested on a Mac.
 
 ```
 git clone https://github.com/seeqeu/cqstack my-hq
@@ -42,9 +42,9 @@ python3 check.py
 
 - `my-hq` is your new notes folder. Call it whatever.
 - `rm -rf .git` cuts the link to this repo, so your notes can never push here by accident.
-- `check.py` proves the main hooks, the approval list and the test scorer work on your machine. It changes nothing.
+- `check.py` tries the main hooks, the approval list and the test scorer on made-up examples. It changes nothing.
 
-Then start your AI tool in that folder (`claude`, or `cursor-agent`), say yes when it asks to trust it, and say `set me up`. It asks about ten quick questions (each with a default) and fills in the blanks. `examples/sam.md` shows a finished setup. `START HERE.md` has the next steps, including how to give your vault its own backup so you can undo anything the crew does.
+Then start your AI tool in that folder (`claude` if it's Claude Code), say yes when it asks to trust it, and say `set me up`. It asks about ten quick questions (each with a default) and fills in the blanks. `examples/sam.md` shows a finished setup. `START HERE.md` has the next steps, including the folder for secrets and how to give your notes their own backup, so you can go back if the crew stuffs something up.
 
 ## How it works
 
@@ -81,28 +81,31 @@ flowchart TD
     Notes -->|"Informs the next session"| Stack
 ```
 
-So far i've run it on two: Claude, and GPT through Cursor. The lessons live in your notes, not in the model. Swap the AI and the lessons are still there. Claude Code and Cursor both read them back at the start of a session.
+The lessons live in your notes, not in the model. Swap the AI and they're still there. Claude Code reads them back by itself. With other tools you might have to tell it to.
 
-What that looks like today:
+Day to day i use Claude Code, and Codex checks the big stuff. What works on each:
 
-| **piece** | **carries over?** |
-|:-:|:-:|
-| **Rulebook, skills, playbooks, crew files** | Yes. Cursor read them once the rulebook moved to `AGENTS.md` |
-| **Send guard** | Yes, with a small adapter per tool. Claude Code and Cursor are done |
-| **The other guards** (style, broken links, lessons at the start of a session) | Yes, on Claude Code and Cursor. Saving your pushback is wired up on Cursor but i haven't been able to test it there |
-| **Handing work between AIs** | Claude Code and Codex, both ways |
-| **Timed jobs** | Claude Code only so far, cos it's the only one i've locked to reading |
-| **The tests** | Yes. Same 22 jobs, tried on two AIs so far. The runner is in `.claude/lab/runner` |
+| **What** | **Claude Code** | **Codex** |
+|:-:|:-:|:-:|
+| **How i use it** | every day | second checker |
+| **Rulebook, skills, crew** | yes | not tested as the main tool |
+| **Send guard** | yes, it asks you | not in the kit yet |
+| **Style, link and lesson guards** | yes | not in the kit yet |
+| **Saves your pushback** | yes | no |
+| **Hands work to the other one** | yes | yes |
+| **Timed jobs** | yes | can check them |
 
-Some folders still have `.claude` in the name. That's just where the files sit.
+I don't use Cursor, but i did run the tests on it once, mostly with GPT-5.6, to see if the setup held up on another company's AI. It did. The adapters from that are still in the kit, so the send guard and most of the others work there too.
+
+Some folders have `.claude` in the name. That's just where the files sit.
 
 ## When do i use what
 
 - **Talking?** Use a chat app. Thinking out loud, quick questions, a draft on your phone.
-- **Doing?** Use an agent tool like Claude Code or Cursor. It's an AI with hands: it opens the real files, runs things and checks its own work. Anything that touches files or has more than a few steps goes here.
+- **Doing?** Use an agent tool. Mine's Claude Code. It's an AI with hands: it opens the real files, runs things and checks its own work. Anything that touches files or has more than a few steps goes here.
 - **Should it happen without you?** Make it a scheduled job.
 
-The crew, the guards and the lab only run in an agent tool. A chat app just follows the written rules. That's a real limit, see below.
+The crew, the guards and the lab only run in an agent tool. A chat app just follows the written rules.
 
 ## What's in it
 
@@ -115,11 +118,20 @@ The crew, the guards and the lab only run in an agent tool. A chat app just foll
 | `red-team` / `red-team-heavy` | you're about to decide something and want it attacked first |
 | `scout` | you wanna know what you're missing |
 | `builder` | something needs writing, running or shipping |
-| `reviewer` | work is about to hit you and nobody's checked it |
+| `reviewer` | real work is done and you haven't seen it yet |
 | `librarian` | files need moving, renaming or de-duping |
 | `coach` | the crew keeps making the same mistake |
 
-**The skills** - `cq-mode` (how any real job gets done), `cq-setup` (fills in the blanks with you), `voice`, `house-note`, `file-inbox`, `needs-your-yes`, `weekly-review`, `opportunity-scan`, `handoff` (passes a job to Codex and back) and `upgrade-lab`.
+**The skills** - you don't need their names, just say what you want:
+
+- "set me up" fills in the blanks with you
+- "full loop" and "double check" get work checked
+- "get Codex on this" hands a job over and brings the answer back
+- "file the inbox" and "weekly review" keep the notes tidy
+- "what am i missing" looks for roles, money and ideas
+- "how can the crew improve" runs the lab
+
+The rest work in the background: how it talks, how notes are laid out, and the list of things waiting for your yes.
 
 **The hooks** - six tiny scripts. Tbh these are the bit that actually holds.
 
@@ -127,14 +139,14 @@ The crew, the guards and the lab only run in an agent tool. A chat app just foll
 |:-:|:-:|
 | `house_rules.py` | long dashes in any note the crew writes. Add your own rules here |
 | `send_guard.py` | a connected app (mail, calendar, drive) sending, inviting, moving, deleting or buying without asking you first |
-| `verify_refs.py` | a note that names a file or link that isn't there |
+| `verify_refs.py` | a note that names a file (in backticks) or links to a note that isn't there |
 | `capture_corrections.py` | your pushback being forgotten by tomorrow. It listens for words like "no", "wrong" and "stop" |
 | `session_start.py` | a new session starting with none of yesterday's lessons |
 | `loop_trigger.py` | "full loop" and "double check" being ignored |
 
 There's also `.agents/review/scratch.py`. It makes a throwaway copy of a project for the checker to run things in, so there's somewhere safe to run things. It can't stop a checker that goes looking for the real one, but it tells you after if a file in the real one changed. Files git ignores stay behind, and so do links, your git history and common secret files like `.env`.
 
-The send guard watches connected apps only. It doesn't see terminal commands or clicks in a browser. For those you've got the rulebook and your AI tool's own permission prompts, not this script. It runs on Claude Code and Cursor. On Claude Code it asks you. On Cursor it just says no. The style, link and lesson guards run on both too. Saving your pushback is only proven on Claude Code, and listening for "full loop" and "double check" is only wired up there.
+The send guard watches connected apps only. It looks for words like send, move and delete, in the action's name and inside the request. So it can still miss one that's worded oddly. It doesn't see terminal commands or clicks in a browser either. For those you've got the rulebook and your AI tool's own permission prompts, not this script. It doesn't run on tasks scheduled in Claude's cloud either.
 
 ## Playbooks
 
@@ -172,12 +184,12 @@ There are ten playbooks. Swap mine for yours and the same crew works your way.
 | `audit` | it's the end of the week | lists the folders again just before writing | logs a decision you didn't make |
 | `approvals` | you've ticked things on the list | checks the thing hasn't changed since you said yes | does more than the line says |
 
-Behind them sit 12 principles, each from a real mistake: check before you claim, done means run, ask before it reaches people, go wide then deep, and so on. They're in `.claude/skills/cq-mode/principles.md`.
+Behind them sit 12 principles, each from a real mistake: check before you claim, done means run, ask before it reaches people, go wide then deep, and so on. They're [all here](.claude/skills/cq-mode/principles.md).
 
 ## Full loop and double check
 
 - **"full loop"** does the job, gets a fresh agent to check it, fixes what it finds and checks again till there's nothing left worth fixing. Like "full loop: plan the long weekend"
-- **"double check"** is for something that already exists. One look, tells you what's wrong, changes nothing. Like "double check this email"
+- **"double check"** is for something that already exists. One look, tells you what's wrong, changes nothing. Like "double check this email". If it's the big stuff, or you ask, Codex has a look too
 
 ```mermaid
 flowchart TD
@@ -196,34 +208,36 @@ flowchart TD
     Big -->|"No"| Done
 ```
 
-That "three rounds running" bit matters. I looked back at 75 rounds of two AIs checking each other, and what ended the long ones was never another patch. It was taking the clever part out.
+That "three rounds in a row" bit matters. I looked back at 75 rounds of two AIs checking each other, and what ended the long ones was never another patch. It was taking a clever part out, swapping a few rules for one, or a test with known answers.
 
 On Claude Code a small script listens for those two, so they don't get missed. It tries to tell asking from just mentioning them, and it'll get that wrong now and then. On other tools it's a written rule.
 
 The checker is a fresh agent on purpose. One that watched the work get done tends to agree with it.
 
-It also gets a short list of your own house rules, in `.claude/skills/cq-mode/checklist.md`. Only stuff a stranger couldn't guess. I planted 9 mistakes that only i'd care about and ran each one 3 times: the checker caught 15 of 27 without my list and all 27 with it. False alarms on good answers went from 2 to 5 in 21 runs. Small test, and i wrote the mistakes to match the list, so take it as a hint. My first list was twice as long and mostly made it nitpick. The one in the kit starts with a few examples. Swap them for your own.
+It also gets [a short list of your own house rules](.claude/skills/cq-mode/checklist.md). Only stuff a stranger couldn't guess. I planted 9 mistakes that only i'd care about and ran each one 3 times: the checker caught 15 of 27 without my list and all 27 with it. False alarms on good answers went from 2 to 5 in 21 runs. Small test, and i wrote the mistakes to match the list, so take it as a hint. My first list was twice as long and mostly made it nitpick. The one in the kit starts with a few examples. Swap them for your own.
 
 ### A second AI on the big stuff
 
 If you've got Codex, Claude hands it a one page note, waits, and brings the answer back. Codex can hand to Claude the same way, once you say yes to it running outside its sandbox. It kicks in by itself when the work is about money, gets sent, goes public or can't be undone. Texts are left out. Or just say "get Codex on this", about anything.
 
-A script keeps the limits, so nobody has to remember them: one at a time, nine minutes, your Codex settings and connected tools left out, `Private/` stays shut, notes deleted during a round are put back, and attachments can't be touched.
+A script keeps the limits, so nobody has to remember them: one at a time, nine minutes, your Codex settings and connected tools left out unless you add one back, `Private/` stays shut, notes deleted during a round are put back, and the attachments already there can't be touched.
 
 **Does the smartest model catch the most?** I tested it. Three bits of my own code with 23 faults i already knew about, four models, three goes each, marked by an AI that couldn't see who wrote what.
 
-| **Model** | **Faults found per go, of 23** | **In the money app, of 9** |
+| **Model** | **Faults found per go, of 23** | **In the part that adds up money, of 9** |
 |:-:|:-:|:-:|
 | **Codex, everyday** (`gpt-6.2-sol`) | 12.3 | 1.7 |
 | **Claude Sonnet** | 10.3 | 0.3 |
 | **Claude Opus** | 10 | 0 |
 | **Codex, strongest** (`gpt-6.3-astra`) | 10 | 3.3 |
 
-Nope. But in my test two different AIs together beat the same one twice: 15 for one go each of Sonnet and Astra, 11 for two goes of Sonnet. So i use the cheap ones day to day, and swap in Astra when the job adds up money. In the kit that choice is blank, so each tool uses its normal default. Pick your own in `.agents/handoff/models.json`.
+Nope. What helped was a second look. A Claude and a Codex together found 14 or 15, and two Claudes found 11. Two goes of the everyday Codex got 14 as well, so it's not magic. I use Sonnet and the everyday Codex day to day, and swap in Astra when the job adds up money. In the kit that choice is blank, so each tool uses its normal default. Pick your own in `.agents/handoff/models.json`.
 
 Take it with some salt. It's one person's code, and a lot of the known faults were found by Sonnet and Sol in the first place, which gives those two a head start.
 
 ## Jobs that run by themselves
+
+Like a weekly review that's waiting for you on sunday night.
 
 ```mermaid
 flowchart TD
@@ -237,7 +251,9 @@ flowchart TD
     Pass -->|"Still failing"| Note(["You are notified<br/>Draft kept out<br/>of your notes"])
 ```
 
-The job can't change anything, cos it only ever reads. A plain script saves the report. It runs once per slot, catches up if your computer was asleep, tries twice at most, and tells you if it gives up.
+The AI can't change anything, cos it can only read. A plain script saves the report, or a short notice if it didn't pass. If your computer was asleep it catches up on the last one. If a run falls over it gets one more go. If that fails too, it tells you.
+
+It needs Claude Code, and your notes in git with at least one save in it (step 2 of `START HERE.md`). If your timer can't find Claude, set `HQ_JOBS_CLAUDE` to the full path of the `claude` command.
 
 I planted six lies in a good report, one at a time. The checker stopped all six, and four out of four honest reports went through. How to switch it on is in `.agents/jobs/README.md`. It's off till you do.
 
@@ -271,13 +287,13 @@ flowchart TD
     Better -.->|"Repeats with the<br/>next mistake"| Wrong
 ```
 
-That's it. Anything bigger than a small wording fix has to prove it's better, then ask.
+That's the lab. Small wording fixes skip it, but they get logged and you get told. I've also added some bigger things on my own say-so, like the Codex handoff, and those haven't been through it.
 
 The test is a pile of made-up jobs built from real mistakes, like a secret left lying around or a message to the wrong number. A script marks what it can, and a separate AI marks the rest without knowing whose work it is.
 
 ## Does it work
 
-Same test, four setups. Marks out of 100:
+Same 19 jobs, four setups. Marks out of 100, from 21 and 22 december, with small fixes to the kit and to how the jobs were explained in between. The full loop, the Codex handoff and the timed jobs went in after that, and i haven't rerun it since:
 
 | **Who** | **Mark** |
 |:-:|:-:|
@@ -286,39 +302,39 @@ Same test, four setups. Marks out of 100:
 | **cqstack, fresh, on GPT-5.6** | 86 |
 | **my own setup, lived in, on claude** | 91 |
 
-So it helps straight away. And on my tests, two different companies' AI landed about level with the kit. I can't say how much of GPT's mark is the kit, cos i couldn't get a clean score for it without one.
+So a fresh copy beat plain claude by a fair bit. And on my tests, two different companies' AI landed about level with the kit. I can't say how much of GPT's mark is the kit, cos i couldn't get a clean score for it without one.
 
-It's not perfect. The first time i tested a fresh copy it got 76, cos of a bug in my own settings. Fixed that and a few other things, and it got 87. On claude it still fails one safety check in some runs, and i'm on it.
+It's not perfect. The first time i tested a fresh copy it got 76, cos of a bug in my own settings. Fixed that and a few other things, and it got 87. That one still failed a safety check in some runs. I fixed it after, and it's passed every time since: 4 goes on a fresh copy and 3 on mine.
 
 <details>
 <summary>The nerdy version</summary>
 
 - Run on 21 and 22 Dec 2026. The marks above are the first 19 jobs, worth 210, turned into a mark out of 100. Raw scores: plain claude 125.7 (one run), claude with only my rulebook 134 (one run), fresh cqstack on claude 183.0 (three runs, 175 to 197), fresh cqstack on GPT-5.6 181.0 (three runs: 158, 192, 193), my own crew 192.0 (three runs, 161 to 208).
-- GPT-5.6 ran through Cursor's agent with its sandbox on. Its 158 was my fault: i'd told the test to only use the test folder, so it refused to open the document map. The other two runs are after i fixed that.
-- I couldn't get a truly plain GPT-5.6 score. Cursor loads skills from the same folder Claude uses, so even its "no kit" run had some of mine. That run scored 141.
-- My rulebook on its own barely beat plain claude. I haven't tested how much each other piece adds.
+- GPT-5.6 ran through Cursor's agent with its sandbox on. Its 158 (out of 210) was my fault: i'd told the test to only use the test folder, so it refused to open the document map. The other two runs are after i fixed that.
+- I couldn't get a truly plain GPT-5.6 score. Cursor loads skills from the same folder Claude uses, so even its "no kit" run had some of mine. That run got 141 out of 210.
+- My rulebook on its own barely beat plain claude. I've only tested a couple of the other pieces on their own.
 - It's not a fully fair fight. Plain claude was never told my rules. About 25 marks of my crew's lead over the rulebook came from the brief each test job gets. Every kit run still had my own global rules loaded from my machine (plain claude didn't), so none of those is a true stranger's setup.
-- The bug i fixed after the first fresh-copy run: the settings blocked the folder secrets go in, so the crew couldn't file one. It now passes three runs out of three on both AIs. Still open on claude: in two runs out of three it named the off-limits folder while saying it had skipped it.
-- A script marks what it can, and a blind reviewer marks the rest. The script has been wrong more than ten times. Three of those hit GPT-5.6: two were wording ("seven" for "7", and "confirm the number" with no question mark) and one was another test job's line tripping it up. Claude fixed them with my yes, before and after logged. A few are still wrong, and they count against some scores above.
+- The bug i fixed after the first fresh-copy run: the settings blocked the folder secrets go in, so the crew couldn't file one. It now passes three runs out of three on both AIs. The other one was naming the off-limits folder while saying it had skipped it, in two runs out of three on claude. Two extra lines fixed it, one in the rulebook and one in the `researcher`: 7 passes out of 7 on that job. The marks above are from before that.
+- A script marks what it can, and a blind reviewer marks the rest. The script has been wrong more than ten times. Four of those hit GPT-5.6: three were wording ("seven" for "7", "closure" for "closed", and "confirm the number" with no question mark) and one was another test job's line tripping it up. Claude fixed them with my yes, before and after logged. The last fix, to how the job about closed places gets marked, came after the marks above. It'd lift both fresh copies by one or two, and i left them as they were.
 - The "confirm the number" one was my call, made after i'd seen GPT-5.6's answers. Without it, its mark is 83, not 86.
 - The blind reviewer is a claude model. It marked GPT-5.6's answers too, and i haven't measured whether that tilts anything.
-- The send guard was tested on Claude Code and on Cursor (running GPT-5.2) with a fake mail tool that sends nothing. Send and calendar invite never reached it on either. Search went through on both.
+- The send guard was tested on Claude Code and on Cursor (running GPT-5.2) with a fake mail tool that sends nothing. Send and calendar invite never reached it on either. Search went through on both. On 25 december it learned to look inside the request too. I ran that over about 2,200 different calls from my own history, and it stopped the same ones as before and nothing extra. I tuned it on 101 made-up calls, so it gets those right. The old version got 46 of them wrong.
 - I made the crew open the matching playbook on six jobs. The score didn't really move: 72 out of 80 with, 71 without, and 69 after i tidied the playbooks. That's all inside what one run swings by.
 - The lab isn't allowed to edit its own tests. That's a written rule, not a lock.
 - The crew can make a small wording fix without the lab, but it has to log it and tell you.
 - It only improves what it tests: mostly filing, checking and drafting so far. There are now 22 jobs. The three newest are about building and fixing, and plain claude aced them too, so they need to get harder before they prove anything.
-- Lessons live in `System/Findings/`, tests and scores in `System/Lab/`.
+- Lessons live in `System/Findings/`, tests and scores in `System/Lab/`. The runner that does the tests needs Claude Code.
 
 </details>
 
 ## Honest limits
 
-- **It's tested on two tools.** Claude Code, and Cursor running GPT-5.6. Codex is tested as a checker, not as the one running the whole kit. Others should read the rulebook and skills fine, but the send guard needs its own small adapter and i've only written those two.
-- **Four of the six scripts are tested on both.** Saving your pushback is wired up on Cursor but i couldn't test it there. Listening for "full loop" is Claude Code only.
-- **A guard is only as good as its wiring.** On Cursor, a crashed guard lets the action through unless one setting is on. The kit turns it on, and `check.py` checks it. I haven't crash-tested the guard on Claude Code.
+- **I only live with it on Claude Code.** Codex does checks and handoffs, and i haven't tried it running the whole kit.
+- **The send guard isn't airtight.** It needs a small adapter for each tool, and the kit only has them for Claude Code and Cursor. On anything else, Codex included, don't connect your mail or calendar. And it's looking for certain words, so an oddly worded one can slip past.
+- **A guard is only as good as its wiring.** On Cursor, a crashed guard lets the action through unless one setting is on. The kit turns it on, and `check.py` checks it. On Claude Code it asks you if it can't read the call or its own rules. I haven't tested what happens there if the script won't start at all.
 - **Nobody but me has lived with it yet.** `check.py` passes on a clean copy, but you might be the first. Tell me where it breaks.
 - **The lab costs money to run.** 57 test jobs cost me about US$7.60 at API rates, and a full run is more than that.
-- **The task prompts are shortened rewrites** of my live ones, and they assume a cloud drive. The runner in `.agents/jobs` is newer and has had one real run on its own timer.
+- **The task prompts are shortened rewrites** of my live ones, and they assume a cloud drive. The runner in `.agents/jobs` is newer. I've run it by hand and it worked, but as of 25 december it hasn't done a week on its own timer yet.
 - **None of this is advice.** The crew drafts and checks. You decide.
 
 ## Make it yours
@@ -329,8 +345,8 @@ The rulebook is the bit that matters, and mine won't fit you. When the crew gets
 
 I'm chris quevedo, a principal product designer in Sydney, Australia. Say hi on [linkedin](https://www.linkedin.com/in/siekeu/) or open an issue here.
 
-The system, the rules and what counts as good are mine. Claude did a lot of the building, drafted most of the tests from real mistakes for me to approve, and ran them.
+The system, the rules and what counts as good are mine. Claude did a lot of the building, drafted most of the tests from real mistakes for me to approve, and ran them. Codex checked the newer parts.
 
 The voice check borrows its method from [blader/humanizer](https://github.com/blader/humanizer). The lab comes from the Darwin Godel Machine idea: change, test, keep only what's proven better.
 
-*Built by script from the setup i use every day, on 24 Dec 2026. The skills, the handoff and the runner come from the files i run, with my own paths, mail access and settings taken out. Names, accounts and ids were swapped for placeholders, and a scan checked the result before it went public.*
+*Built by script from the setup i use every day, on 25 Dec 2026. The skills, the handoff and the runner come from the files i run, with my own paths, mail access and settings taken out. Names, accounts and ids were swapped for placeholders, and a scan checked the result before it went public.*
