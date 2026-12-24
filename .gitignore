@@ -8,3 +8,6 @@ Private/
 .claude/settings.local.json
 .claude/worktrees/
 System/Lab/runs/
+.agents/jobs/state/
+.agents/jobs/jobs.log
+.agents/handoff/codex.json

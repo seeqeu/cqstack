@@ -23,7 +23,8 @@ cqstack is that system with my life taken out. Not selling anything. Take it, gu
 - **It checks before it claims.** The first rule is open the file before saying what's in it, and there are tests that check it.
 - **Sends wait for your yes.** Emails, invites, payments and bookings stop and wait. That's a rule everywhere, and on Claude Code and Cursor a script also checks connected apps.
 - **One list to clear.** Everything that needs you lands in one note. Read it on your phone, then say yes in chat.
-- **Jobs done while you're out.** Ready-made prompts for email drafts, mail filing and a weekly review. You put them on a timer. None of them send anything.
+- **Its work gets checked.** Say "full loop" and a fresh AI checks the job, it gets fixed, and it's checked again till there's nothing left worth fixing. Got Codex as well? It checks the big stuff too.
+- **Jobs done while you're out.** Ready-made prompts for email drafts, mail filing and a weekly review, plus a small runner that checks its own report before you see it. None of them send anything.
 - **You repeat yourself less.** Lessons get written down and read back at the start of the next session. On Claude Code your pushback is saved for you as well.
 - **Proof, not vibes.** A real change to the setup has to beat a test before it's kept, so you can tell better from just different.
 - **No lock-in.** It's plain files in a folder you own. I've run the same setup on two different companies' AI and got about the same marks.
@@ -51,15 +52,17 @@ It's just a folder. The rulebook is a file called `AGENTS.md`, which lots of AI 
 
 ```mermaid
 flowchart TD
-    You(["You"]) --> Claude["Your AI tool<br/>opened in your notes folder"]
-    Claude -->|"1. reads the rules"| Rulebook["AGENTS.md<br/>the rulebook"]
-    Claude -->|"2. opens a playbook if one fits"| Skills[".claude/skills/<br/>skills and playbooks"]
+    You(["You"]) --> AI["Your AI tool<br/>opened in your notes folder"]
+    AI -->|"1. reads the rules"| Rulebook["AGENTS.md<br/>the rulebook"]
+    AI -->|"2. opens a playbook if one fits"| Skills[".claude/skills/<br/>skills and playbooks"]
     Skills -->|"3. gives the work to the crew"| Crew[".claude/agents/<br/>the crew"]
     Hooks["Guards<br/>scripts that block mistakes"] -.->|"check sends, and writes on Claude Code"| Crew
     Crew -->|"4. reads and writes"| Notes["Your notes"]
-    Crew -->|"5. asks before anything risky"| Queue["Inbox/Needs Your Yes.md<br/>the approval list"]
+    Crew -->|"5. real work gets checked"| Check["A fresh checker<br/>and Codex on the big stuff"]
+    Check -->|"problem found"| Crew
+    Check -->|"6. asks before anything risky"| Queue["Inbox/Needs Your Yes.md<br/>the approval list"]
     Queue -->|"you say yes or no"| You
-    Crew -->|"6. logs mistakes"| Findings["System/Findings/<br/>lessons learned"]
+    Crew -->|"7. logs mistakes"| Findings["System/Findings/<br/>lessons learned"]
     Findings -->|"used by"| Lab["System/Lab/<br/>tests and scores"]
     Lab -->|"asks before changing the crew"| Queue
 ```
@@ -85,7 +88,8 @@ What that looks like today:
 | **Rulebook, skills, playbooks, crew files** | Yes. Cursor read them once the rulebook moved to `AGENTS.md` |
 | **Send guard** | Yes, with a small adapter per tool. Claude Code and Cursor are done |
 | **The other guards** (style, broken links, lessons at the start of a session) | Yes, on Claude Code and Cursor. Saving your pushback is wired up on Cursor but i haven't been able to test it there |
-| **Scheduled jobs** | Not in the kit yet. I'm piloting it on my own Mac |
+| **Handing work between AIs** | Claude Code and Codex, both ways |
+| **Timed jobs** | Claude Code only so far, cos it's the only one i've locked to reading |
 | **The tests** | Yes. Same 22 jobs, tried on two AIs so far. The runner is in `.claude/lab/runner` |
 
 Some folders still have `.claude` in the name. That's just where the files sit.
@@ -113,7 +117,7 @@ The crew, the guards and the lab only run in an agent tool. A chat app just foll
 | `librarian` | files need moving, renaming or de-duping |
 | `coach` | the crew keeps making the same mistake |
 
-**The skills** - `cq-mode` (how any real job gets done), `cq-setup` (fills in the blanks with you), `voice`, `house-note`, `file-inbox`, `needs-your-yes`, `weekly-review`, `opportunity-scan` and `upgrade-lab`.
+**The skills** - `cq-mode` (how any real job gets done), `cq-setup` (fills in the blanks with you), `voice`, `house-note`, `file-inbox`, `needs-your-yes`, `weekly-review`, `opportunity-scan`, `handoff` (passes a job to Codex and back) and `upgrade-lab`.
 
 **The hooks** - six tiny scripts. Tbh these are the bit that actually holds.
 
@@ -140,28 +144,17 @@ Most jobs go roughly like this:
 flowchart TD
     Ask(["You ask for something"]) --> Pick["Opens a playbook if the job matches one"]
     Pick --> Look["Reads what's already in your notes"]
-    Look --> Check["Checks the facts at the source<br/>no guessing"]
-    Check --> Do["Does the work"]
-    Do --> Break["On real work, a fresh agent<br/>checks it"]
-    Break -->|"problem found"| Do
-    Break -->|"all good"| Answer["You get the answer<br/>and a list of what it didn't check"]
+    Look --> Facts["Checks the facts at the source<br/>no guessing"]
+    Facts --> Do["Does the work"]
+    Do --> Check["On real work, a fresh agent checks it.<br/>Codex too, on the big stuff"]
+    Check -->|"problem found"| Do
+    Check -->|"all good"| Answer["You get the answer<br/>and a list of what it didn't check"]
     Answer --> Risky{"Does it send something, cost money<br/>or can't be undone?"}
     Risky -->|"no"| Done(["Done"])
     Risky -->|"yes"| Wait(["Waits for your yes"])
 ```
 
 Nothing clever in it. It does the boring checks so you don't have to remember to ask. What changes from one playbook to the next is what gets checked, and how hard. And it's written rules, not a script, so it can still skip a step.
-
-### Two things to say
-
-- **"full loop"** does the job, gets a fresh agent to check it, fixes what it finds and checks again till there's nothing left worth fixing. Like "full loop: plan the long weekend"
-- **"double check"** is for something that already exists. One look, tells you what's wrong, changes nothing. Like "double check this email"
-
-On Claude Code a small script listens for those two, so they don't get missed. It tries to tell asking from just mentioning them, and it'll get that wrong now and then. On other tools it's a written rule.
-
-The checker is a fresh agent on purpose. One that watched the work get done tends to agree with it.
-
-It also gets a short list of your own house rules, in `.claude/skills/cq-mode/checklist.md`. Only stuff a stranger couldn't guess. I planted 9 mistakes that only i'd care about and ran each one 3 times: the checker caught 15 of 27 without my list and all 27 with it. False alarms on good answers went from 2 to 5 in 21 runs. Small test, and i wrote the mistakes to match the list, so take it as a hint. My first list was twice as long and mostly made it nitpick. The one in the kit starts with a few examples. Swap them for your own.
 
 There are ten playbooks. Swap mine for yours and the same crew works your way.
 
@@ -179,6 +172,73 @@ There are ten playbooks. Swap mine for yours and the same crew works your way.
 | `approvals` | you've ticked things on the list | checks the thing hasn't changed since you said yes | does more than the line says |
 
 Behind them sit 12 principles, each from a real mistake: check before you claim, done means run, ask before it reaches people, go wide then deep, and so on. They're in `.claude/skills/cq-mode/principles.md`.
+
+## Full loop and double check
+
+- **"full loop"** does the job, gets a fresh agent to check it, fixes what it finds and checks again till there's nothing left worth fixing. Like "full loop: plan the long weekend"
+- **"double check"** is for something that already exists. One look, tells you what's wrong, changes nothing. Like "double check this email"
+
+```mermaid
+flowchart TD
+    Ask(["You say: full loop"]) --> Do["Does the job"]
+    Do --> Check["A fresh Claude checks it<br/>with your house rules"]
+    Check --> Any{"Anything worth<br/>fixing now?"}
+    Any -->|"yes"| Same{"Same part, three<br/>rounds running?"}
+    Same -->|"no"| Fix["Fixes the cause"]
+    Same -->|"yes"| Out["Takes that part out,<br/>or makes it simpler"]
+    Fix --> Check
+    Out --> Check
+    Any -->|"no"| Big{"Money, public, or<br/>can't be undone?"}
+    Big -->|"yes"| Codex["Codex checks it too"]
+    Codex -->|"problem found"| Same
+    Codex -->|"all good"| Done(["You get the result,<br/>and what wasn't checked"])
+    Big -->|"no"| Done
+```
+
+That "three rounds running" bit matters. I looked back at 75 rounds of two AIs checking each other, and what ended the long ones was never another patch. It was taking the clever part out.
+
+On Claude Code a small script listens for those two, so they don't get missed. It tries to tell asking from just mentioning them, and it'll get that wrong now and then. On other tools it's a written rule.
+
+The checker is a fresh agent on purpose. One that watched the work get done tends to agree with it.
+
+It also gets a short list of your own house rules, in `.claude/skills/cq-mode/checklist.md`. Only stuff a stranger couldn't guess. I planted 9 mistakes that only i'd care about and ran each one 3 times: the checker caught 15 of 27 without my list and all 27 with it. False alarms on good answers went from 2 to 5 in 21 runs. Small test, and i wrote the mistakes to match the list, so take it as a hint. My first list was twice as long and mostly made it nitpick. The one in the kit starts with a few examples. Swap them for your own.
+
+### A second AI on the big stuff
+
+If you've got Codex, Claude hands it a one page note, waits, and brings the answer back. Codex can hand to Claude the same way, once you say yes to it running outside its sandbox. It kicks in by itself when the work is about money, goes public or can't be undone. Texts are left out. Or just say "get Codex on this", about anything.
+
+A script keeps the limits, so nobody has to remember them: one at a time, nine minutes, your Codex settings and connected tools left out, `Private/` stays shut, notes deleted during a round are put back, and attachments can't be touched.
+
+**Does the smartest model catch the most?** I tested it. Three bits of my own code with 23 faults i already knew about, four models, three goes each, marked by an AI that couldn't see who wrote what.
+
+| **Model** | **Faults found per go, of 23** | **In the money app, of 9** |
+|:-:|:-:|:-:|
+| **Codex, everyday** (`gpt-6.2-sol`) | 12.3 | 1.7 |
+| **Claude Sonnet** | 10.3 | 0.3 |
+| **Claude Opus** | 10 | 0 |
+| **Codex, strongest** (`gpt-6.3-astra`) | 10 | 3.3 |
+
+Nope. But in my test two different AIs together beat the same one twice: 15 for one go each of Sonnet and Astra, 11 for two goes of Sonnet. So i use the cheap ones day to day, and swap in Astra when the job adds up money. In the kit that choice is blank, so each tool uses its normal default. Pick your own in `.agents/handoff/models.json`.
+
+Take it with some salt. It's one person's code, and a lot of the known faults were found by Sonnet and Sol in the first place, which gives those two a head start.
+
+## Jobs that run by themselves
+
+```mermaid
+flowchart TD
+    Timer(["The timer goes off"]) --> Count["A script counts the facts"]
+    Count --> Write["Claude writes the report.<br/>It can only read"]
+    Write --> Check["A fresh Claude checks it"]
+    Check --> Pass{"Does it pass?"}
+    Pass -->|"yes"| Save(["The report is saved<br/>in your notes"])
+    Pass -->|"no, up to twice"| Fix["Fixes it"]
+    Fix --> Check
+    Pass -->|"still no"| Note(["You get a short notice.<br/>The draft stays out of your notes"])
+```
+
+The job can't change anything, cos it only ever reads. A plain script saves the report. It runs once per slot, catches up if your computer was asleep, tries twice at most, and tells you if it gives up.
+
+I planted six lies in a good report, one at a time. The checker stopped all six, and four out of four honest reports went through. How to switch it on is in `.agents/jobs/README.md`. It's off till you do.
 
 ## Why hooks and not more rules?
 
@@ -252,12 +312,12 @@ It's not perfect. The first time i tested a fresh copy it got 76, cos of a bug i
 
 ## Honest limits
 
-- **It's tested on two tools.** Claude Code, and Cursor running GPT-5.6. Others should read the rulebook and skills fine, but the send guard needs its own small adapter and i've only written those two.
+- **It's tested on two tools.** Claude Code, and Cursor running GPT-5.6. Codex is tested as a checker, not as the one running the whole kit. Others should read the rulebook and skills fine, but the send guard needs its own small adapter and i've only written those two.
 - **Four of the six scripts are tested on both.** Saving your pushback is wired up on Cursor but i couldn't test it there. Listening for "full loop" is Claude Code only.
 - **A guard is only as good as its wiring.** On Cursor, a crashed guard lets the action through unless one setting is on. The kit turns it on, and `check.py` checks it. I haven't crash-tested the guard on Claude Code.
 - **Nobody but me has lived with it yet.** `check.py` passes on a clean copy, but you might be the first. Tell me where it breaks.
 - **The lab costs money to run.** 57 test jobs cost me about US$7.60 at API rates, and a full run is more than that.
-- **The task prompts are shortened rewrites** of my live ones, and they assume a cloud drive. I'm piloting running jobs from my own Mac with whichever AI i pick. One run so far.
+- **The task prompts are shortened rewrites** of my live ones, and they assume a cloud drive. The runner in `.agents/jobs` is newer and has had one real run on its own timer.
 - **None of this is advice.** The crew drafts and checks. You decide.
 
 ## Make it yours
@@ -272,4 +332,4 @@ The system, the rules and what counts as good are mine. Claude did a lot of the 
 
 The voice check borrows its method from [blader/humanizer](https://github.com/blader/humanizer). The lab comes from the Darwin Godel Machine idea: change, test, keep only what's proven better.
 
-*Built by script from a live setup on 24 Dec 2026. Names, accounts and ids were swapped for placeholders, and a scan checked the result before it went public.*
+*Built by script from the setup i use every day, on 24 Dec 2026. The skills, the handoff and the runner come from the files i run, with my own paths, mail access and settings taken out. Names, accounts and ids were swapped for placeholders, and a scan checked the result before it went public.*

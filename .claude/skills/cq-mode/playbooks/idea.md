@@ -4,7 +4,7 @@
 
 1. Write the idea in one sentence: who pays, for what, why now
 2. Send the `scout` to find who already does it, including free tools and "one chat with Claude can do this" (go wide, then deep)
-3. Check the constraints: employer rules on side work, licences, what [Owner] can actually give it each week (the caveat that matters)
+3. Check the constraints: licences, and what [Owner] can actually give it each week (the caveat that matters)
 4. Size it with numbers from sources, not adjectives. Every option gets a number or stays out (state the basis before you compare)
 5. Send the `red-team` for the strongest case against and the pre-mortem
 6. Find the cheapest test that would prove or kill it in two weeks

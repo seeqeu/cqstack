@@ -7,12 +7,12 @@ description: Sunday weekly review of HQ: what changed, stale notes, open loops, 
 
 Run with the chief-of-staff. Write the result to System/Findings/YYYY-MM-DD-weekly-review.md in house note format.
 
-0. **Preflight:** check HQ and ~/Developer/hq.git are reachable and git can commit. If not, note it in the findings file, skip the commit and carry on read-only. Never wait on a prompt. If new commits landed in the last 10 minutes, [Owner] is working live: re-read before committing.
-1. **What changed:** git log for the last 7 days (git history lives at ~/Developer/hq.git, work tree is HQ).
+0. **Preflight:** check HQ and its git history are reachable and git can commit. If not, note it in the findings file, skip the commit and carry on read-only. Never wait on a prompt. If new commits landed in the last 10 minutes, [Owner] is working live: re-read before committing.
+1. **What changed:** git log for the last 7 days.
 2. **Inbox:** librarian files everything in Inbox/; list what needs [Owner].
 3. **Open loops:** to-dos or "next" items older than 30 days.
 4. **Stale:** notes marked active or current that haven't changed in 90 days.
-5. **Backups:** HQ in OneDrive (Apps/ObsidianOneDrive/HQ), git clean, free disk space above 20 GB.
+5. **Backups:** HQ is where it should be, git clean, free disk space above 20 GB.
 6. **Chat sweep:** if the claude.ai chat tools are available, list the last week's chats and move any decision, quote, plan or deadline into HQ (log it in System/Chats Index.md). Skip personal and health chats unless [Owner] asks.
 7. **Scout:** top 3 opportunities this week (the `opportunity-scan` skill).
 8. **Upgrades:** say how many lines were added to System/Findings/upgrades.md this week. Don't pick or propose any: that's the Upgrade Lab's first step.

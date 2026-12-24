@@ -79,6 +79,8 @@ if not missing:
     line(says("full loop on this plan"), "asking for a full loop is heard")
     line(subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks/loop_trigger.py")], input=json.dumps({"prompt": "can you read the invoice and double-check totals?"}), text=True, capture_output=True).stdout.count("double check") > 0, "asking for a double check is heard")
     line(not says("what does full loop mean") and not says("please mention the full loop"), "just mentioning it isn't")
+    line("agent" not in subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks/loop_trigger.py")], input=json.dumps({"prompt": "<agent-message from='x'>full loop on this</agent-message>"}), text=True, capture_output=True).stdout, "messages from agents don't set it off")
+    line(subprocess.run([sys.executable, "-B", "-W", "ignore", os.path.join(ROOT, ".agents/jobs/test_jobs.py"), "T.test_a_good_one", "T.test_something_private_never_reaches_hq", "Handoff"], capture_output=True).returncode == 0, "the timed job runner and the handoff pass their quick tests")
     line(subprocess.run([sys.executable, "-B", "-W", "ignore", os.path.join(ROOT, ".agents/review/test_scratch.py")], capture_output=True).returncode == 0, "scratch copy tool passes its own tests", "its tests need git installed")
     sk = open(os.path.join(ROOT, ".claude/skills/needs-your-yes/SKILL.md"), encoding="utf-8").read()
     with tempfile.TemporaryDirectory() as d:

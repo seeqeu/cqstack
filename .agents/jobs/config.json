@@ -1,0 +1,8 @@
+{
+ "hq": "",
+ "tool": "claude",
+ "models": {
+  "claude": "sonnet"
+ },
+ "note": "hq is the notes folder. Leave it empty if this folder sits inside it. Only Claude Code is locked to reading, so only it can run jobs."
+}

@@ -16,10 +16,15 @@ SYSTEM_TAGS = ("task-notification", "system-reminder", "side-sessions-event",
                "bash-stderr", "user-memory-input", "pasted_content",
                "function_results", "tool_use_error", "artifact comment sent to claude")
 
+# A message like this comes from another agent or the app, and all of it does, including the words around the block.
+# On 21 and 22 Dec 2026, 14 reports from agents were saved here as [Owner]'s pushback.
+MACHINE = r"<(agent-message|cross-session-message)\b|^\s*\[SYSTEM NOTIFICATION|^\s*Another Claude session sent a message"
+
 CUES = (r"\b(no[,.!]|nah|wrong|not what i|i said|i meant|too long|too much|stop|"
         r"don'?t|wtf|jesus|fuck|why did you|you missed|that's not|thats not|again\?)")
 
-
+# A tool started by a handoff gets a prompt from a script, not from [Owner].
+if os.environ.get("HQ_HANDOFF"): sys.exit(0)
 
 try:
     d = json.load(sys.stdin)
@@ -31,6 +36,10 @@ try:
         t = re.sub(rf"<{re.escape(tag)}\b[^>]*>.*?</{re.escape(tag)}>", " ", t,
                    flags=re.I | re.S)
     t = t.strip()
+
+    # Checked after pastes are gone, so [Owner] can paste one in and still be heard.
+    if re.search(MACHINE, t):
+        sys.exit(0)
 
     # 2. Any system tag still present means an unclosed or truncated injected
     #    block. [Owner] does not type these, so the whole prompt is skipped.

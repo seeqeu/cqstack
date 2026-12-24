@@ -1,0 +1,12 @@
+[
+ {
+  "name": "weekly-review",
+  "prompt": "prompts/weekly-review.md",
+  "facts": "facts/weekly_review.py",
+  "out": "System/Findings/{date}-weekly-review.md",
+  "when": null,
+  "total_min": 40,
+  "words": 650,
+  "codex": false
+ }
+]

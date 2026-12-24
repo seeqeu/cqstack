@@ -116,13 +116,16 @@ The Upgrade Lab may never edit this section.
 
 **Model rule:** mechanical work (moves, renames, lists) → the cheapest model. Research and drafting → the middle one. Judgement (strategy, voice, red team) → the strongest. Lists go into files and get sorted in code; agents read full notes only when a judgement needs it.
 
-**Where the crew lives:** `.claude/agents/`, `.claude/skills/` and `.claude/hooks/`. Start Claude Code from the HQ folder to load them. The send guard's rule list is `.agents/guards/send_policy.py`, and Cursor's adapter is in `.cursor/`. The other hooks run in Claude Code only: on any other tool, follow those rules yourself.
+**Where the crew lives:** `.claude/agents/`, `.claude/skills/` and `.claude/hooks/`. Start Claude Code from the HQ folder to load them. The send guard's rule list is `.agents/guards/send_policy.py`, and Cursor's adapter is in `.cursor/`. The other hooks run in Claude Code, and some of them in Cursor: on any other tool, follow those rules yourself.
 
 **Every subagent prompt starts with:** "Voice: conclusions first. Plain English. No em-dashes. Flag contradictions and risks."
 
 # How work runs
 
 - **A fresh `reviewer` agent checks all real work before [Owner] sees it:** builds, plans, research, filing and anything about money. Never the one that did it. Quick questions and chat don't need it.
+- **If Codex is installed, it checks too,** through the `handoff` skill, when the work is about money, gets sent or made public, or can't be undone. Not for texts and chat messages. If [Owner] asks for Codex, it always runs.
+- **Read `System/Todo.md` before starting a job.** It's the one list shared by [Owner] and every AI that works here. Put your name on a task before you start it, and never review your own work.
+- **If you're Codex or another tool that doesn't load skills by itself:** they're in `.claude/skills/`, one folder each. Asked to hand off, read `.claude/skills/handoff/SKILL.md` and follow it.
 - **"Full loop" and "double check"** are how [Owner] calls it. The steps are in the `cq-mode` skill.
 - **Before you trust a checker on a new kind of job, give it one with a known answer.** If it misses that, its yes means nothing.
 - Any task with 4+ steps gets a short plan in `System/Plans/`, then build the first piece. Settle the rest by building, not by polishing the plan.

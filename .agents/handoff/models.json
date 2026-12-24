@@ -1,0 +1,11 @@
+{
+ "codex": {
+  "everyday": "",
+  "money": ""
+ },
+ "claude": {
+  "everyday": "",
+  "money": ""
+ },
+ "note": "Which model checks what. Empty means the tool's normal default. money is used for work that adds up money."
+}

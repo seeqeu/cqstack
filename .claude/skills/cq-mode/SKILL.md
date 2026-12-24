@@ -14,7 +14,7 @@ One skill that ties the rest of cqstack together. The rulebook says what's true.
 - **Open it before you say it.** Every claim about a file, page, count, setting or status comes from opening the thing this session ([[principles]] 1)
 - **Name the principle.** In the reply, say which principle changed a decision and what it changed. Only cite ones you've read in [[principles]]
 - **Anything that reaches people, costs money or can't be undone waits for a yes.** Draft it, put it on [[Needs Your Yes]] with the `needs-your-yes` skill, stop there
-- **"Full loop" and "double check" mean run that section below, every time,** even for a casual ask. Never answer from memory
+- **"Full loop" and "double check" mean run that section below, every time,** even for a casual ask. Never answer from memory.
 - **Blocked is not the same as unknown.** If an agent can't open a site, try [Owner]'s own browser before you write "not checked"
 - **End every real piece of work with a "not checked:" line.** There's always something
 
@@ -23,21 +23,21 @@ One skill that ties the rest of cqstack together. The rulebook says what's true.
 [Owner] says it when they want a job done and right. If the work already exists, start at step 2
 
 1. **Do the job** the way this skill says, with the matching playbook if there is one
-2. **Get it checked by a fresh `reviewer` agent.** Give it the goal in [Owner]'s own words, the files, and what done looks like. Never your own view of how it went. Paste in the "Checker" paragraph and the "every job" section of `checklist.md` (next to this file), and any other section that fits. It's what a fresh checker can't know. For a build, make a scratch copy first: `python3 .agents/review/scratch.py make <project>`, and give it that path and a line on what changed
-3. **Fix what it says to fix now.** Make it fail first, then fix the cause. Try taking something out before adding a rule
-4. **Check again with a new reviewer,** the last fixes first. Repeat 3 and 4 until nothing is left to fix now. Same part three rounds running: stop patching it. Take it out, make it simpler, or accept a known limit
-5. **If a second AI is set up, it checks too** when the work is about money, gets sent or made public, or can't be undone. Different AIs miss different things
+2. **Get it checked by a fresh `reviewer` agent.** Give it the goal in [Owner]'s own words, the files, and what done looks like. Never your own view of how it went. Paste in the "Checker" paragraph and the "every job" section of `checklist.md` (next to this file) word for word, and every other section that fits the job. It's what a fresh checker can't know. For a build, make the scratch copy first: `python3 .agents/review/scratch.py make <project>` from the HQ folder, and give it that path
+3. **Fix what it says to fix now,** the way "How we fix things and when we stop" in the `handoff` skill says: make it fail first, then fix the cause
+4. **Check again with a new reviewer,** the last fixes first. Repeat 3 and 4 until nothing is left to fix now, or that section says stop
+5. **Codex checks it too,** if it's installed, when it's about money, gets sent or made public, can't be undone, or [Owner] asked for Codex. Use the `handoff` skill yourself, [Owner] doesn't have to say it. Fix and recheck the same way. Texts and chat messages are the exception: the fresh Claude is enough. Emails, and anything with a contract or a quote attached, still go to Codex. If [Owner] asks for Codex it always runs, on anything: a text, an idea, a question, not only builds
 6. **Tell [Owner] the result:** what each checker caught, what was fixed, what was left and why, and the "not checked:" line
 
 The loop doesn't stretch what you're allowed to do. Sends, money, deletes and pushes still wait for a yes
 
 ## double check
 
-Something already exists (an answer, a note, a number, a draft) and [Owner] wants to know if it's right
+Something already exists (an answer you just gave, a note, a number, a draft) and [Owner] wants to know if it's right
 
-1. One pass by a fresh `reviewer` agent, briefed like step 2 above, checklist included
-2. Open what it points at before you repeat it
-3. Say what's wrong and what held up. **Change nothing unless [Owner] says so**
+1. One pass by a fresh `reviewer` agent, briefed like step 2 above, checklist section included. Codex as well if step 5 above would call for it, or [Owner] names it
+2. Open what they point at before you repeat it
+3. Tell them what's wrong and what held up. **Change nothing unless [Owner] says so**
 
 ## autonomy
 
@@ -98,7 +98,7 @@ Twelve of them, in [[principles]]. Read the full entry for any you lean on. One 
 
 Match the job to one and open `playbooks/<name>.md`. If nothing fits, skip it and say so. [Owner] can also call one by name
 
-The checker doesn't get the playbook. It gets the matching section of `checklist.md`, which holds only [Owner]'s own rules. Keep that list short: a line goes in only if a stranger couldn't guess it
+The checker doesn't get the playbook. It gets the matching section of `checklist.md`, which holds only [Owner]'s own rules. Keep that list short: a long one makes a checker nitpick, so a line goes in only if a stranger couldn't guess it
 
 What playbooks are for: doing a job [Owner]'s way and making a bad run less bad. Tested 22 Dec 2026: opening the playbook didn't raise the average test score (69 to 72 of 80 with, 71 without). The worst run was a bit better (63 and 69 against 54). Three runs each, so treat that as a hint
 

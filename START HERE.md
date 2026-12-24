@@ -64,7 +64,7 @@ The prompts are in `tasks/`. Each one is a scheduled task you make in Claude.
 
 # Using another AI tool
 
-Tested so far: Claude Code, and Cursor's command line agent. Nothing else has been tried.
+Tested so far: Claude Code, and Cursor's command line agent. Codex is tested as a second checker that Claude hands work to, not as the main tool.
 
 - **Carries over by itself:** the rulebook, the skills and the role files. They are plain text. The rulebook is `AGENTS.md`, a name many AI tools look for. `CLAUDE.md` is two lines that point Claude Code at it. In the Cursor test every role ran on one model, so the model named in each role file did nothing.
 - **Needs its own adapter:** the guards. The main one is the send guard, which stops a connected app from sending, inviting, moving, deleting or buying without your yes. Claude Code and Cursor are covered. No other tool is yet, so don't connect your mail or calendar to one.
@@ -72,4 +72,6 @@ Tested so far: Claude Code, and Cursor's command line agent. Nothing else has be
 - **Also on Cursor:** the hooks for long dashes, dead links and past lessons run through `.cursor/hooks/adapter.py`, tested with a real run. The one that saves your corrections is wired up there but not tested.
 - **Not guarded on any tool:** shell commands and browser clicks. The send guard only sees connected apps.
 
-*Written for cqstack on 21 Dec 2026. Other tools added 22 Dec 2026.*
+- **Handing work to Codex:** install the Codex app or command line tool and sign in, then say "get Codex on this". It's found by itself in the usual places. If not, set `HQ_HANDOFF_CODEX` to its full path. It works on a Mac or Linux.
+
+*Written for cqstack on 21 Dec 2026. Other tools added 22 Dec 2026, Codex 24 Dec 2026.*
