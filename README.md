@@ -62,7 +62,7 @@ flowchart TD
     Crew -->|"5. Submits for review"| Check["Independent review,<br/>plus Codex where required"]
     Check -->|"Revisions needed"| Crew
     Crew -->|"7. Logs mistakes"| Findings["System/Findings/<br/>Lessons learned"]
-    Check -->|"6. Requests approval for risky actions"| Queue["Inbox/Needs Your Yes.md<br/>Approval queue"]
+    Check -->|"6. Requests approval for risky actions"| Queue["Approval queue"]
     Findings -->|"Informs"| Lab["System/Lab/<br/>Tests and scores"]
     Lab -->|"Requests approval for crew changes"| Queue
     Queue --> Yes(["You approve or decline"])
