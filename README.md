@@ -53,19 +53,20 @@ It's just a folder. The rulebook is a file called `AGENTS.md`, which lots of AI 
 ```mermaid
 flowchart TD
     You(["You"]) --> AI["Your AI tool<br/>opened in your notes folder"]
-    AI -->|"1. Loads the rules"| Rulebook["AGENTS.md<br/>Rulebook"]
-    AI -->|"2. Selects a playbook, if one applies"| Skills[".claude/skills/<br/>Skills and playbooks"]
+    AI -->|"1. Loads the rules"| Rulebook["Rulebook"]
+    AI -->|"2. Selects a playbook, if one applies"| Skills["Skills and playbooks"]
     AI -.->|"Runs where supported"| Hooks["Guards<br/>Automated safeguards"]
-    Skills -->|"3. Delegates the work"| Crew[".claude/agents/<br/>The crew: specialist agents"]
+    Skills -->|"3. Delegates the work"| Crew["The crew<br/>Specialist agents"]
     Hooks -.->|"Check sends and note edits"| Crew
     Crew -->|"4. Reads and updates"| Notes["Your notes"]
-    Crew -->|"5. Submits for review"| Check["Independent review,<br/>plus Codex where required"]
+    Crew -->|"5. Submits for review"| Check["Independent review,<br/>plus a second AI<br/>where supported"]
     Check -->|"Revisions needed"| Crew
-    Crew -->|"7. Logs mistakes"| Findings["System/Findings/<br/>Lessons learned"]
+    Crew -->|"7. Logs mistakes"| Findings["Lessons learned"]
     Check -->|"6. Requests approval for risky actions"| Queue["Approval queue"]
-    Findings -->|"Informs"| Lab["System/Lab/<br/>Tests and scores"]
+    Findings -->|"Informs"| Lab["Tests and scores"]
     Lab -->|"Requests approval for crew changes"| Queue
     Queue --> Yes(["You approve or decline"])
+    Yes -.->|"Lessons and approved changes carry into your next session"| You
 ```
 
 ## Any AI, same stack
@@ -147,7 +148,7 @@ flowchart TD
     Pick --> Look["Review your existing notes"]
     Look --> Facts["Verify facts at the source"]
     Facts --> Do["Complete the work"]
-    Do --> Check["Independent review of<br/>substantial work,<br/>plus Codex where required"]
+    Do --> Check["Independent review of<br/>substantial work,<br/>plus a second AI<br/>where supported"]
     Check -->|"Revisions needed"| Do
     Check -->|"Passed"| Risky{"Sends, spends or<br/>can't be undone?"}
     Risky -->|"No"| Done(["Result delivered,<br/>noting anything unverified"])
@@ -189,7 +190,7 @@ flowchart TD
     Fix --> Check
     Out --> Check
     Any -->|"No"| Big{"Financial, sent, public,<br/>irreversible or requested?"}
-    Big -->|"Yes"| Codex["Second review by Codex,<br/>if installed"]
+    Big -->|"Yes"| Codex["Second review<br/>by another AI,<br/>where supported"]
     Codex -->|"Issues found"| Same
     Codex -->|"Passed"| Done(["Result delivered,<br/>noting anything unverified"])
     Big -->|"No"| Done
@@ -227,7 +228,7 @@ Take it with some salt. It's one person's code, and a lot of the known faults we
 ```mermaid
 flowchart TD
     Timer(["Scheduled start"]) --> Count["Script collects the facts"]
-    Count --> Write["Claude drafts the report<br/>with read-only access"]
+    Count --> Write["Agent drafts the report<br/>with read-only access"]
     Write --> Check["Independent review<br/>by a fresh agent"]
     Check --> Pass{"Passed?"}
     Pass -->|"Yes"| Save(["Report saved<br/>to your notes"])
