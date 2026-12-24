@@ -19,7 +19,7 @@ Turn a fresh copy of cqstack into someone's own setup in about ten minutes. Ever
    - **Only write what they said.** A line with no answer stays exactly as it was. Never invent an aim, a project or a detail to make a line look finished
 5. **Show what changed.** A short list of each blank and what it became
 6. **Run the check.** `python3 check.py`. Report the result
-7. **First win.** Suggest one real job to try right now, matched to their answers. For example "cq-mode, plan something for this weekend" or "cq-mode, help me decide X"
+7. **First win.** Suggest one real job to try right now, matched to their answers. For example "full loop: plan something for this weekend" or "double check this" on a draft they already have. Tell them `.claude/skills/cq-mode/checklist.md` is where their own rules go, and to add to it when something goes wrong
 
 ## The questions
 

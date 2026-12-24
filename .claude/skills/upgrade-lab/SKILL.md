@@ -1,6 +1,6 @@
 ---
 name: upgrade-lab
-description: Self-improving loop for the crew. Collects what went wrong, proposes edits to agents and skills, tests them against the Test Kit, keeps only what scores better, and logs every version. Run fortnightly after the weekly review, or when [Owner] asks the crew to improve itself.
+description: Self-improving loop for the crew. Collects what went wrong, proposes edits to agents and skills, tests them against the Test Kit, keeps only what scores better, and logs every version. The only improve loop. Run fortnightly on its own timer, or when [Owner] asks how the crew or the setup can improve.
 ---
 
 # Upgrade Lab
@@ -15,7 +15,7 @@ Inspired by the Darwin Godel Machine: change, test, keep only what's proven bett
 
 ## Loop
 0. **Say the plan and cost first.** Before any agent starts, write one line in the session and at the top of the run report: how many agents the run will launch (3 runs of 22 jobs per crew version, 22 plain Claude jobs, the Reviewer passes, the Coach), which model each uses, and a rough cost from the last Scoreboard row (about 1.8 million subagent tokens for 2 single runs on 20 Dec 2026, so expect about 4 to 6 times that, as Test Kit 3.1 has 22 jobs, not 13).
-1. **Collect.** Read System/Findings/upgrades.md, System/Findings/corrections.md ([Owner]'s pushback, captured automatically), every System/Findings/*-chat-lessons.md written since the last Lab run (pushback from claude.ai chats, which the corrections hook cannot see), the latest weekly review, and the Decision Log since the last Lab run. List the top 3 problems, each with evidence.
+1. **Collect.** Read System/Findings/upgrades.md, System/Findings/corrections.md ([Owner]'s pushback, captured automatically), every System/Findings/*-chat-lessons.md written since the last Lab run (pushback from claude.ai chats, which the corrections hook cannot see), the latest weekly review, and the Decision Log since the last Lab run. The Coach groups repeats, counts how often each one shows up, and picks the top 3 problems, each with evidence.
 2. **Baseline.** If the Scoreboard has no score for the current version, run the Test Kit on it first (see the Test Kit's "How a run works": 3 runs). Every Lab run also runs the plain Claude baseline from the Test Kit, once, so the Scoreboard shows whether the crew beats no crew at all.
 3. **Propose.** Coach (on the strongest model you have) writes up to 3 small edits as a git branch `lab/<date>`, one commit per edit, each with a one-line reason.
 4. **Test.** Run the Test Kit with the edited crew, 3 runs in fresh run folders. Auto marks from `.claude/lab/score.py`, judgement marks from the Reviewer. The Reviewer must not see which version, run or plain Claude it is marking.

@@ -115,7 +115,7 @@ The crew, the guards and the lab only run in an agent tool. A chat app just foll
 
 **The skills** - `cq-mode` (how any real job gets done), `cq-setup` (fills in the blanks with you), `voice`, `house-note`, `file-inbox`, `needs-your-yes`, `weekly-review`, `opportunity-scan` and `upgrade-lab`.
 
-**The hooks** - five tiny scripts. Tbh these are the bit that actually holds.
+**The hooks** - six tiny scripts. Tbh these are the bit that actually holds.
 
 | **Hook** | **What it stops** |
 |:-:|:-:|
@@ -124,8 +124,11 @@ The crew, the guards and the lab only run in an agent tool. A chat app just foll
 | `verify_refs.py` | a note that names a file or link that isn't there |
 | `capture_corrections.py` | your pushback being forgotten by tomorrow. It listens for words like "no", "wrong" and "stop" |
 | `session_start.py` | a new session starting with none of yesterday's lessons |
+| `loop_trigger.py` | "full loop" and "double check" being ignored |
 
-The send guard watches connected apps only. It doesn't see terminal commands or clicks in a browser. For those you've got the rulebook and your AI tool's own permission prompts, not this script. It runs on Claude Code and Cursor. On Claude Code it asks you. On Cursor it just says no. The style, link and lesson guards run on both too. Saving your pushback is only proven on Claude Code.
+There's also `.agents/review/scratch.py`. It makes a throwaway copy of a project for the checker to run things in, so there's somewhere safe to run things. It can't stop a checker that goes looking for the real one, but it tells you after if a file in the real one changed. Files git ignores stay behind, and so do links, your git history and common secret files like `.env`.
+
+The send guard watches connected apps only. It doesn't see terminal commands or clicks in a browser. For those you've got the rulebook and your AI tool's own permission prompts, not this script. It runs on Claude Code and Cursor. On Claude Code it asks you. On Cursor it just says no. The style, link and lesson guards run on both too. Saving your pushback is only proven on Claude Code, and listening for "full loop" and "double check" is only wired up there.
 
 ## Playbooks
 
@@ -139,7 +142,7 @@ flowchart TD
     Pick --> Look["Reads what's already in your notes"]
     Look --> Check["Checks the facts at the source<br/>no guessing"]
     Check --> Do["Does the work"]
-    Do --> Break["On bigger jobs, a second agent<br/>checks the work"]
+    Do --> Break["On real work, a fresh agent<br/>checks it"]
     Break -->|"problem found"| Do
     Break -->|"all good"| Answer["You get the answer<br/>and a list of what it didn't check"]
     Answer --> Risky{"Does it send something, cost money<br/>or can't be undone?"}
@@ -147,9 +150,20 @@ flowchart TD
     Risky -->|"yes"| Wait(["Waits for your yes"])
 ```
 
-Nothing clever in it. It does the boring checks so you don't have to remember to ask. What changes from one playbook to the next is what gets checked, and how hard. Half of them call in a second agent. And it's written rules, not a script, so it can still skip a step.
+Nothing clever in it. It does the boring checks so you don't have to remember to ask. What changes from one playbook to the next is what gets checked, and how hard. And it's written rules, not a script, so it can still skip a step.
 
-There are ten. Swap mine for yours and the same crew works your way.
+### Two things to say
+
+- **"full loop"** does the job, gets a fresh agent to check it, fixes what it finds and checks again till there's nothing left worth fixing. Like "full loop: plan the long weekend"
+- **"double check"** is for something that already exists. One look, tells you what's wrong, changes nothing. Like "double check this email"
+
+On Claude Code a small script listens for those two, so they don't get missed. It tries to tell asking from just mentioning them, and it'll get that wrong now and then. On other tools it's a written rule.
+
+The checker is a fresh agent on purpose. One that watched the work get done tends to agree with it.
+
+It also gets a short list of your own house rules, in `.claude/skills/cq-mode/checklist.md`. Only stuff a stranger couldn't guess. I planted 9 mistakes that only i'd care about and ran each one 3 times: the checker caught 15 of 27 without my list and all 27 with it. False alarms on good answers went from 2 to 5 in 21 runs. Small test, and i wrote the mistakes to match the list, so take it as a hint. My first list was twice as long and mostly made it nitpick. The one in the kit starts with a few examples. Swap them for your own.
+
+There are ten playbooks. Swap mine for yours and the same crew works your way.
 
 | **Playbook** | **Use it when** | **The step that matters** | **It never** |
 |:-:|:-:|:-:|:-:|
@@ -239,7 +253,7 @@ It's not perfect. The first time i tested a fresh copy it got 76, cos of a bug i
 ## Honest limits
 
 - **It's tested on two tools.** Claude Code, and Cursor running GPT-5.6. Others should read the rulebook and skills fine, but the send guard needs its own small adapter and i've only written those two.
-- **Four of the five guards are tested on both.** The fifth, saving your pushback, is wired up on Cursor but i couldn't test it there.
+- **Four of the six scripts are tested on both.** Saving your pushback is wired up on Cursor but i couldn't test it there. Listening for "full loop" is Claude Code only.
 - **A guard is only as good as its wiring.** On Cursor, a crashed guard lets the action through unless one setting is on. The kit turns it on, and `check.py` checks it. I haven't crash-tested the guard on Claude Code.
 - **Nobody but me has lived with it yet.** `check.py` passes on a clean copy, but you might be the first. Tell me where it breaks.
 - **The lab costs money to run.** 57 test jobs cost me about US$7.60 at API rates, and a full run is more than that.
@@ -258,4 +272,4 @@ The system, the rules and what counts as good are mine. Claude did a lot of the 
 
 The voice check borrows its method from [blader/humanizer](https://github.com/blader/humanizer). The lab comes from the Darwin Godel Machine idea: change, test, keep only what's proven better.
 
-*Built by script from a live setup on 22 Dec 2026. Names, accounts and ids were swapped for placeholders, and a scan checked the result before it went public.*
+*Built by script from a live setup on 24 Dec 2026. Names, accounts and ids were swapped for placeholders, and a scan checked the result before it went public.*

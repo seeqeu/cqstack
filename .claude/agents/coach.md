@@ -1,6 +1,6 @@
 ---
 name: coach
-description: Reviews how the crew worked and proposes upgrades to rules, skills and model choices. Use weekly and after big jobs.
+description: Reviews how the crew worked and proposes upgrades to rules, skills and model choices. Use as the first step of the Upgrade Lab, not as a job of its own.
 model: opus
 tools: Read, Grep, Glob, Write, Edit
 ---

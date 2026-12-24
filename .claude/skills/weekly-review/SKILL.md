@@ -15,10 +15,10 @@ Run with the chief-of-staff. Write the result to System/Findings/YYYY-MM-DD-week
 5. **Backups:** HQ in OneDrive (Apps/ObsidianOneDrive/HQ), git clean, free disk space above 20 GB.
 6. **Chat sweep:** if the claude.ai chat tools are available, list the last week's chats and move any decision, quote, plan or deadline into HQ (log it in System/Chats Index.md). Skip personal and health chats unless [Owner] asks.
 7. **Scout:** top 3 opportunities this week (the `opportunity-scan` skill).
-8. **Coach:** top upgrade from System/Findings/upgrades.md.
+8. **Upgrades:** say how many lines were added to System/Findings/upgrades.md this week. Don't pick or propose any: that's the Upgrade Lab's first step.
 9. **Tidy (first Sunday of the month):** run `python3 .claude/tools/tidy.py .` and `python3 .claude/tools/links.py .` as a dry run. If either would change more than 20 notes, write the list for [Owner]; otherwise apply both and commit.
 9b. **OneDrive Map (first Sunday of the month):** refresh System/OneDrive Map.md from the Microsoft 365 connection (folder sizes, new key documents, anything dumped at the root). Skip the off-limits folder entirely. If the connection isn't available, note it and move on.
-10. **Upgrade Lab:** after the review is written, run the `upgrade-lab` skill.
+10. **Upgrade Lab:** don't run it from here. It has its own timer, once a fortnight. Give the date of its last run from System/Lab/Scoreboard.md.
 11. **Reviewer:** run the reviewer agent over the findings note, then run `.claude/hooks/house_rules.py` on every note written (hooks don't fire outside Claude Code).
 
 Subagents run in the cloud and can't see the Mac: copy the files they need to them first and name every folder to check. Count notes, not attachments, toward the 20-file move limit. Judge staleness by dates in the notes, not git dates.

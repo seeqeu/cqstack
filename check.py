@@ -75,6 +75,11 @@ if not missing:
     line(os.path.exists(gi) and "Private/" in open(gi).read(), "Private/ is kept out of git", "add a line Private/ to .gitignore")
     line(hook("verify_refs.py", "see [[No Such Note Anywhere]]") == 2, "link hook blocks a link to a note that isn't there")
     line(hook("verify_refs.py", "see [[Test Kit]]") == 0, "link hook lets a real link through")
+    def says(words): return "full loop" in subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks/loop_trigger.py")], input=json.dumps({"prompt": words}), text=True, capture_output=True).stdout
+    line(says("full loop on this plan"), "asking for a full loop is heard")
+    line(subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks/loop_trigger.py")], input=json.dumps({"prompt": "can you read the invoice and double-check totals?"}), text=True, capture_output=True).stdout.count("double check") > 0, "asking for a double check is heard")
+    line(not says("what does full loop mean") and not says("please mention the full loop"), "just mentioning it isn't")
+    line(subprocess.run([sys.executable, "-B", "-W", "ignore", os.path.join(ROOT, ".agents/review/test_scratch.py")], capture_output=True).returncode == 0, "scratch copy tool passes its own tests", "its tests need git installed")
     sk = open(os.path.join(ROOT, ".claude/skills/needs-your-yes/SKILL.md"), encoding="utf-8").read()
     with tempfile.TemporaryDirectory() as d:
         q = os.path.join(d, "queue_add.py"); open(q, "w", encoding="utf-8").write(re.search(r"~~~python\n(.*?)\n~~~", sk, re.S).group(1) + "\n")
@@ -89,7 +94,5 @@ if not missing:
     print(f"\n  note  {left} blanks still to fill in AGENTS.md and System/Settings.md" if left else "\n  ok   no blanks left in AGENTS.md and System/Settings.md")
     line(not os.path.isdir(os.path.join(ROOT, ".git")) or "seeqeu" not in open(os.path.join(ROOT, ".git/config")).read(),
          "this folder is not still linked to the public cqstack repo", "run: rm -rf .git   (your notes must never push to a public repo)")
-for junk in ["_check.md"]:
-    p = os.path.join(ROOT, junk); os.path.exists(p) and os.remove(p)
 print("\nall good. start claude (or your own AI tool) in this folder and say: set me up" if ok else "\nsomething failed. fix the lines marked FAIL and run this again")
 sys.exit(0 if ok else 1)

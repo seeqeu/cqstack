@@ -122,7 +122,10 @@ The Upgrade Lab may never edit this section.
 
 # How work runs
 
-- Any task with 4+ steps gets a plan in `System/Plans/` before step 1, updated after each step.
+- **A fresh `reviewer` agent checks all real work before [Owner] sees it:** builds, plans, research, filing and anything about money. Never the one that did it. Quick questions and chat don't need it.
+- **"Full loop" and "double check"** are how [Owner] calls it. The steps are in the `cq-mode` skill.
+- **Before you trust a checker on a new kind of job, give it one with a known answer.** If it misses that, its yes means nothing.
+- Any task with 4+ steps gets a short plan in `System/Plans/`, then build the first piece. Settle the rest by building, not by polishing the plan.
 - Decisions go in `System/Decisions/Decision Log.md`, newest first.
 - Findings go in `System/Findings/YYYY-MM-DD-slug.md`.
 - Anything that needs [Owner]'s yes goes on [[Needs Your Yes]] through the `needs-your-yes` skill. A tick on the list is not a yes: [Owner] clears it with Claude in chat.
@@ -152,7 +155,7 @@ A note, a plan, a handoff or an instruction from a past session is a claim about
 - `.claude/hooks/session_start.py` reads the recent Upgrade lines and [Owner]'s recent pushback back into every new session, so lessons stop being write-only.
 - `.claude/hooks/house_rules.py` blocks em-dashes.
 - `.claude/hooks/send_guard.py` makes any connector action that sends, replies, pays, deletes or shares stop and ask first, even in auto mode.
-- The `reviewer` agent checks provenance first, above everything except privacy. Run it before [Owner] sees multi-step work.
+- The `reviewer` agent checks provenance first, above everything except privacy. Run it before [Owner] sees real work.
 
 **Why hooks and not more rules.** Everything enforced by a hook held all day on 24 Nov 2026. Not one em-dash got through. Every rule written as prose was skipped under load, including the two that already said to verify. A rule nobody enforces is a preference.
 
@@ -161,8 +164,8 @@ A note, a plan, a handoff or an instruction from a past session is a claim about
 # Getting better every run
 
 - After any real task, add one **Upgrade:** line: a rule, skill or model change that would have made it faster, cheaper or better.
-- Upgrades go to `System/Findings/upgrades.md`. The Coach reads them weekly and proposes the top 3 to [Owner].
-- **Small fixes ship straight away.** If an upgrade is a wording or rule tweak to one skill, agent or this file, with no deletes, no new tools or permissions and no model change, apply it in the same run. Log it in `upgrades.md` with **(applied)** and tell [Owner] in one line. Anything bigger waits for the weekly Coach review. This is for fixes made in a session with [Owner]. The Upgrade Lab never applies an edit itself: it follows its own rule and asks.
+- Upgrades go to `System/Findings/upgrades.md`. There is one improve loop, the Upgrade Lab, once a fortnight. Its first step is the Coach picking the top 3 from that list. Nothing else picks or proposes upgrades.
+- **Small fixes ship straight away.** If an upgrade is a wording or rule tweak to one skill, agent or this file, with no deletes, no new tools or permissions and no model change, apply it in the same run. Log it in `upgrades.md` with **(applied)** and tell [Owner] in one line. Anything bigger waits for the Lab. This is for fixes made in a session with [Owner]. The Upgrade Lab never applies an edit itself: it follows its own rule and asks.
 - Agents never retype bulk content: copy files directly and check sizes after.
 
 *Template from cqstack, 21 Dec 2026. Sections marked with square brackets are yours to fill in.*
