@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """A throwaway copy of a build for the reviewer, so a check that rewrites files can't change the real work.
 
-  scratch.py make PROJECT     copies PROJECT as it is right now, saved or not. Prints the copy's path
+  scratch.py make PROJECT     copies PROJECT from disk, including uncommitted work. Prints the copy's path
+  scratch.py notes NOTE...    freezes notes from the vault, so every checker reads the same words. Prints the copy's path
+  scratch.py code COPY        a short code for the original files in this copy. Two copies of the same thing have the same code
   scratch.py verify COPY      says if the real project changed since the copy was made. Exit 3 if it did
 
 What it does and doesn't do:
   - files git ignores aren't copied, and neither are common secret files (.env, keys, credentials.json), even if git knows them
   - links are never copied or followed, because one could lead back to the real files. A build that needs them won't run in the copy
-  - no git history comes along, so nothing old does either, and there's nothing to push. It works without git too
-  - it can't stop a reviewer that goes looking for the real folder. verify catches that afterwards
-From cqstack, 24 Dec 2026."""
+  - no git history comes along, so nothing old does either, and there's nothing to push. Git must be installed, even for a project outside a repository
+  - verify reports changes to included files. It cannot prevent them or detect reads
+From cqstack."""
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
 SKIP = {".git", "node_modules", "__pycache__", ".venv", "venv", ".DS_Store"}
@@ -25,7 +27,7 @@ def git(root, *a):
     if r.returncode: stop("git %s: %s" % (a[0], r.stderr.strip()[:200]))
     return r.stdout
 
-def names(root, *a): return sorted({n for n in git(root, "ls-files", "-z", *a).split("\0") if n and not SKIP & set(n.split("/"))})
+def names(root, *a): return sorted({n for n in git(root, "ls-files", "-z", *a).split("\0") if n and not SKIP & set(n.split("/")) and not SECRET.search(n) and not {"private", "__offlimits"} & set(n.lower().split("/"))})
 
 def ready(root):
     """Git reads the ignore rules. A folder that isn't in git gets a throwaway git folder somewhere else, so the rules work the same there."""
@@ -67,13 +69,41 @@ def make(project):
     left = [n for n, m in before["files"].items() if m.startswith("link")]
     if state(root) != before: stop("the project changed while it was being copied. Someone is working in it. Try again")
     json.dump(before, open(os.path.join(box, "before.json"), "w"))
-    print(copy)
+    print(copy); print("code: " + code(copy))
     if left: print("links, not copied: " + ", ".join(left))
+
+VAULT = os.path.realpath(os.environ.get("HQ_VAULT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+SHUT = {"private", "hq", "__offlimits", ".git", "worktrees"}
+def notes(paths):
+    """Same kind of box as a build copy. Closed folders are refused, links too."""
+    box = os.path.realpath(tempfile.mkdtemp(prefix="review-")); copy = os.path.join(box, "notes"); was = {}
+    for p in paths:
+        full = os.path.realpath(os.path.join(VAULT, p)); n = os.path.relpath(full, VAULT); parts = {x.lower() for x in n.split(os.sep)}
+        if n.startswith("..") or SHUT & parts or SECRET.search(n) or not os.path.isfile(full) or os.path.islink(os.path.join(VAULT, p)): stop("that isn't a note a checker can have: " + p)
+        b = os.path.join(copy, n); os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copy2(full, b); was[n] = mark(VAULT, n)
+        if mark(copy, n) != was[n]: stop("that note changed while it was being copied. Try again: " + p)
+    json.dump({"notes": was, "root": VAULT}, open(os.path.join(box, "before.json"), "w")); print(copy); print("code: " + code(copy))
+
+def code(copy):
+    """Only the files that came from the real thing. A diff or pictures added to the copy afterwards don't change it."""
+    f = os.path.join(os.path.dirname(os.path.realpath(copy)), "before.json")
+    if not os.path.isfile(f): stop("that isn't a copy this script made")
+    was = json.load(open(f)); h = hashlib.sha256()
+    for n in sorted(was.get("notes") or was["files"]):
+        p = os.path.join(os.path.realpath(copy), n)
+        if os.path.isabs(n) or ".." in n.split(os.sep) or os.path.realpath(os.path.dirname(p)) != os.path.dirname(p): stop("copy contains a path outside the project")
+        h.update(n.encode() + b"\0" + (open(p, "rb").read() if os.path.isfile(p) and not os.path.islink(p) else b"not here") + b"\0")
+    return h.hexdigest()[:10]
 
 def verify(copy):
     f = os.path.join(os.path.dirname(os.path.realpath(copy)), "before.json")
     if not os.path.isfile(f): stop("that isn't a copy this script made")
-    was = json.load(open(f)); now = state(was["root"])
+    was = json.load(open(f))
+    if "notes" in was:
+        diff = sorted(n for n, m in was["notes"].items() if mark(was["root"], n) != m)
+        if diff: print("NOTES CHANGED SINCE THE COPY: " + ", ".join(diff)); sys.exit(3)
+        print("notes unchanged since the copy"); return
+    now = state(was["root"])
     diff = sorted(n for n in set(was["files"]) | set(now["files"]) if was["files"].get(n) != now["files"].get(n))
     quiet = sorted(n for n in set(was["ignored"]) | set(now["ignored"]) if was["ignored"].get(n) != now["ignored"].get(n))
     if quiet: print("ignored files that moved (could be someone using the app): " + ", ".join(quiet[:10]))
@@ -82,5 +112,7 @@ def verify(copy):
     if diff or was["head"] != now["head"]: sys.exit(3)
     print("real project untouched" + (", apart from the ignored files above" if quiet else ""))
 
-if len(sys.argv) != 3 or sys.argv[1] not in ("make", "verify"): stop("use: scratch.py make PROJECT | verify COPY")
+if len(sys.argv) > 2 and sys.argv[1] == "notes": notes(sys.argv[2:]); sys.exit(0)
+if len(sys.argv) == 3 and sys.argv[1] == "code": print(code(sys.argv[2])); sys.exit(0)
+if len(sys.argv) != 3 or sys.argv[1] not in ("make", "verify"): stop("use: scratch.py make PROJECT | notes NOTE... | code COPY | verify COPY")
 (make if sys.argv[1] == "make" else verify)(sys.argv[2])

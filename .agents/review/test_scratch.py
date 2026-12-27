@@ -42,6 +42,13 @@ class T(unittest.TestCase):
         r = tool("make", self.p); c = r.stdout.splitlines()[0]; self.assertFalse([f for d, ds, fs in os.walk(c) for f in ds + fs if os.path.islink(os.path.join(d, f))]); self.assertIn("up", r.stdout); self.assertEqual(open(real).read(), "old\n")
     def test_an_ignored_change_is_in_the_last_line(self):
         put(self.p + "/secret/money.json", "CHANGED BY A CHECK"); r = tool("verify", self.c); self.assertEqual(r.returncode, 0); self.assertIn("ignored", r.stdout.splitlines()[-1])
+    def test_closed_folders_are_absent_from_copy_and_manifest(self):
+        for name in ("Private", "nested/__offlimits"):
+            put(self.p + "/" + name + "/blocked.txt", "SECRET")
+        c = tool("make", self.p).stdout.splitlines()[0]
+        self.assertNotIn("blocked.txt", open(os.path.dirname(c) + "/before.json").read())
+        self.assertFalse(os.path.exists(c + "/Private"))
+        self.assertFalse(os.path.exists(c + "/nested/__offlimits"))
     def test_common_secret_files_never_come_along(self):
         for n in (".env", ".env.local", "deep/.env", "id_rsa", "server.pem", "credentials.json"): put(self.p + "/" + n, "SECRET")
         put(self.p + "/env.py", "fine"); run("git", "add", "-f", ".env", cwd=self.p); c = tool("make", self.p).stdout.splitlines()[0]; self.assertTrue(os.path.exists(c + "/env.py"))
@@ -55,6 +62,13 @@ class T(unittest.TestCase):
     def test_ignore_rules_count_with_no_git_at_all(self):
         d = os.path.realpath(tempfile.mkdtemp()) + "/plain"; put(d + "/.gitignore", "local-data/\n*.log\n"); put(d + "/local-data/notes.txt", "SECRET"); put(d + "/sub/x.log", "SECRET"); put(d + "/sub/.gitignore", "own.txt\n"); put(d + "/sub/own.txt", "SECRET"); put(d + "/a.py", "1")
         r = tool("make", d); self.assertEqual(r.returncode, 0, r.stdout); c = r.stdout.splitlines()[0]; self.assertEqual(sorted(f for _, _, fs in os.walk(c) for f in fs), [".gitignore", ".gitignore", "a.py"]); self.assertFalse(os.path.exists(d + "/.git")); put(d + "/a.py", "2"); self.assertEqual(tool("verify", c).returncode, 3)
+    def test_a_diff_added_later_keeps_the_code(self):
+        go = lambda: tool("code", self.c).stdout.strip(); was = go(); self.assertRegex(was, r"^\w{10}$"); put(self.c + "/change.diff", "x"); put(self.c + "/pictures/a.png", "x"); self.assertEqual(go(), was); put(self.c + "/a.py", "changed"); self.assertNotEqual(go(), was)
+    def test_frozen_notes(self):
+        v = os.path.realpath(tempfile.mkdtemp()); put(v + "/System/Plans/a plan.md", "v1"); put(v + "/Private/x.md", "SECRET"); e = {**os.environ, "HQ_VAULT": v}; go = lambda *a: subprocess.run([sys.executable, S, *a], capture_output=True, text=True, env=e)
+        r = go("notes", "System/Plans/a plan.md"); self.assertEqual(r.returncode, 0, r.stdout); c = r.stdout.splitlines()[0]; two = go("notes", "System/Plans/a plan.md").stdout.splitlines(); self.assertNotEqual(two[0], c); self.assertEqual(two[1], r.stdout.splitlines()[1], "a second copy has the same code"); self.assertEqual("code: " + go("code", c).stdout.strip(), two[1]); self.assertEqual(open(c + "/System/Plans/a plan.md").read(), "v1"); self.assertEqual(go("verify", c).returncode, 0)
+        put(v + "/System/Plans/a plan.md", "v2"); r = go("verify", c); self.assertEqual(r.returncode, 3); self.assertIn("a plan.md", r.stdout); self.assertEqual(open(c + "/System/Plans/a plan.md").read(), "v1")
+        for bad in ("Private/x.md", "../x.md", "/etc/hosts", "System/none.md"): self.assertEqual(go("notes", bad).returncode, 1, bad)
     def test_never_copies_the_vault(self):
         d = tempfile.mkdtemp(); put(d + "/.claude/skills/cq-mode/SKILL.md", "x"); put(d + "/Private/x.md", "SECRET"); r = tool("make", d); self.assertEqual(r.returncode, 1); self.assertIn("vault", r.stdout)
     def test_refuses_a_folder_that_isnt_there(self): self.assertEqual(tool("make", "/no/such/folder").returncode, 1)
