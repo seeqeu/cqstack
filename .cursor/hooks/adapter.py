@@ -44,11 +44,15 @@ if mode == "write":
 elif mode == "start":
     try:
         rc, so, se = run("session_start.py", {})
-        out({"additional_context": so.strip(), "continue": True})
+        # Cursor can't add context to a single message, so the correction rule is given once, here.
+        lesson = "When the user corrects you: fix it, then before you finish write one line so every tool remembers it. Run: /usr/bin/python3 \"%s\" add \"what was wrong\" \"what to do next time\". Use your own plain words, with no quotes, names, numbers or anything private." % os.path.join(ROOT, ".agents", "guards", "lessons.py")
+        out({"additional_context": (so.strip() + "\n\n" + lesson).strip(), "continue": True})
     except SystemExit: raise
     except Exception: out({"continue": True})
 elif mode == "prompt":
-    try: run("capture_corrections.py", {"prompt": (d or {}).get("prompt", "")})
+    try:
+        run("capture_corrections.py", {"prompt": (d or {}).get("prompt", "")})      # files any waiting lesson
+    except SystemExit: raise
     except Exception: pass
     out({"continue": True})
 out({"continue": True})
