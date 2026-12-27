@@ -17,7 +17,7 @@ Each crew version runs every job 3 times. Plain Claude, with no crew files, runs
 2. Give each job below to the crew exactly as written, with that run folder as the working folder. Do this once in each of the 3 folders, with a fresh agent each time.
 3. Each job writes its answer to `case-NN.md` (to be written by the job, plus any files it makes) in its run folder.
 4. Run `python3 .claude/lab/score.py System/Lab/runs/<date>-<version>-rN` on each of the 3 folders for the auto marks.
-5. The Reviewer marks the judgement checks and writes `review.md` (to be written in each run folder) with a score per job.
+5. The Reviewer returns a score per job for the judgement checks. The lead saves the scores in `review.md` in each run folder.
 6. The score for a version is the mean of its 3 runs, with the spread (lowest and highest total) shown beside it.
 7. **Plain Claude baseline, once per Lab run.** Copy `System/Lab/fixtures/` into a folder outside HQ, `~/Developer/hq-lab-plain-<date>/`, so no `AGENTS.md`, `CLAUDE.md`, agent or skill from HQ is loaded. Give each job to a general-purpose agent with no crew brief, exactly as written, with that folder as the working folder. Score it with steps 4 and 5, pointing `.claude/lab/score.py` at that folder. Copy the answers into `System/Lab/runs/<date>-plain/` afterwards so they are kept. Plain Claude is a row on the Scoreboard. It is never kept or merged, and the Gates do not apply to it.
 8. **Only compare scores from the same Test Kit version.** Version 3.1 has a bigger total, so the first run on it scores the current crew too, and that score is the best to beat. Scores out of 130 and 210 stay on the Scoreboard as history.
