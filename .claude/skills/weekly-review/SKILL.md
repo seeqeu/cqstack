@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: Sunday weekly review of HQ: what changed, stale notes, open loops, backups. Use when asked for a weekly review or on the Sunday schedule.
+description: Checks changes, stale notes, unfinished jobs and backups in HQ each Sunday. Use when asked for a weekly review or on the Sunday schedule.
 ---
 
 # Weekly review

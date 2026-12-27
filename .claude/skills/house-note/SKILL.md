@@ -1,6 +1,6 @@
 ---
 name: house-note
-description: [Owner]'s house note format for any new or edited note in HQ. Use whenever writing a markdown note.
+description: Formats new and edited notes in HQ for [Owner]. Use whenever writing a markdown note.
 ---
 
 # House note format
