@@ -14,15 +14,45 @@ def hook(name, content):
 print("cqstack check\n")
 line(sys.version_info >= (3, 8), "python 3.8 or newer", "install a newer python3")
 print("  ok   claude code is installed" if shutil.which("claude") else "  note claude code isn't installed. fine if you use another tool: see 'Using another AI tool' in START HERE.md")
-need = ["AGENTS.md", "CLAUDE.md", ".agents/guards/send_policy.py", ".cursor/hooks.json", ".cursor/hooks/guard.py", ".claude/settings.json", ".claude/agents/chief-of-staff.md", ".claude/skills/cq-mode/SKILL.md",
+need = [".codex/note_checks.py", ".agents/review/python_check.py", ".agents/guards/lessons.py",
+        ".codex/port_agents.py", ".codex/hook.py", ".codex/review_reminder.py",
+        ".claude/hooks/session_start.py", ".claude/hooks/loop_trigger.py", ".claude/hooks/checks_first.py", ".agents/handoff/handoff.py",
+        ".agents/handoff/closed.py", ".agents/handoff/planted_fault.py", "AGENTS.md", "CLAUDE.md", ".agents/guards/send_policy.py", ".cursor/hooks.json", ".cursor/hooks/guard.py", ".claude/settings.json", ".claude/agents/chief-of-staff.md", ".claude/skills/cq-mode/SKILL.md",
         ".claude/skills/needs-your-yes/SKILL.md", ".claude/skills/cq-setup/SKILL.md", ".claude/hooks/house_rules.py", ".claude/hooks/send_guard.py", ".claude/lab/score.py",
         "System/Lab/Test Kit.md", "Inbox/Needs Your Yes.md"]
 missing = [n for n in need if not os.path.exists(os.path.join(ROOT, n))]
 line(not missing, "the core files are here", "missing: " + ", ".join(missing) + ". copy the whole folder again, hidden .claude, .agents and .cursor folders included")
 if not missing:
-    n_agents = len([f for f in os.listdir(os.path.join(ROOT, ".claude/agents")) if f.endswith(".md")])
+    roles = {"chief-of-staff", "researcher", "red-team", "scout", "builder", "reviewer", "librarian", "coach"}
+    installed = {f[:-3] for f in os.listdir(os.path.join(ROOT, ".claude/agents")) if f.endswith(".md")}
+    line(roles <= installed, "all eight core roles", "missing: " + ", ".join(sorted(roles - installed)))
+    # The role converter and the skill reader share plain single-line metadata.
+    from pathlib import Path
+    headers = list((Path(ROOT) / ".claude/agents").glob("*.md")) + list((Path(ROOT) / ".claude/skills").glob("*/SKILL.md"))
+    invalid = []
+    for path in headers:
+        parts = path.read_text(encoding="utf-8").split("---", 2)
+        meta = dict(s.split(": ", 1) for s in parts[1].splitlines() if ": " in s) if len(parts) == 3 else {}
+        desc = meta.get("description", "")
+        if (meta.get("name") != (path.parent.name if path.name == "SKILL.md" else path.stem)
+                or not desc or not desc[0].isalnum() or ": " in desc or " #" in desc):
+            invalid.append(str(path.relative_to(ROOT)))
+    line(not invalid, "role and skill names and plain descriptions", "check the headers in " + ", ".join(invalid))
     n_skills = len(os.listdir(os.path.join(ROOT, ".claude/skills")))
-    line(n_agents >= 9 and n_skills >= 9, f"{n_agents} agents and {n_skills} skills found")
+    line(n_skills >= 9, f"{n_skills} skill folders found")
+    with open(os.path.join(ROOT, ".claude/settings.json"), encoding="utf-8") as settings:
+        reminders = json.load(settings).get("hooks", {}).get("Stop", [])
+    line(any("checks_first.py" in hook_spec.get("command", "")
+             for group in reminders for hook_spec in group.get("hooks", [])),
+         "Claude's missed-review reminder is configured")
+    if any(os.path.lexists(os.path.join(ROOT, ".codex", n)) for n in ("agents", "hooks.json")):
+        roles_check = subprocess.run([sys.executable, "-B", os.path.join(ROOT, ".codex/port_agents.py"), "--check"])
+        line(roles_check.returncode == 0, "Codex roles and hook commands match", "review the setup differences and regenerate")
+    for suite in ("test_hooks.py", "test_review_reminder.py", "test_roles.py", "test_note_checks.py",
+                  "../.agents/guards/test_lessons.py", "../.agents/handoff/test_handoff.py", "../.agents/handoff/test_concurrency.py", "../.agents/handoff/test_planted_fault.py", "../.agents/review/test_python_check.py", "../.claude/hooks/test_checks_first.py"):
+        script = os.path.join(ROOT, ".codex", suite)
+        result = subprocess.run([sys.executable, "-B", script], capture_output=True)
+        line(result.returncode == 0, "offline checks in " + suite, "run python3 -B .codex/" + suite)
     line(hook("house_rules.py", "a line with a dash \u2014 in it") == 2, "style hook blocks a long dash")
     line(hook("house_rules.py", "a plain line") == 0, "style hook lets a clean note through")
     g = subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks/send_guard.py")], input=json.dumps({"tool_name": "mcp__mail__send_email"}), text=True, capture_output=True)
@@ -106,7 +136,13 @@ if not missing:
     for f in ["AGENTS.md", "System/Settings.md"]:
         left += len(re.findall(r"\[(Owner|Employer|City|DRIVE_ID|ITEM_ID|your-email|date)\]", open(os.path.join(ROOT, f), encoding="utf-8").read()))
     print(f"\n  note  {left} blanks still to fill in AGENTS.md and System/Settings.md" if left else "\n  ok   no blanks left in AGENTS.md and System/Settings.md")
-    line(not os.path.isdir(os.path.join(ROOT, ".git")) or "seeqeu" not in open(os.path.join(ROOT, ".git/config")).read(),
-         "this folder is not still linked to the public cqstack repo", "run: rm -rf .git   (your notes must never push to a public repo)")
-print("\nall good. start claude (or your own AI tool) in this folder and say: set me up" if ok else "\nsomething failed. fix the lines marked FAIL and run this again")
+    if os.path.exists(os.path.join(ROOT, ".git")):
+        remotes = subprocess.run(["git", "remote", "-v"], cwd=ROOT, capture_output=True, text=True)
+        # Check the exact upstream advertised in the installation instructions, including SSH remotes.
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as readme:
+            upstream = re.search(r"(?m)^git clone https://github\.com/([^/\s]+/cqstack)(?:\.git)?\s", readme.read())
+        line(remotes.returncode == 0 and upstream is not None and upstream[1].lower() not in remotes.stdout.lower(),
+             "this folder is disconnected from the public cqstack repo",
+             "check git remote -v and remove the public remote before adding notes")
+print("\nlocal checks passed. Follow START HERE.md to enable your tool. Hook trust is not tested." if ok else "\nsomething failed. fix the lines marked FAIL and run this again")
 sys.exit(0 if ok else 1)
