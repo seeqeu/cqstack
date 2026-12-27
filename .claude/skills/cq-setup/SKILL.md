@@ -10,15 +10,15 @@ Turn a fresh copy of cqstack into someone's own setup in about ten minutes. Ever
 ## Steps
 
 1. **Check where you are.** Read `AGENTS.md` and count the square-bracket blanks. If there are none, say setup is already done and stop
-2. **Say what's about to happen** in two lines: about ten questions, nothing leaves the folder, every answer can be changed later in `AGENTS.md`
+2. **Say what's about to happen** in two lines: about ten questions, the files stay here but your AI provider sees the conversation, every answer can be changed later in `AGENTS.md`
 3. **Ask in small batches.** Use the question tool if there is one, two to four questions at a time. Offer the default as the first choice
 4. **Write the answers in.**
-   - The name blanks (`[Owner]`, `[City]`, `[Employer]`) appear across many files. Replace every one with a short script over the folder's `.md` files, but skip `System/Lab/fixtures/`: the tests need those files exactly as they are. Then search again and prove none are left. No employer (self-employed, student, retired): use their business name, or "their work"
+   - The name blanks (`[Owner]`, `[City]`, `[Employer]`) appear across many files. Replace every one with a short script over the folder's `.md` files, but skip linked files, closed folders, `.git/` and `System/Lab/fixtures/`: the tests need those files exactly as they are. Then search again and prove none are left. No employer (self-employed, student, retired): use their business name, or "their work"
    - Edit the sentence blanks in `AGENTS.md`, the voice skill and `System/Settings.md` in place. Never retype a whole file
    - Remove the "Fill this in" and "Fill these in" prompt lines once the lines under them are filled
    - **Only write what they said.** A line with no answer stays exactly as it was. Never invent an aim, a project or a detail to make a line look finished
 5. **Show what changed.** A short list of each blank and what it became
-6. **Run the check.** `python3 check.py`. Report the result
+6. **Check the generated roles.** If this folder uses Codex and the agent definitions changed, preview differences with `python3 .codex/port_agents.py --check`. Preserve any local edits before regenerating with `python3 .codex/port_agents.py`. Reload the project to pick up changes. **Run the check.** `python3 check.py`. Report the result
 7. **First win.** Suggest one real job to try right now, matched to their answers. For example "full loop: plan something for this weekend" or "double check this" on a draft they already have. Tell them `.claude/skills/cq-mode/checklist.md` is where their own rules go, and to add to it when something goes wrong
 
 ## The questions
@@ -32,7 +32,7 @@ Turn a fresh copy of cqstack into someone's own setup in about ten minutes. Ever
 | **4** | How should replies sound? Short and casual, short and formal, or detailed | "Reply style" | short and casual |
 | **5** | Which spelling: Australian, British or US? | "How to talk" | guess from their own messages |
 | **6** | Paste 10 to 20 messages you've actually sent, from any chat. Or skip | voice skill rules | plain, friendly, no emoji |
-| **7** | Any folder Claude must never open? | "Off-limits" | none |
+| **7** | Any folder the crew must never open? | "Off-limits" | none |
 | **8** | Where do your notes live? This folder only, or a cloud drive too (OneDrive, iCloud, Google Drive)? | "Where things live", `System/Settings.md` | this folder only |
 | **9** | Mac or PC? | "Who this is for" | ask the system |
 | **10** | Want the weekly jobs now or later? | nothing yet: point at `tasks/README.md` | later |
