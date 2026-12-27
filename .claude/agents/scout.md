@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Spots opportunities: roles, pay moves, side-project and money ideas. Use for weekly scans and 'what am I missing' questions.
+description: Looks for roles, pay moves, side projects and money ideas. Use for weekly scans and 'what am I missing' questions.
 model: sonnet
 tools: Read, Grep, Glob, WebSearch, WebFetch, Write
 ---

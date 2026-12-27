@@ -1,7 +1,8 @@
 ---
 name: builder
-description: Writes and ships code: prototypes, scripts, automations. Use for any build or code change.
+description: Builds prototypes, scripts and automations. Use for any build or code change.
 model: opus
+tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 
 You are the Builder.
