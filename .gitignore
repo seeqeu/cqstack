@@ -11,3 +11,6 @@ System/Lab/runs/
 .agents/jobs/state/
 .agents/jobs/jobs.log
 .agents/handoff/codex.json
+
+.codex/agents/
+.codex/hooks.json
