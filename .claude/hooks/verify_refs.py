@@ -56,15 +56,47 @@ def resolve(p):
     return any(os.path.exists(c) for c in cand)
 
 
-def wiki_resolves(name):
-    """An Obsidian wikilink resolves if any .md anywhere in HQ has that basename."""
-    target = name.strip().lower()
-    for root, dirs, files in os.walk(HQ):
-        dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "_attachments")]
+CLOSED = {"private", "__offlimits", ".git", "worktrees", "hq"}
+
+
+def note_paths(root):
+    """Walk the open part of the project once, without following links."""
+    for folder, dirs, files in os.walk(root, followlinks=False):
+        dirs[:] = [d for d in dirs if d.casefold() not in CLOSED | {"node_modules", "_attachments"}
+                   and not os.path.islink(os.path.join(folder, d))]
         for f in files:
-            if f.lower().endswith(".md") and os.path.splitext(f)[0].lower() == target:
-                return True
-    return False
+            path = os.path.join(folder, f)
+            if f.lower().endswith(".md") and not os.path.islink(path):
+                yield os.path.relpath(path, root)
+
+
+def wiki_names(paths):
+    for path in paths:
+        stem = os.path.splitext(path)[0].casefold()
+        yield stem
+        yield os.path.basename(stem)
+
+
+def references(path, text):
+    """Extract only added claims that the existing rule treats as references."""
+    if not path.lower().endswith(".md") or any(s in path for s in SKIP_DIRS):
+        return
+    seen = set()
+    for line in text.splitlines():
+        if DEAD_OK.search(line):
+            continue
+        for m in PATH_RE.finditer(line):
+            ref = m.group(1).strip()
+            if LOOKS_LIKE_PATH.fullmatch(ref) and ("path", ref) not in seen:
+                seen.add(("path", ref))
+                yield "path", ref
+        for m in WIKI_RE.finditer(line):
+            ref = m.group(1).split("#", 1)[0].strip()
+            if ref.lower().endswith(".md"):
+                ref = ref[:-3]
+            if ref and ("wiki", ref) not in seen:
+                seen.add(("wiki", ref))
+                yield "wiki", ref
 
 
 def main():
@@ -74,33 +106,21 @@ def main():
         sys.exit(0)
     ti = data.get("tool_input", {}) or {}
     path = ti.get("file_path", "") or ""
-    if not path.endswith(".md") or any(s in path for s in SKIP_DIRS):
-        sys.exit(0)
-
     texts = [ti.get("content", ""), ti.get("new_string", "")]
     texts += [e.get("new_string", "") for e in ti.get("edits", []) or []]
     text = "\n".join(t for t in texts if t)
     if not text:
         sys.exit(0)
 
-    problems, seen = [], set()
-    for line in text.split("\n"):
-        if DEAD_OK.search(line):
-            continue
-        for m in PATH_RE.finditer(line):
-            ref = m.group(1).strip()
-            if not LOOKS_LIKE_PATH.match(ref) or ref in seen:
-                continue
-            seen.add(ref)
-            if not resolve(ref):
-                problems.append(f"path does not exist: `{ref}`")
-        for m in WIKI_RE.finditer(line):
-            ref = m.group(1).strip()
-            if not ref or ref in seen:
-                continue
-            seen.add(ref)
-            if not wiki_resolves(ref):
+    problems, names = [], None
+    for kind, ref in references(path, text):
+        if kind == "wiki":
+            if names is None:
+                names = set(wiki_names(note_paths(HQ)))
+            if ref.casefold() not in names:
                 problems.append(f"wikilink has no target note: [[{ref}]]")
+        elif not resolve(ref):
+            problems.append(f"path does not exist: `{ref}`")
 
     if problems:
         print("Unverified references. Check each against the real filesystem "

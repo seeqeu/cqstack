@@ -1,18 +1,28 @@
 #!/usr/bin/env python3
-"""House rules check. Blocks long dashes in notes Claude writes, so notes read like a person wrote them.
-Add your own rules here if you want them enforced. Exit 2 = block with feedback. Exit 0 = allow."""
-import sys, json
-try:
-    data = json.load(sys.stdin)
-except Exception:
-    sys.exit(0)
-ti = data.get("tool_input", {}) or {}
-path = ti.get("file_path", "") or ""
-if not path.endswith((".md", ".mdc")) or "/_attachments/" in path or "/System/Archive/" in path:
-    sys.exit(0)
-texts = [ti.get("content", ""), ti.get("new_string", "")] + [e.get("new_string", "") for e in ti.get("edits", []) or []]
-text = "\n".join(t for t in texts if t)
-if "\u2014" in text:
-    print("House rules: long dash found. Use a hyphen in titles, or a comma, colon or brackets in prose. File: " + path, file=sys.stderr)
-    sys.exit(2)
-sys.exit(0)
+"""Shared note style check. Exit 2 blocks a Claude Code or Cursor edit."""
+import json
+import sys
+
+
+def check(path, text):
+    if (path.lower().endswith((".md", ".mdc")) and "/_attachments/" not in path
+            and "/System/Archive/" not in path and "\u2014" in text):
+        return "House rules: long dash found. Use a hyphen in titles or a comma in prose. File: " + path
+
+
+def main():
+    try:
+        data = json.load(sys.stdin)
+    except Exception:
+        return
+    ti = data.get("tool_input", {}) or {}
+    texts = [ti.get("content", ""), ti.get("new_string", "")]
+    texts += [e.get("new_string", "") for e in ti.get("edits", []) or []]
+    issue = check(ti.get("file_path") or "", "\n".join(t for t in texts if t))
+    if issue:
+        print(issue, file=sys.stderr)
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
