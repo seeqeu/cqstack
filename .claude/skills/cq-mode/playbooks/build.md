@@ -8,7 +8,7 @@
 4. Hand it to the `builder`. Small commits. Code lives outside the vault
 5. Tests never touch the real world: no real messages, payments or reminders from a test
 6. Force one real run and read the output. Compare with what was asked and list every difference (done means run)
-7. The `reviewer` checks it. Never push or publish without a yes (ask before it reaches people)
+7. The lead applies the checks in AGENTS.md under How work runs. Never push or publish without a yes (ask before it reaches people)
 
 **never:** "Installed" reported as "working". A scheduled job that's never been run once. Code inside the vault
 

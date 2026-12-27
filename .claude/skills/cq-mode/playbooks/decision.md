@@ -8,8 +8,9 @@
 4. Send the `researcher` for facts, with links and dates. Every number from a tool or a source opened this session (check before you claim)
 5. Put every option on the same basis before comparing. Say the basis out loud (state the basis before you compare)
 6. Send the `red-team` the leading option. It argues against it and writes the pre-mortem: it's six months later and this failed, why
-7. For high stakes (a job, a big sum, hard to reverse), use `red-team-heavy`
-8. The `reviewer` checks the merged view before [Owner] sees it
+7. Revise the recommendation. Keep any objection that survived, and what would change the call
+8. The `reviewer` checks the merged view before [Owner] sees it. For money, contracts or anything hard to undo, the other AI checks it too
+9. Once [Owner] decides, add a line to `System/Decisions/Decision Log.md` with the choice, the reason and the assumption it rests on. When new evidence changes that assumption, go back to step 5
 
 **never:** A recommendation dressed up as a fact. A table where one option has a number and another has an adjective. Deciding for [Owner]
 

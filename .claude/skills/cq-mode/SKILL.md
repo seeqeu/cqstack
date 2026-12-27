@@ -5,6 +5,8 @@ description: How [Owner] wants work done, end to end. The non-negotiables, when 
 
 # cq-mode
 
+The lead follows the review rules under How work runs in `AGENTS.md`. If you are a checker, return one independent verdict and stop. For Double Check, skip all filing, approval queue and upgrade steps.
+
 One skill that ties the rest of cqstack together. The rulebook says what's true. The crew does the work. This says how.
 
 ## non-negotiables
@@ -14,7 +16,7 @@ One skill that ties the rest of cqstack together. The rulebook says what's true.
 - **Open it before you say it.** Every claim about a file, page, count, setting or status comes from opening the thing this session ([[principles]] 1)
 - **Name the principle.** In the reply, say which principle changed a decision and what it changed. Only cite ones you've read in [[principles]]
 - **Anything that reaches people, costs money or can't be undone waits for a yes.** Draft it, put it on [[Needs Your Yes]] with the `needs-your-yes` skill, stop there
-- **"Full loop" and "double check" mean run that section below, every time,** even for a casual ask. Never answer from memory.
+- **When asked to run "full loop" or "double check", follow its section below,** even for a casual ask. If the words are just mentioned, answer the question. Never answer from memory.
 - **Blocked is not the same as unknown.** If an agent can't open a site, try [Owner]'s own browser before you write "not checked"
 - **End every real piece of work with a "not checked:" line.** There's always something
 
@@ -23,10 +25,10 @@ One skill that ties the rest of cqstack together. The rulebook says what's true.
 [Owner] says it when they want a job done and right. If the work already exists, start at step 2
 
 1. **Do the job** the way this skill says, with the matching playbook if there is one
-2. **Get it checked by a fresh `reviewer` agent.** Give it the goal in [Owner]'s own words, the files, and what done looks like. Never your own view of how it went. Paste in the "Checker" paragraph and the "every job" section of `checklist.md` (next to this file) word for word, and every other section that fits the job. It's what a fresh checker can't know. For a build, make the scratch copy first: `python3 .agents/review/scratch.py make <project>` from the HQ folder, and give it that path
+2. **Get it checked by a fresh `reviewer` agent.** Follow the rulebook's test instructions first. Supply test evidence and exact excerpts when the checker lacks file access. Leave any unseen part open. Give it the goal in [Owner]'s own words, the files, and what done looks like. Never your own view of how it went. Paste in the "Checker" paragraph and the "every job" section of `checklist.md` (next to this file) word for word, and every other section that fits the job. It's what a fresh checker can't know. For a build, make the scratch copy first: `python3 .agents/review/scratch.py make <project>` from the HQ folder, and give it that path and the printed version code. For notes use `python3 .agents/review/scratch.py notes <note>...`
 3. **Fix what it says to fix now,** the way "How we fix things and when we stop" in the `handoff` skill says: make it fail first, then fix the cause
-4. **Check again with a new reviewer,** the last fixes first. Repeat 3 and 4 until nothing is left to fix now, or that section says stop
-5. **Codex checks it too,** if it's installed, when it's about money, gets sent or made public, can't be undone, or [Owner] asked for Codex. Use the `handoff` skill yourself, [Owner] doesn't have to say it. Fix and recheck the same way. Texts and chat messages are the exception: the fresh Claude is enough. Emails, and anything with a contract or a quote attached, still go to Codex. If [Owner] asks for Codex it always runs, on anything: a text, an idea, a question, not only builds
+4. **Check the affected work again** with a new reviewer after a change to behaviour, numbers, permissions or meaning. Check more if the scope is unclear. Start with the last fixes. Repeat steps 3 and 4 until nothing needs fixing now or the stopping rule applies
+5. **Get the other AI's verdict** if required under How work runs. Follow the `handoff` skill. Give it a separate copy of the version the fresh reviewer checked. When it finds a must-fix, return to step 3. Report any stale, failed or missing check as open
 6. **Tell [Owner] the result:** what each checker caught, what was fixed, what was left and why, and the "not checked:" line
 
 The loop doesn't stretch what you're allowed to do. Sends, money, deletes and pushes still wait for a yes
@@ -35,7 +37,7 @@ The loop doesn't stretch what you're allowed to do. Sends, money, deletes and pu
 
 Something already exists (an answer you just gave, a note, a number, a draft) and [Owner] wants to know if it's right
 
-1. One pass by a fresh `reviewer` agent, briefed like step 2 above, checklist section included. Codex as well if step 5 above would call for it, or [Owner] names it
+1. One pass by a fresh `reviewer` agent, briefed like step 2 above, checklist section included. When required, get the other AI's verdict using the `handoff` skill with `--double-check` and a temporary brief outside HQ
 2. Open what they point at before you repeat it
 3. Tell them what's wrong and what held up. **Change nothing unless [Owner] says so**
 
@@ -47,7 +49,7 @@ Something already exists (an answer you just gave, a note, a number, a draft) an
 
 **"No" is a fine answer.** Asked whether to do something, or shown a plan, give your real view. Push back when it's true. Agreeing isn't the default
 
-**A tick is not a yes.** Only [Owner]'s words in chat, about this exact thing, count. If the thing changed since the yes, show the new version and ask again
+**A tick is not a yes.** Only [Owner]'s words in chat count. "Clear my yeses" covers ticked items that haven't changed and can be undone. Sends, money, deletes, sharing, access, account settings and anything public each need their own yes. If the thing changed since the yes, show the new version and ask again
 
 ## the crew
 
@@ -113,6 +115,6 @@ What playbooks are for: doing a job [Owner]'s way and making a bad run less bad.
 | `idea` | a business, side project or plan needs a hard look |
 | `search` | "where's the..." |
 | `audit` | it's the end of the week |
-| `approvals` | [Owner] has ticked things on the approval list and wants them done |
+| `approvals` | [Owner] asks to review marked requests or says "clear my yeses" |
 
 *From cqstack, 24 Dec 2026. Every rule in here comes from a real mistake.*

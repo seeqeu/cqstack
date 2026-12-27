@@ -41,4 +41,5 @@ Fill this in as you go. When something goes wrong twice, add a line here with th
 
 ## approvals
 
-- A ticked line was acted on before [Owner] said go in chat, or after the thing it names had changed
+- An action went ahead without [Owner] approving that exact action and current version in chat
+- A scheduled task removed a line, or the lead removed one without a verified result or an explicit refusal in chat
