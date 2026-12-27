@@ -1,13 +1,13 @@
 ---
 name: needs-your-yes
-description: Adds asks to [Owner]'s approval list, Inbox/Needs Your Yes.md, with a tested script. Use when a scheduled task or a chat has something that needs [Owner]'s yes, and when [Owner] says "clear my yeses".
+description: Adds requests to the approval list for scheduled tasks or chats. For "clear my yeses", use the approvals playbook instead.
 ---
 
 # Needs Your Yes
 
-[Owner] clears one list of asks on their phone: `Inbox/Needs Your Yes.md` in HQ. This skill is the only way to add to it. The script below does the adding and the checking, so no task carries its own copy of the steps.
+Use this skill only to add requests to `Inbox/Needs Your Yes.md`. To review existing items in Claude Code or Codex, follow the [approvals playbook](../cq-mode/playbooks/approvals.md).
 
-**Status:** tested. The self-test in the script runs 16 checks. Paths and ids for every task: [[Settings]].
+**Status:** tested. The self-test in the script runs 19 checks. Paths and ids for every task: [[Settings]].
 
 ## What an ask is
 
@@ -18,7 +18,8 @@ One line: the date ([City]), who is asking, the ask in plain words, and what hap
 ## Steps
 
 1. Write your asks to a file, `asks.json`, as a list:
-   `[{"date": "YYYY-MM-DD", "who": "Weekly review", "ask": "...", "if_yes": "..."}]`
+   `[{"date": "YYYY-MM-DD", "who": "Weekly review", "ask": "...", "if_yes": "...", "version": "..."}]`
+   `version` says which one the approval is for: a commit, a saved time or a version code. Leave it out only when nothing could change
 2. Get the note as a file and keep the version the read gives.
    - Cloud: `read_resource` on the note with `?as=file`.
    - Mac: use the file in the vault.
@@ -34,9 +35,10 @@ One line: the date ([City]), who is asking, the ask in plain words, and what hap
 ## Limits
 
 - At most 3 asks a run, unless the task's prompt sets its own number with `--max` (Email drafts uses 7). The script refuses more than the number it is given.
-- A tick in the note is not a yes. No task acts on a tick. [Owner] clears ticked asks with Claude in chat.
-- A yes covers exactly what the line names, as it was when the line was added. If that thing changed since (a draft edited, a branch with new commits), show [Owner] the new version and ask again before acting ([Owner], stage 3 of the 21 Dec 2026 stack clean-up).
-- Never tick, change, move or remove a line. Never file, move or rename the note.
+- Adding or ticking a request grants no permission to act. [Owner] approves in chat, as the approvals playbook sets out.
+- While adding requests, never tick, change, move or remove a line. Never file, move or rename the note.
+- If a request is already on the list, even if ticked, skip it before preparing the input. The script only checks for duplicates among unticked requests.
+- On the Mac, compare the latest note with the version read in step 2 before saving. If it changed, start again from the latest version. Never knowingly overwrite a concurrent edit.
 - If the note is not there, do not make it. Say so.
 
 ## The script
@@ -51,7 +53,8 @@ Use:  python3 queue_add.py NOTE_IN NOTE_OUT ASKS_JSON [--max N]
       python3 queue_add.py --selftest
 
 ASKS_JSON is a file holding a list of objects:
-  {"date": "YYYY-MM-DD", "who": "Weekly review", "ask": "...", "if_yes": "..."}
+  {"date": "YYYY-MM-DD", "who": "Weekly review", "ask": "...", "if_yes": "...", "version": "..."}
+"version" is optional: which one the yes is for.
 
 Exit 0: NOTE_OUT written with new lines.  Exit 3: nothing new, NOTE_OUT not written.
 Exit 2: refused, NOTE_OUT not written. The reason is printed.
@@ -81,9 +84,13 @@ def build_line(a):
             raise Refuse("'%s' holds the separator dot" % k)
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a["date"].strip()):
         raise Refuse("date is not YYYY-MM-DD")
-    return "- [ ] " + SEP.join(
-        [a["date"].strip(), a["who"].strip(), a["ask"].strip(), "If yes: " + a["if_yes"].strip()]
-    )
+    parts = [a["date"].strip(), a["who"].strip(), a["ask"].strip(), "If yes: " + a["if_yes"].strip()]
+    v = a.get("version")
+    if v is not None:
+        if not isinstance(v, str) or not v.strip() or any(c in v for c in ("\n", "\r", "\u00b7") + DASHES):
+            raise Refuse("'version' is empty or holds a character it can't")
+        parts[-1] += " (version: " + v.strip() + ")"
+    return "- [ ] " + SEP.join(parts)
 
 
 def key_of(line):
@@ -185,6 +192,11 @@ def selftest():
     refused(base, [ask] * 4, "more asks than the limit is refused")
     out5, new5 = add(base, [ask, dict(ask, who="inbox filing")])
     ok(len(new5) == 1, "the same ask twice in one call is added once")
+    out6, new6 = add(base, [dict(ask, version="saved 9:40 am, 22 Dec")])
+    ok(new6[0].endswith("(version: saved 9:40 am, 22 Dec)") and new6[0].count(SEP) == 3, "the version is kept on the line")
+    out7, new7 = add(out6, [ask])
+    ok(new7 == [], "the same ask with no version is still a repeat")
+    refused(base, [dict(ask, version="a\nb")], "a broken version is refused")
     print("selftest passed: %d checks" % n)
 
 

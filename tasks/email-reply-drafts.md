@@ -11,7 +11,7 @@ WHY THIS EXISTS
 
 STEP 1: READ THE RULES
 - Read HQ/AGENTS.md. Follow its Safety section and the voice skill's recipe for writing as [Owner].
-- Read the approval note. Any email that already has an unticked "Email drafts" line there has been handled: skip it.
+- Check the approval note and skip any email that already has an "Email drafts" line, whether it’s ticked or not.
 
 STEP 2: FIND MAIL THAT NEEDS A REPLY
 - Search the Inbox for mail received in the last 26 hours.
@@ -30,7 +30,7 @@ STEP 3: WRITE THE DRAFT
 
 STEP 4: ASKS FOR [Owner]
 - One line for each draft, and one line for each email skipped under the "put one line on the list" rule. At most 7 a run.
-- For a draft, the ask is "Send the reply to <sender's name> about <the topic in a few words>?" and If yes is "Claude sends the draft saved in your Drafts folder at <time, date>, unchanged. If it changed since, Claude shows you and asks again".
+- For a draft, the ask is "Send the reply to <sender's name> about <the topic in a few words>?" and If yes is "The draft saved at <time, date> needs your explicit approval in chat before sending. Any change requires fresh approval".
 - Topic only. No email contents, amounts, addresses, phone numbers, secrets or account numbers.
 - Add them with the needs-your-yes skill, exactly as its steps say, with --max 7 and "Email drafts" as who is asking.
 
