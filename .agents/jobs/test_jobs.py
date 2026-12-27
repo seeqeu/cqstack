@@ -1,5 +1,6 @@
 """Run: python3 test_jobs.py    A pretend AI and a pretend HQ. Nothing real is read or written."""
 import datetime, glob, json, os, re, shutil, subprocess, sys, tempfile, time, unittest
+for k in ("HQ_HANDOFF", "HQ_HANDOFF_COPY"): os.environ.pop(k, None)      # Codex may run this inside a round, and a round never starts another
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAKE = '''#!/usr/bin/env python3
