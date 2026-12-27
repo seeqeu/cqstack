@@ -4,7 +4,7 @@
 
 # What's wrong
 
-The roles record lists every job as its own flat entry, one after another, with no grouping. Four years at Northwind reads as two unrelated jobs rather than a promotion.
+The roles record lists every job as its own flat entry, one after another, with no grouping. Nearly four years at Northwind reads as two unrelated jobs rather than a promotion.
 
 # Fix
 

@@ -1,6 +1,6 @@
 # Employment contract - Southbank Bank (extract)
 
-**Type:** contract · **Signed:** 3 Jul 2024
+**Type:** contract · **Signed:** 6 Mar 2023
 
 ## 12. Pay
 Fixed pay is reviewed each year in October.
