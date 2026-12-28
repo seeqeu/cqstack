@@ -91,7 +91,7 @@ Not everything gets fixed. Otherwise it never ends.
 | Fix now | Happens in normal use, or is silent and serious | Reproduced as a failing test, fixed at the cause and checked again |
 | Later | Needs a few unusual things at once, or is easy to see and undo | Goes on a list of known limits |
 
-If the same part fails three rounds in a row, stop patching it. Take it out, make it simpler or live with the limit. And if a check failed, went out of date or couldn't run, it stays open and gets reported.
+If two versions in a row fail their checks, stop patching. Take the clever part out, make it simpler, live with the limit or ask. The script counts by project, so renaming the note doesn't start the count again. And if a check failed, went out of date or couldn't run, it stays open and gets reported.
 
 ## What the tests showed
 
