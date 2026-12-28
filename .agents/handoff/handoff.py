@@ -15,8 +15,8 @@ The limits live here, not in the skill, so they don't depend on anyone rememberi
     this script never writes over a note. The one thing it writes in HQ is the answer, at the end of the handoff note (26 Dec 2026)
   - the answer lists the commands that ran, taken from the tool's own log and not from what the answer claims
   - every note quotes what [Owner] wants, and the answer starts by checking against it (24 Dec 2026)
-There is no limit on rounds while they find things worth fixing now. It stops when only rare things are left,
-and it says "stop patching" when the same part comes back three rounds running.
+It stops when only rare things are left. When two versions of the same job fail running, it says so and says to make it
+simpler or ask, whatever the notes are called ([Owner], 29 Dec 2026).
 """
 import datetime, fcntl, hashlib, json, os, re, shlex, shutil, signal, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -104,16 +104,17 @@ def files():
             except OSError: continue
     return out
 
-def verdict(said, clear, past, bad=""):
-    """Adds this round to the tally and says what to do next. `past` is the list of earlier rounds for this note."""
+def verdict(said, clear, past, bad="", code=""):
+    """Adds this round to the tally and says what to do next. `past` is the list of earlier rounds on this job."""
     found = [(k.upper(), " ".join(p.lower().split())) for k, p in re.findall(r"(?im)^[\s*_>`-]*(FIX NOW|LATER)[\s*_`]*\|[\s*_`]*([^|\n]+?)[\s*_`]*\|", said)]
     if bad or not said: return "NEXT: this round didn't finish, so it doesn't count and the check is still open. Run it again."
-    now = sorted({p for k, p in found if k == "FIX NOW"}); later = sorted({p for k, p in found if k == "LATER"} - set(now)); past.append({"now": now, "later": later})
+    now = sorted({p for k, p in found if k == "FIX NOW"}); later = sorted({p for k, p in found if k == "LATER"} - set(now)); past.append({"now": now, "later": later, "code": code})
     tally = "FIX NOW by round: " + ", ".join(str(len(q["now"])) for q in past) + (". This round: " + ", ".join(now) if now else "") + "\n"
     if clear and not now: return tally + "NEXT: stop here. Put anything marked LATER on the known limits list, try it for real, then tell [Owner]."
     if clear or not now: return tally + "NEXT: the answer doesn't agree with itself (a must fix with no FIX NOW line, or the other way round). Read it and decide by the FIX NOW rule."
-    stuck = [p for p in now if len(past) > 2 and all(p in q["now"] for q in past[-3:])]
-    if stuck: return tally + "NEXT: STOP PATCHING %s. It has come back three rounds running. Take it out, make it simpler, or accept a known limit. Don't add another rule." % ", ".join(stuck)
+    failed = {}      # each version once, however many checks it had, back to the last one that passed
+    for n, q in enumerate(past): failed[q.get("code") or n] = failed.get(q.get("code") or n, False) or bool(q["now"])
+    if len(failed) > 1 and all(list(failed.values())[-2:]): return tally + "NEXT: STOP PATCHING. Two versions running have failed. Take the clever part out, make it simpler, accept a known limit, or ask [Owner] in one line. Don't add another rule."
     return tally + "NEXT: make each FIX NOW happen first, as a failing test. Fix the cause, then run the same note again."
 
 def codex_rules(reads=None, copy=None, box=None):
@@ -271,7 +272,7 @@ def main():
         if not seen_by.group(1).lower().startswith("none") and seen_by.group(1) != what: stop("the fresh reviewer checked %s and this copy is %s. Something changed since. Have the fresh reviewer check this version first, then update the note." % (seen_by.group(1), what))
     root = json.load(open(os.path.join(os.path.dirname(copy), "before.json")))["root"] if copy else ""
     before = {} if dc else files()
-    pf = os.path.join(job, "parts.json"); parts = json.load(open(pf)) if os.path.exists(pf) else {}; past = parts.setdefault(key, []); seen = sorted({x for q in past for x in q["now"] + q["later"]})
+    pf = os.path.join(job, "parts.json"); parts = json.load(open(pf)) if os.path.exists(pf) else {}; past = parts.setdefault("job:" + root if root else key, []); seen = sorted({x for q in past for x in q["now"] + q["later"]})
     if not copy and re.search(r"/review-[^/\s`]+/[^\s`]", text): stop("the note names a build copy. Add --copy and that folder, or the checker can't open it.")
     box = os.path.realpath(tempfile.mkdtemp(prefix="handoff-")) if to == "codex" else None
     for d in ("tmp", "out") if box else (): os.mkdir(os.path.join(box, d))
@@ -353,7 +354,7 @@ def main():
     if clear and not old and now == raw and not re.search(r"(?im)^[\s*_>`-]*FIX NOW[\s*_`]*\|", said): clean[key + " " + to] = code; save_state(cf, clean)
     print(block.strip())
     if pending: stop(pending)
-    print("\n" + verdict(said, clear, past, bad))
+    print("\n" + verdict(said, clear, past, bad, what))
     save_state(pf, parts)
     sys.exit(1 if bad or not said or old else 0)
 if __name__ == "__main__": main()

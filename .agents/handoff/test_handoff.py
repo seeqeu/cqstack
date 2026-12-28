@@ -57,6 +57,11 @@ class Base(unittest.TestCase):
 W = "open(hq + '/%s', 'w').write(%r)"
 class Edits(Base):
     """Someone else is working in HQ while a round runs."""
+    def test_two_failed_versions_running_say_stop(self):
+        import importlib.util, os; q = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(os.path.abspath(__file__)), "handoff.py")); h = importlib.util.module_from_spec(q); q.loader.exec_module(h)
+        def run(*rounds): past = []; return ["STOP PATCHING" in h.verdict("FIX NOW | %s | x" % part if part else "all good", not part, past, "", code) for part, code in rounds]
+        self.assertEqual(run(("Buys", "v1"), ("Super", "v2")), [False, True])      # the names never have to match
+        self.assertEqual(run(("Buys", "v1"), ("Super", "v1"), ("", "v2"), ("Buys", "v3")), [False] * 4)      # two halves of one version count once, and a pass starts again
     def test_an_edit_to_the_rules_stays(self):
         for to in ("codex", "claude"):
             self.go(to, meanwhile=W % ("AGENTS.md", "rules v2, by another chat\n")); self.assertEqual(self.get("AGENTS.md"), "rules v2, by another chat\n"); self.assertIn("AGENTS.md", self.get("System/Handoffs/n.md").split("by anyone:")[-1]); self.put("AGENTS.md", "rules v1\n")
