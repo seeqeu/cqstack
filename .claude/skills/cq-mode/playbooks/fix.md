@@ -8,7 +8,7 @@
 4. Fix the cause, not the symptom. The smallest fix the evidence supports
 5. Run the same check that showed it broken. It passes now (done means run)
 6. Sort what else you find. Fix now: it will happen in normal use, or it's silent and serious (money, lost data, privacy). Everything else goes on a known limits list
-7. Stop when nothing is left to fix now. Same part broken three times: take it out or make it simpler, don't patch it again. Full rules: the `handoff` skill, "How we fix things and when we stop"
+7. Stop when nothing is left to fix now. Two versions failed in a row: take the clever part out or make it simpler, don't patch it again. Full rules: the `handoff` skill, "How we fix things and when we stop"
 8. If the same thing has broken before, make the fix a script or a check, not a note (enforced beats written)
 
 **never:** "Should be fixed now" without a run. A fix for a cause you guessed. Retrying the same failing thing a third time
