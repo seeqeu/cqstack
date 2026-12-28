@@ -272,7 +272,7 @@ def main():
         if not seen_by.group(1).lower().startswith("none") and seen_by.group(1) != what: stop("the fresh reviewer checked %s and this copy is %s. Something changed since. Have the fresh reviewer check this version first, then update the note." % (seen_by.group(1), what))
     root = json.load(open(os.path.join(os.path.dirname(copy), "before.json")))["root"] if copy else ""
     before = {} if dc else files()
-    pf = os.path.join(job, "parts.json"); parts = json.load(open(pf)) if os.path.exists(pf) else {}; past = parts.setdefault("job:" + root if root else key, []); seen = sorted({x for q in past for x in q["now"] + q["later"]})
+    pf = os.path.join(STATE, "parts.json"); who = "job:" + root if root else key; past = (json.load(open(pf)) if os.path.exists(pf) else {}).get(who, []); had = len(past); seen = sorted({x for q in past for x in q["now"] + q["later"]})
     if not copy and re.search(r"/review-[^/\s`]+/[^\s`]", text): stop("the note names a build copy. Add --copy and that folder, or the checker can't open it.")
     box = os.path.realpath(tempfile.mkdtemp(prefix="handoff-")) if to == "codex" else None
     for d in ("tmp", "out") if box else (): os.mkdir(os.path.join(box, d))
@@ -354,7 +354,9 @@ def main():
     if clear and not old and now == raw and not re.search(r"(?im)^[\s*_>`-]*FIX NOW[\s*_`]*\|", said): clean[key + " " + to] = code; save_state(cf, clean)
     print(block.strip())
     if pending: stop(pending)
-    print("\n" + verdict(said, clear, past, bad, what))
-    save_state(pf, parts)
+    print("\n" + verdict(said, clear, past, bad, what or code))
+    if len(past) > had:      # every note about one project shares this count, and two can finish at once
+        with open(os.path.join(STATE, "parts.lock"), "a") as gate:
+            fcntl.flock(gate, fcntl.LOCK_EX); parts = json.load(open(pf)) if os.path.exists(pf) else {}; parts.setdefault(who, []).append(past[-1]); save_state(pf, parts)
     sys.exit(1 if bad or not said or old else 0)
 if __name__ == "__main__": main()

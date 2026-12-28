@@ -57,6 +57,12 @@ class Base(unittest.TestCase):
 W = "open(hq + '/%s', 'w').write(%r)"
 class Edits(Base):
     """Someone else is working in HQ while a round runs."""
+    def test_a_new_note_name_keeps_the_count(self):
+        import shutil; bad = "Against what [Owner] asked for: no.\nFIX NOW | A | b\nMust fix: A"; self.assertNotIn("STOP PATCHING", self.go("codex", "--copy", self.copy(), FAKE_SAID=bad).stdout); os.rename(self.hq + "/System/Handoffs/n.md", self.d + "/old.md")
+        shutil.copy(self.d + "/old.md", self.hq + "/System/Handoffs/other.md"); open(self.d + "/app/x.py", "w").write("2\n"); r = subprocess.run([sys.executable, "-B", SCRATCH, "make", self.d + "/app"], capture_output=True, text=True); c = os.path.realpath(r.stdout.splitlines()[0]); code = subprocess.run([sys.executable, "-B", SCRATCH, "code", c], capture_output=True, text=True).stdout.strip()
+        import re; f = self.hq + "/System/Handoffs/other.md"; s = re.sub(r"Fresh reviewer checked: .*", "Fresh reviewer checked: " + code, open(f).read()); s = s.split("# Round 1")[0]; open(f, "w").write(s); r = subprocess.run([sys.executable, "-B", self.hq + "/.agents/handoff/handoff.py", "codex", "System/Handoffs/other.md", "--copy", c], env={**self.env, "FAKE_MEANWHILE": "", "FAKE_DO": "", "FAKE_SAID": bad}, capture_output=True, text=True); self.assertIn("STOP PATCHING", r.stdout, r.stdout + r.stderr)
+    def test_two_checkers_on_one_version_count_once(self):
+        bad = "Against what [Owner] asked for: no.\nFIX NOW | A | b\nMust fix: A"; self.go(FAKE_SAID=bad); self.assertNotIn("STOP PATCHING", self.go(FAKE_SAID=bad).stdout)
     def test_two_failed_versions_running_say_stop(self):
         import importlib.util, os; q = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(os.path.abspath(__file__)), "handoff.py")); h = importlib.util.module_from_spec(q); q.loader.exec_module(h)
         def run(*rounds): past = []; return ["STOP PATCHING" in h.verdict("FIX NOW | %s | x" % part if part else "all good", not part, past, "", code) for part, code in rounds]
