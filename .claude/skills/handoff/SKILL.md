@@ -42,6 +42,14 @@ From a look back at all 75 rounds, 24 Dec 2026. In one job Codex said "yes, this
 - **LATER:** it takes several unusual things at once, or the person would see it and could undo it. It goes on a known limits list. It isn't fixed, and it doesn't cause another round
 - The lead or the checker can change a finding's priority, but only with evidence: a test, a run, or the line of code. Nobody wins by insisting. If neither can prove it, it's LATER
 
+**Keep it cheap**
+
+- Start with the simplest version that's right. If the app would have to guess what someone meant, show the number and ask instead
+- One helper at a time, unless [Owner] asks for more. Check a piece once, when it's finished, not after every small fix
+- While fixing, run only the tests for what changed. Run everything once, at the end
+- Pieces that ship together get joined first, then checked as one
+- Only message [Owner] when something changed for them
+
 **Then fix it once**
 
 1. Make it happen first, as a failing test
@@ -53,7 +61,7 @@ From a look back at all 75 rounds, 24 Dec 2026. In one job Codex said "yes, this
 **Know when to stop**
 
 - **Nothing left under FIX NOW:** stop. Try it for real, then tell [Owner], with the known limits
-- **Same part three rounds running:** the script says STOP PATCHING. Take it out, make it simpler, or accept a known limit. If that's a real trade-off for [Owner], give them the choice in one line
+- **Two versions running fail:** the script says STOP PATCHING, and it counts by project, so a new note name doesn't reset it. Take the clever part out, make it simpler, accept a known limit, or ask [Owner] in one line
 - **A plan:** done when the next piece is safe to start. Build the smallest useful piece and check the real code. Odd cases found on paper become tests
 - **Longer two rounds running** (plan or code, with nothing new it can do): cut it back before the next round
 
