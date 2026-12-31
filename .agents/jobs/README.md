@@ -15,7 +15,7 @@ A job that runs by itself, checks its own work, and can't change anything. Needs
 2. Have something call `due.py` every 15 minutes. On a Mac or Linux, `crontab -e` and this line, with your own path:
    `*/15 * * * * /usr/bin/python3 /path/to/your/folder/.agents/jobs/due.py`
 
-It runs once per slot, catches up if the computer was asleep, tries twice at most, and tells you on screen if it gives up. I run mine from a small Mac app, not cron, so cron is untested here. On a Mac, a timer may not be allowed to read a folder inside iCloud or OneDrive. If so, keep this `jobs` folder somewhere else and set `hq` in `config.json` to your notes folder.
+It runs once per slot, catches up if the computer was asleep, tries twice at most, and tells you on screen if it gives up. I run mine from a small Mac app, not cron, so cron is untested here. On a Mac, a timer may not be allowed to read a folder inside iCloud or OneDrive. A normal folder such as `~/HQ` avoids that. If yours has to stay in a cloud drive, keep this `jobs` folder somewhere else and set `hq` in `config.json` to your notes folder.
 
 If your git history is kept somewhere the notes folder doesn't point to, set `HQ_GIT` to it. If something syncs your notes and keeps a log, put its path in `config.json` as `sync_log`.
 

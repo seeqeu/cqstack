@@ -2,7 +2,7 @@ Run the fortnightly Upgrade Lab for [Owner]'s HQ crew, on [Owner]'s computer. Th
 
 WHERE THINGS ARE
 - The vault: [Settings: HQ on the computer]. It is the live copy of every note and of the crew.
-- Git history is outside the cloud folder: [Settings: HQ git history]. Never put a .git folder inside a cloud folder.
+- Git history: [Settings: HQ git history]. Never put a .git folder inside a cloud folder.
 - Read HQ/AGENTS.md first. Follow its note format and safety rules.
 - If you cannot reach the computer's shell or the vault, stop and say exactly what failed. Do not fall back to a cloud-only run.
 - Check free disk space first. Stop below 20 GB free.

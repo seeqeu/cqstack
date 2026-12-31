@@ -7,7 +7,7 @@ description: Adds requests to the approval list for scheduled tasks or chats. Fo
 
 Use this skill only to add requests to `Inbox/Needs Your Yes.md`. To review existing items in Claude Code or Codex, follow the [approvals playbook](../cq-mode/playbooks/approvals.md).
 
-**Status:** tested. The self-test in the script runs 19 checks. Paths and ids for every task: [[Settings]].
+**Status:** tested. The self-test in the script runs 39 checks. Paths and ids for every task: [[Settings]].
 
 ## What an ask is
 
@@ -21,13 +21,14 @@ One line: the date ([City]), who is asking, the ask in plain words, and what hap
    `[{"date": "YYYY-MM-DD", "who": "Weekly review", "ask": "...", "if_yes": "...", "version": "..."}]`
    `version` says which one the approval is for: a commit, a saved time or a version code. Leave it out only when nothing could change
 2. Get the note as a file and keep the version the read gives.
-   - Cloud: `read_resource` on the note with `?as=file`.
+   - From GitHub (a cloud task with a clone): pull, then copy the note to `/tmp/note.md`. Do every step in `/tmp`, never in the clone.
+   - Cloud, through a drive connector: `read_resource` on the note with `?as=file`.
    - Mac: use the file in the vault.
-3. Get the script. It lives in this file, in the code block under "The script". Read this file as a file (`?as=file` in the cloud), then save the block:
+3. Get the script. It lives in this file, in the code block under "The script". Read this file as a file (`?as=file` through a drive connector), then save the block:
    `python3 -c "import re,sys;t=open(sys.argv[1],encoding='utf-8').read();open('queue_add.py','w',encoding='utf-8').write(re.search(r'~~~python\\n(.*?)\\n~~~',t,re.S).group(1)+'\\n')" SKILL.md`
 4. Run `python3 queue_add.py --selftest`. If it does not say "selftest passed", stop and say so.
 5. Run `python3 queue_add.py note.md note-new.md asks.json`.
-   - Exit 0: save `note-new.md` over the note. Cloud: upload by file reference with `conflictBehavior` replace and `ifVersion` set to the version from step 2. If the save is refused because the note changed, go back to step 2 one time.
+   - Exit 0: save `note-new.md` over the note. From GitHub: from the top of the clone, run `python3 .agents/tasks/save_note.py add /tmp/note-new.md "Inbox/Needs Your Yes.md" /tmp/note.md`. Exit 4 means the note changed, so go back to step 2 one time. Cloud, through a drive connector: upload by file reference with `conflictBehavior` replace and `ifVersion` set to the version from step 2. If the save is refused because the note changed, go back to step 2 one time.
    - Exit 3: every ask is already there. Save nothing.
    - Exit 2: the script refused. Save nothing and report the reason it printed.
 6. Say in your finish message how many asks you added.
@@ -131,16 +132,18 @@ def add(note, asks, max_lines=MAX_DEFAULT):
         new.append(line)
     if not new:
         return None, []
-    head = lines[:foot]
+    # keep every old blank line, because save_note.py checks blank ones too. An empty list has two or more
+    head, gap = lines[:foot], []
     while head and not head[-1].strip():
-        head.pop()
-    out = head + new + [""] + lines[foot:]
+        gap.insert(0, head.pop())
+    if key_of(head[-1]):
+        out = head + new + (gap or [""]) + lines[foot:]
+    else:
+        out = head + (gap[:1] or [""]) + new + (gap[1:] or [""]) + lines[foot:]
     result = "\n".join(out)
     # proof: every old line is still there, in order, and the file only grew
     it = iter(out)
     for old in lines:
-        if not old.strip():
-            continue
         for cand in it:
             if cand == old:
                 break
@@ -197,6 +200,13 @@ def selftest():
     out7, new7 = add(out6, [ask])
     ok(new7 == [], "the same ask with no version is still a repeat")
     refused(base, [dict(ask, version="a\nb")], "a broken version is refused")
+    for blanks in (0, 1, 2, 3, 4):
+        for kept in ("", "- [ ] 2026-12-21 \u00b7 Claude \u00b7 Old one \u00b7 If yes: gone\n"):
+            bare = "# Needs Your Yes\n\n# Open\n" + ("\n" + kept if kept else "") + "\n" * blanks + foot + "\n"
+            grown = add(bare, [ask])[0]
+            left = iter(grown.split("\n"))
+            ok(all(l in left for l in bare.split("\n")), "every old line kept, blank ones too")
+            ok("\n\n- [ ]" in grown and "gets filed\n\n" in grown, "a blank line sits either side of the asks")
     print("selftest passed: %d checks" % n)
 
 

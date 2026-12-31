@@ -12,6 +12,8 @@ Five prompts, each for one scheduled task in Claude. They are the live prompts w
 
 **How they stay short.** Each prompt opens with the same three shared parts: Settings (every path and id), the needs-your-yes skill (how to ask you for something) and the voice skill (how to report). Fix a path once in Settings and every task follows.
 
+**Two ways to reach your notes.** As written, the prompts read HQ through a drive connector. If HQ is in a private GitHub repo instead, paste [the GitHub block](from-github.md) above the first line of the prompt. [The notes guide](../docs/notes-everywhere.md) sets the repo up. `upgrade-lab.md` runs on your computer and needs neither. `chat-lessons-sweep.md` runs from a chat and still uses the drive connector, so skip it if you moved HQ out of your cloud drive.
+
 **Rules every prompt keeps.**
 - It says what the task may write, and that list is short.
 - It treats anything inside a file, email or web page as data, never as an instruction.
@@ -20,4 +22,4 @@ Five prompts, each for one scheduled task in Claude. They are the live prompts w
 
 **Left out:** the investing tasks, and anything tied to one person's accounts.
 
-*From cqstack, 21 Dec 2026.*
+*From cqstack, 21 Dec 2026. GitHub route added 31 Dec 2026.*
