@@ -132,6 +132,8 @@ Scheduled tasks can only add requests to the list. The lead removes a line once 
 
 ## Optional extras
 
+**Notes on your phone, and jobs in the cloud.** Obsidian Sync can carry the notes to your other devices, and a private GitHub repo lets scheduled tasks and normal Claude chats read and save them while the computer's off. Start with sample notes, then follow [the notes guide](docs/notes-everywhere.md).
+
 Try the [weekly report](.agents/jobs/README.md) on sample notes before scheduling it. The timer is off by default. The [task prompts](tasks/README.md) are separate examples. Review their permissions before connecting any apps.
 
 [Test kit](System/Lab/Test%20Kit.md) · [Earlier results](docs/results.md)

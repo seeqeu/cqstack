@@ -33,7 +33,7 @@ Turn a fresh copy of cqstack into someone's own setup in about ten minutes. Ever
 | **5** | Which spelling: Australian, British or US? | "How to talk" | guess from their own messages |
 | **6** | Paste 10 to 20 messages you've actually sent, from any chat. Or skip | voice skill rules | plain, friendly, no emoji |
 | **7** | Any folder the crew must never open? | "Off-limits" | none |
-| **8** | Where do your notes live? This folder only, or a cloud drive too (OneDrive, iCloud, Google Drive)? | "Where things live", `System/Settings.md` | this folder only |
+| **8** | Want your notes on your phone, or jobs that run in the cloud? If so, point at `docs/notes-everywhere.md`. Also ask which cloud drive holds their documents, if any | "Where things live", `System/Settings.md` | this computer only |
 | **9** | Mac or PC? | "Who this is for" | ask the system |
 | **10** | Want the weekly jobs now or later? | nothing yet: point at `tasks/README.md` | later |
 
@@ -51,7 +51,7 @@ If they paste messages for question 6:
 - Ask for passwords, account numbers or anything that belongs in `Private/`
 - Guess an employer or city they didn't give
 - Fill a blank with something that sounds like the original owner of cqstack
-- Turn on scheduled tasks. That's a separate step, with their yes
+- Turn on scheduled tasks, a sync or a GitHub repo. Those are separate steps, each with their yes
 - Touch anything in `System/Lab/fixtures/`
 - Add a deny rule or change `.claude/settings.json` without saying so in the reply. Adding their off-limits folder to the deny list is good, just say you did it. Never add `Private/`: any deny rule on it also stops the crew filing a secret into it. The rulebook and `.gitignore` protect it instead
 

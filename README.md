@@ -18,7 +18,7 @@ So i stopped writing prompts and built a system instead.
 
 The whole point is a better answer to whatever gets asked. Everything else is how it gets there: two agents that share one memory, learn from the same corrections and double check each other.
 
-cqstack is that system with my life taken out. Not selling anything. Take it, gut it, make it yours.
+So cqstack is that system, with my life taken out. Not selling anything. Take it, gut it, make it yours.
 
 [Set it up](START%20HERE.md) · [See what was tested](docs/review.md) · [Known limits](#known-limits)
 
@@ -156,10 +156,17 @@ AGENTS.md                 the rulebook both agents read
 .agents/handoff/          runs the second check
 .agents/review/           makes and compares review copies
 .agents/jobs/             a small runner for timed jobs, off by default
+.agents/tasks/            saves a note to GitHub from a cloud job
 tasks/                    prompts for jobs that can run while i'm out
 System/                   decisions, findings, handoffs and the test kit
 Inbox/Needs Your Yes.md   requests waiting for a yes
 ```
+
+## Notes on a phone, and jobs in the cloud
+
+I used to keep all this in a cloud drive. Pain in the arse. Now the notes sit in a normal folder on my Mac, Obsidian Sync gets them on my phone, and a private GitHub repo lets jobs work on them while i'm out. Normal Claude chats can read and save them too. Documents and media stayed in the cloud drive.
+
+You don't need any of it to start. [The notes guide](docs/notes-everywhere.md) has the steps, what to leave out and where it falls short.
 
 ## Install
 
@@ -189,6 +196,7 @@ Both agents need to work in that same folder, with their hooks trusted, or the l
 - When Claude Code is the second checker it reads the code but can't run it.
 - Codex's reviewing roles are told to read only. That's an instruction, not a lock.
 - Usage limits and missing permissions can leave a check open.
+- Obsidian Sync and GitHub don't talk to each other. Something on the computer has to carry notes between them, and the script i use for that isn't in here.
 - Built and tested on a Mac. An earlier version was scored in Cursor, but the full review process hasn't been tested there.
 
 ## About

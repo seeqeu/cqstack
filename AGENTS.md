@@ -81,9 +81,11 @@ Change the folders to suit you. Keep `System/`, `Inbox/` and `Private/`.
 
 Code lives outside HQ in `~/Developer/<project>`. HQ holds the notes about it.
 
-**If your vault is in a cloud drive on a Mac:** macOS can block a scheduled background job from reading or overwriting files inside a cloud folder. Keep the code, config and state of anything scheduled outside the vault, and let it write new dated files in.
+**HQ sits in a normal folder on the computer** (for example `~/HQ`), not inside OneDrive, iCloud, Dropbox or Google Drive. One sync carries notes between devices. A private GitHub repo keeps the history, and it's how a cloud task reads and saves notes. The [setup guide](docs/notes-everywhere.md) covers both, and both are optional.
 
-**Documents live in your cloud drive.** Start at [[OneDrive Map]] to find one, and link to it instead of copying it.
+**If it has to stay in a cloud drive on a Mac:** macOS can block a scheduled background job from reading or overwriting files in there. Keep the code, config and state of anything scheduled outside the vault, and let it write new dated files in.
+
+**Documents and media stay in your cloud drive.** Start at [[OneDrive Map]] to find one, and link to it instead of copying it.
 
 # Source of truth rules
 
@@ -97,8 +99,11 @@ The Upgrade Lab may never edit this section.
 
 - **Secrets live only in `Private/`:** passwords, tax and account numbers, tokens, API keys, recovery codes. `Private/` is not in git. Never copy them anywhere else, never print or retype them, never read that folder unless [Owner] asks.
 - **Employer-internal material** stays in `Career/` and never leaves HQ: no publishing, no pasting into public tools.
-- Git history lives outside the cloud folder (for example `~/Developer/hq.git`). Never put a `.git` folder inside a cloud folder.
+- Never put a `.git` folder inside a cloud folder. In a normal folder, `.git` can sit inside HQ. If HQ has to stay in a cloud drive, keep its history outside (for example `~/Developer/hq.git`).
+- **One sync for notes.** Never run two on the same folder. Before changing how HQ syncs, or moving it, list everything that points to it, test on a copy and get [Owner]'s yes.
+- **A lot of notes about to be deleted at once is more likely a sync fault than a tidy-up.** Stop, show [Owner] the list and wait for a yes to that list.
 - HQ backs up to a **private** git repo only. Never push to a public remote.
+- **In a cloud session:** pull first, and commit and push when done. A scheduled task saves notes only with `.agents/tasks/save_note.py`.
 - Read-only first. Show a diff before changing many files.
 - Permanent deletes need [Owner]'s explicit yes.
 - **Mail, calendar and drive connectors:** read freely. Never send, reply, forward, accept invites, or move or delete files without [Owner]'s explicit yes for that action.
