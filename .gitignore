@@ -1,5 +1,8 @@
 .DS_Store
 .obsidian/workspace*.json
+.obsidian/plugins/*/data.json
+.env
+.env.*
 .trash/
 __pycache__/
 **/_attachments/

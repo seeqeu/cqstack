@@ -19,7 +19,7 @@ need = [".codex/note_checks.py", ".agents/review/python_check.py", ".agents/guar
         ".claude/hooks/session_start.py", ".claude/hooks/loop_trigger.py", ".claude/hooks/checks_first.py", ".agents/handoff/handoff.py",
         ".agents/handoff/closed.py", ".agents/handoff/planted_fault.py", "AGENTS.md", "CLAUDE.md", ".agents/guards/send_policy.py", ".cursor/hooks.json", ".cursor/hooks/guard.py", ".claude/settings.json", ".claude/agents/chief-of-staff.md", ".claude/skills/cq-mode/SKILL.md",
         ".claude/skills/needs-your-yes/SKILL.md", ".claude/skills/cq-setup/SKILL.md", ".claude/hooks/house_rules.py", ".claude/hooks/send_guard.py", ".claude/lab/score.py",
-        "System/Lab/Test Kit.md", "Inbox/Needs Your Yes.md"]
+        "System/Lab/Test Kit.md", "Inbox/Needs Your Yes.md", ".agents/tasks/save_note.py"]
 missing = [n for n in need if not os.path.exists(os.path.join(ROOT, n))]
 line(not missing, "the core files are here", "missing: " + ", ".join(missing) + ". copy the whole folder again, hidden .claude, .agents and .cursor folders included")
 if not missing:
@@ -124,6 +124,7 @@ if not missing:
     line("agent" not in subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks/loop_trigger.py")], input=json.dumps({"prompt": "<agent-message from='x'>full loop on this</agent-message>"}), text=True, capture_output=True).stdout, "messages from agents don't set it off")
     line(subprocess.run([sys.executable, "-B", "-W", "ignore", os.path.join(ROOT, ".agents/jobs/test_jobs.py"), "T.test_a_good_one", "T.test_something_private_never_reaches_hq", "Handoff"], capture_output=True).returncode == 0, "the timed job runner and the handoff pass their quick tests")
     line(subprocess.run([sys.executable, "-B", "-W", "ignore", os.path.join(ROOT, ".agents/review/test_scratch.py")], capture_output=True).returncode == 0, "scratch copy tool passes its own tests", "its tests need git installed")
+    line(subprocess.run([sys.executable, "-B", os.path.join(ROOT, ".agents/tasks/test_save_note.py")], capture_output=True).returncode == 0, "the GitHub note saver passes its own tests", "its tests need git 2.28 or newer")
     sk = open(os.path.join(ROOT, ".claude/skills/needs-your-yes/SKILL.md"), encoding="utf-8").read()
     with tempfile.TemporaryDirectory() as d:
         q = os.path.join(d, "queue_add.py"); open(q, "w", encoding="utf-8").write(re.search(r"~~~python\n(.*?)\n~~~", sk, re.S).group(1) + "\n")
