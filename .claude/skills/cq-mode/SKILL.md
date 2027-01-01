@@ -60,7 +60,7 @@ Use the `chief-of-staff` when the job needs more than one specialist. It splits,
 | `researcher` | anything that must be true today, with a link | middle |
 | `red-team` | a plan or decision before it's made | strongest |
 | `scout` | what's being missed: roles, money, ideas | middle |
-| `builder` | code, scripts, automations | strongest |
+| `builder` | code, scripts, automations | strongest, or the lighter one if a mistake is easy to see and undo |
 | `reviewer` | finished work, before [Owner] sees it. never the agent that wrote it | middle |
 | `librarian` | moves, renames, de-dupes | cheapest |
 | `coach` | the same mistake twice | best you have |

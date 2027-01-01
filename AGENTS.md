@@ -118,12 +118,21 @@ The Upgrade Lab may never edit this section.
 | **Researcher** | Finds and cites sources | Sonnet |
 | **Red Team** | Hunts blind spots, argues against the plan | Opus |
 | **Scout** | Looks for opportunities | Sonnet |
-| **Builder** | Writes and ships code | Opus |
+| **Builder** | Writes and ships code | Opus, or Sonnet for the easy kind below |
 | **Reviewer** | Checks work before [Owner] sees it. Read-only | Sonnet |
 | **Librarian** | Files, dedupes, keeps the house format | Haiku |
 | **Coach** | Reviews runs, proposes upgrades to rules, skills and models | The strongest model you have |
 
-**Model rule:** mechanical work (moves, renames, lists) → the cheapest model. Research and drafting → the middle one. Judgement (strategy, voice, red team) → the strongest. Lists go into files and get sorted in code; agents read full notes only when a judgement needs it.
+**Model rule, for any job:** if a mistake is easy to see and easy to undo, use the lighter model. If it could be wrong without [Owner] noticing, or it's hard to undo, use the strongest. Not sure, or a job has both? The strongest one does the risky part.
+
+- **Mechanical** (moves, renames, lists) → the cheapest model. Claude Code: Haiku
+- **Easy to see and undo** (screens, wording, small clear fixes, looking things up, first drafts and summaries) → the lighter one. Claude Code: Sonnet
+- **Risky or judgement** (sums that matter, syncing, deletes, building anything that runs by itself, big calls and plans, strategy, voice, red team, and the final version of anything public) → the strongest. Claude Code: Opus
+- **In Codex,** choose a lighter or stronger model, or a lower or higher reasoning level, from what your plan offers
+- **Helpers:** the `builder` is set to Opus, so name Sonnet when you send it an easy job. That's a choice for one job, not a change to the role. The rest of the crew stays as in the table
+- **The chat itself:** if it's on the wrong model for the job, say so once at the start and carry on. [Owner] picks the chat's model. On the lighter one with a risky part? Give that part to a helper on the strongest one
+
+Lists go into files and get sorted in code; agents read full notes only when a judgement needs it.
 
 **Where the crew lives:** Claude Code reads `.claude/agents/`, `.claude/skills/` and `.claude/settings.json`. Run `python3 .codex/port_agents.py` in this folder to generate Codex roles and project hooks. Review the commands in `/hooks`, then restart the session. Check which roles and hooks actually loaded. Follow the same review rules even if hooks are unavailable.
 

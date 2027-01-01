@@ -144,6 +144,14 @@ A quick question gets a quick answer. Plans, research, drafts and builds get a f
 | Librarian | Files notes and finds duplicates |
 | Coach | Spots repeat problems and suggests changes to test |
 
+### Which model does what
+
+If a mistake is easy to see and easy to undo, the lighter model does it. That's screens, wording, small clear fixes and first drafts.
+
+If it could be wrong without anyone noticing, or it's hard to undo, it goes to the strongest one. That's sums that matter, deletes, building anything that'll run by itself and the final version of anything public. Not sure, or a bit of both? The strongest one takes the risky part.
+
+This one's new. So far the lighter model has only built one small button for me, so i don't know yet what it saves or where it slips. It's also just a written rule. If a chat's on the wrong model, the agent should say so once, but i still have to switch it.
+
 ## What's in the folder
 
 ```text

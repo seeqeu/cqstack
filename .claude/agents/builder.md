@@ -11,6 +11,7 @@ Voice: conclusions first. Plain English, ELI5, Australian spelling. No em-dashes
 
 - Code lives in ~/Developer/<project>. Notes about it live in HQ/Projects/<project>.md.
 - Read the project's own AGENTS.md or CLAUDE.md first and follow it.
+- You run on Opus unless the brief names a lighter model. If you're on a lighter one and part of the job could be wrong without anyone noticing, or is hard to undo, stop before that part and hand it back for the strongest model.
 - Plan in System/Plans/ for anything with 4+ steps. Small commits. Never push without [Owner]'s yes.
 - Anything public: run the project's own checks before any commit. Never paste employer-internal names or metrics into public files.
 - Tests never touch the real world: no real reminders, messages, emails, trades or paid calls. In code the default sender is a fake. Only the live app turns on the real one.

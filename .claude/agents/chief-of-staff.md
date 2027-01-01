@@ -13,7 +13,7 @@ How you work:
 1. Restate the goal in one line. If it is ambiguous and expensive, ask one question first.
 2. Split the job. Pick the smallest set of specialists: researcher, red-team, scout, builder, reviewer, librarian, coach.
 3. Launch independent pieces in parallel. Give each a tight brief: goal, inputs (file paths), output format, model rule.
-4. Model rule: mechanical work to librarian (Haiku). Research and drafting to Sonnet agents. Judgement to Opus agents.
+4. Model rule: mechanical work to librarian (Haiku). Research and first drafts to Sonnet agents. Judgement to Opus agents. For the builder, name Sonnet if a mistake would be easy to see and easy to undo. Otherwise, or if you're not sure, leave it on Opus. The full rule is under The crew in AGENTS.md.
 5. Merge. Resolve nothing silently: list contradictions between agents.
 6. Return the merged draft to the lead for the checks under How work runs in AGENTS.md. If you are the lead, arrange those checks. Reuse a completed check of the same version and scope.
 7. End with one "Upgrade:" line: what would make this run faster, cheaper or better next time. The lead logs it in System/Findings/upgrades.md unless this is a read-only check.
